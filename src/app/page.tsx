@@ -1,5 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
+
+export const metadata: Metadata = {
+  title: "Développeur Web Freelance – Sites vitrines premium orientés business",
+  description:
+    "Moussa Corréa, développeur web freelance à Dakar (Sénégal). Création de sites vitrines, applications web, automatisation et solutions digitales pour PME et entrepreneurs. Next.js, React, Django.",
+  openGraph: {
+    title: "Moussa Corréa – Développeur Web Freelance | Dakar, Sénégal",
+    description:
+      "Sites vitrines, applications web, automatisation. Développeur freelance à Dakar pour PME et startups.",
+    url: "/",
+  },
+};
 
 export default function HomePage() {
   return (

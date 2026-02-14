@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Processus – Méthodologie professionnelle | Moussa Corréa",
+  title: "Processus – Méthodologie professionnelle",
   description:
     "Une méthodologie en 7 étapes : cadrage stratégique, architecture UX, design UI, développement, tests, mise en ligne et suivi. Transparence et résultats."
 };

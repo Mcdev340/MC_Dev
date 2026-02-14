@@ -3,9 +3,9 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { WHATSAPP_NUMBER, EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Contact – Transformons votre idée en projet | Moussa Corréa",
+  title: "Contact – Transformons votre idée en projet",
   description:
-    "Contactez-moi pour votre site professionnel, application web, automatisation ou données. Réponse sous 24 à 48h ouvrées."
+    "Contactez Moussa Corréa, développeur web freelance à Dakar. Devis gratuit pour site vitrine, application web, automatisation ou projet digital. Réponse sous 24-48h."
 };
 
 const discussItems = [

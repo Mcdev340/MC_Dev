@@ -17,8 +17,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Projet non trouvé" };
   return {
-    title: `${project.title} – Portfolio | Moussa Corréa`,
-    description: project.solution
+    title: `${project.title} – Portfolio`,
+    description: project.solution,
+    openGraph: {
+      title: `${project.title} | Moussa Corréa`,
+      description: project.solution,
+      images: [project.hero],
+    },
   };
 }
 

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Services – Solutions digitales pour faire grandir votre entreprise | Moussa Corréa",
+  title: "Services – Solutions digitales pour faire grandir votre entreprise",
   description:
-    "Développement web, automatisation, data & aide à la décision, identité visuelle. Sites vitrines, e-commerce, applications web, chatbots, analyse de données, création de logo."
+    "Services développeur web à Dakar : sites vitrines, e-commerce, applications web sur mesure, automatisation, chatbots, data et identité visuelle. PME et entrepreneurs au Sénégal."
 };
 
 const servicesGrid = [

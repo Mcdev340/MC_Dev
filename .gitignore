@@ -24,6 +24,9 @@ yarn-error.log*
 # Vercel
 .vercel
 
+# ESLint
+.eslintcache
+
 # IDE
 .idea
 .vscode

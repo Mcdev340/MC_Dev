@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/whatsapp/WhatsAppFloat";
 import { AnalyticsScripts } from "@/components/tracking/AnalyticsScripts";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,10 +15,39 @@ const inter = Inter({
   variable: "--font-sans"
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
+
 export const metadata: Metadata = {
-  title: "Développeur Web Freelance – Sites vitrines premium orientés business",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Développeur Web Freelance – Sites vitrines premium orientés business | Moussa Corréa",
+    template: "%s | Moussa Corréa",
+  },
   description:
-    "Création de sites vitrines Next.js ultra performants pour PME, startups et entrepreneurs. Positionnement premium, conversion WhatsApp, méthode claire et résultats mesurables.",
+    "Moussa Corréa – Développeur web freelance à Dakar (Sénégal). Sites vitrines, applications web, automatisation et solutions digitales pour PME et entrepreneurs. Réponse sous 24-48h.",
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "MC Dev",
+    title: "Moussa Corréa – Développeur Web Freelance & Solutions digitales",
+    description:
+      "Développeur web freelance à Dakar. Sites vitrines Next.js, applications web React/Django, automatisation et solutions digitales pour PME au Sénégal.",
+    images: ["/logo1.png"],
+  },
+  twitter: {
+    card: "summary",
+    title: "Moussa Corréa – Développeur Web Freelance",
+    description:
+      "Développeur web freelance à Dakar. Sites vitrines, applications web et solutions digitales pour PME au Sénégal.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
   icons: {
     icon: [
       { url: "/logo1.png", sizes: "32x32", type: "image/png" },
@@ -36,8 +66,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans">
+        <JsonLd />
         <AnalyticsScripts />
         <div className="min-h-screen flex flex-col bg-background text-foreground overflow-x-hidden w-full min-w-0">
           <Header />

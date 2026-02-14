@@ -4,9 +4,9 @@ import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "À propos – Moussa Corréa | Technicien Supérieur en Analyse de Performance Digital",
+  title: "À propos – Technicien Supérieur en Analyse de Performance Digital",
   description:
-    "Profil, expertise, expériences et formations de Moussa Corréa : Développeur FullStack, passionné par le codage, l'IA et l'analyse de données. Dakar, Sénégal."
+    "Moussa Corréa – Développeur web freelance à Dakar, Sénégal. Technicien Supérieur en Analyse de Performance Digital. React, Django, automatisation et solutions data pour entreprises."
 };
 
 export default function AProposPage() {

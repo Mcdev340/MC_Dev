@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "FAQ – Questions fréquentes avant de travailler ensemble | Moussa Corréa",
+  title: "FAQ – Questions fréquentes avant de travailler ensemble",
   description:
     "Délais, budget, maintenance, hébergement, paiements, propriété du site : transparence et cadre structuré pour lancer votre projet."
 };

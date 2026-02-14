@@ -102,7 +102,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-start justify-between gap-3 border-t border-white/5 pt-4 text-sm text-white/50 md:flex-row md:items-center">
-          <p>
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} Moussa Corréa. Tous droits réservés.
           </p>
           <p>

@@ -5,7 +5,7 @@ import { getProjectsSortedByFeatured } from "@/data/projects";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 
 export const metadata: Metadata = {
-  title: "Portfolio – Solutions digitales & réalisations | Moussa Corréa",
+  title: "Portfolio – Solutions digitales & réalisations",
   description:
     "Plateforme éducative Kanate, logiciel comptable ATAABA : développement FullStack, React, Django, APIs, automatisation et résultats mesurables."
 };
