@@ -1,0 +1,254 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CTA_PRIMARY_LABEL } from "@/lib/constants";
+
+export const metadata: Metadata = {
+  title: "Services – Solutions digitales pour faire grandir votre entreprise | Moussa Corréa",
+  description:
+    "Développement web, automatisation, data & aide à la décision, identité visuelle. Sites vitrines, e-commerce, applications web, chatbots, analyse de données, création de logo."
+};
+
+const servicesGrid = [
+  {
+    title: "Développement Web",
+    emoji: "💻",
+    intro: "Créez une présence digitale solide et évolutive",
+    description:
+      "Je conçois des plateformes modernes, rapides et sécurisées, pensées pour offrir une excellente expérience utilisateur et soutenir vos objectifs commerciaux.",
+    items: [
+      {
+        title: "Sites vitrines professionnels",
+        description:
+          "Offrez à votre entreprise une image crédible avec un site élégant, optimisé pour le SEO et adapté à tous les écrans."
+      },
+      {
+        title: "Plateformes e-commerce performantes",
+        description:
+          "Vendez en ligne avec une boutique fiable, sécurisée et conçue pour maximiser vos conversions."
+      },
+      {
+        title: "Applications web sur mesure",
+        description:
+          "Digitalisez vos processus avec des outils adaptés à votre organisation pour gagner en efficacité et en productivité."
+      }
+    ]
+  },
+  {
+    title: "Automatisation & Solutions Intelligentes",
+    emoji: "⚙️",
+    intro: "Travaillez plus intelligemment, pas plus dur",
+    description:
+      "J'intègre des solutions capables de réduire les tâches manuelles, limiter les erreurs et améliorer la réactivité de votre entreprise.",
+    items: [
+      {
+        title: "Automatisation des processus",
+        description:
+          "Optimisez vos opérations grâce à des workflows intelligents qui vous font gagner un temps précieux."
+      },
+      {
+        title: "Chatbots nouvelle génération",
+        description:
+          "Offrez une assistance instantanée à vos clients et améliorez leur expérience 24/7."
+      }
+    ]
+  },
+  {
+    title: "Data & Aide à la Décision",
+    emoji: "📊",
+    intro: "Transformez vos données en avantage stratégique",
+    description:
+      "Les données sont un levier puissant lorsqu'elles sont bien exploitées. Je vous aide à les structurer, les analyser et en extraire des insights utiles.",
+    items: [
+      {
+        title: "Analyse de performance",
+        description:
+          "Identifiez ce qui fonctionne, détectez les axes d'amélioration et pilotez votre activité avec précision."
+      },
+      {
+        title: "Prévisions stratégiques",
+        description:
+          "Anticipez les tendances et prenez des décisions éclairées grâce à des modèles d'analyse avancés."
+      }
+    ],
+    footer: "Passez d'une gestion intuitive à une gestion pilotée par la donnée."
+  },
+  {
+    title: "Identité Visuelle",
+    emoji: "🎨",
+    intro: "Faites forte impression dès le premier regard",
+    description:
+      "Votre image de marque influence directement la perception de votre entreprise.",
+    items: [
+      {
+        title: "Création de logo professionnel",
+        description:
+          "Un design unique et mémorable pour affirmer votre positionnement."
+      },
+      {
+        title: "Supports de communication",
+        description:
+          "Cartes de visite, affiches et visuels modernes pour renforcer votre crédibilité."
+      }
+    ]
+  }
+];
+
+const whyChooseMe = [
+  "Approche orientée résultats",
+  "Communication claire et transparente",
+  "Respect des délais",
+  "Solutions évolutives",
+  "Accompagnement personnalisé"
+];
+
+const clientTypes = [
+  "Startups",
+  "PME",
+  "Entrepreneurs",
+  "Commerçants",
+  "Organisations"
+];
+
+export default function ServicesPage() {
+  return (
+    <div className="pt-6 md:pt-8 pb-12 md:pb-16">
+      <div className="container-page space-y-16 md:space-y-20">
+        {/* HERO */}
+        <header className="space-y-6 max-w-3xl">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
+            Des solutions digitales conçues pour faire grandir votre entreprise.
+          </h1>
+          <p className="text-lg sm:text-xl text-white/80 leading-relaxed">
+            Je vous accompagne de la conception à la mise en production pour créer des outils performants, automatiser vos processus et exploiter vos données afin de soutenir votre croissance.
+          </p>
+        </header>
+
+        {/* Services en cartes (grid 2x2) */}
+        <section className="space-y-10" aria-labelledby="services-title">
+          <h2 id="services-title" className="sr-only">
+            Nos services
+          </h2>
+          <div className="grid gap-8 md:grid-cols-2">
+            {servicesGrid.map((service) => (
+              <article
+                key={service.title}
+                className="card p-6 sm:p-8 space-y-5 flex flex-col"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl" aria-hidden>
+                    {service.emoji}
+                  </span>
+                  <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
+                    {service.title}
+                  </h2>
+                </div>
+                <p className="text-base font-medium text-white/90">
+                  {service.intro}
+                </p>
+                <p className="text-base text-white/70 leading-relaxed">
+                  {service.description}
+                </p>
+                <ul className="space-y-4 flex-1">
+                  {service.items.map((item) => (
+                    <li key={item.title} className="flex gap-3">
+                      <span className="text-accent-soft shrink-0 mt-0.5" aria-hidden>
+                        ✔
+                      </span>
+                      <div>
+                        <p className="font-medium text-white/90">
+                          {item.title}
+                        </p>
+                        <p className="text-sm text-white/70 leading-relaxed mt-0.5">
+                          {item.description}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                {"footer" in service && service.footer && (
+                  <p className="text-base text-accent-soft font-medium border-l-2 border-accent pl-4 pt-2">
+                    {service.footer}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Pourquoi travailler avec moi ? */}
+        <section className="space-y-6" aria-labelledby="why-choose-title">
+          <h2 id="why-choose-title" className="font-display text-2xl sm:text-3xl font-semibold text-white">
+            Pourquoi travailler avec moi ?
+          </h2>
+          <div className="card p-6 sm:p-8 space-y-6">
+            <ul className="grid gap-3 sm:grid-cols-2 text-base text-white/80">
+              {whyChooseMe.map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <span className="text-accent-soft" aria-hidden>✔</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-lg text-white/90 font-medium border-l-4 border-accent pl-5">
+              Vous ne faites pas appel à un simple développeur, mais à un partenaire engagé dans la réussite de votre projet.
+            </p>
+          </div>
+        </section>
+
+        {/* Types de clients */}
+        <section className="space-y-6" aria-labelledby="clients-title">
+          <h2 id="clients-title" className="font-display text-2xl sm:text-3xl font-semibold text-white">
+            Types de clients que j&apos;accompagne
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            {clientTypes.map((type) => (
+              <span
+                key={type}
+                className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-base font-medium text-white/90"
+              >
+                {type}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* Processus (lien vers la page dédiée) */}
+        <section className="space-y-6" aria-labelledby="processus-title">
+          <h2 id="processus-title" className="font-display text-2xl sm:text-3xl font-semibold text-white">
+            Processus
+          </h2>
+          <p className="text-base text-white/70 leading-relaxed max-w-2xl">
+            Une méthode claire, du premier échange à la mise en ligne, pour que vous sachiez toujours où en est votre projet.
+          </p>
+          <Link
+            href="/processus"
+            className="btn-ghost inline-flex"
+          >
+            Découvrir ma méthode
+          </Link>
+        </section>
+
+        {/* CTA */}
+        <div
+          className="border-2 border-accent/30 rounded-2xl p-8 bg-white/[0.02] flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+          aria-label="Appel à l'action"
+        >
+          <div className="space-y-2">
+            <p className="text-xl font-semibold text-white">
+              Parlez-moi de votre projet
+            </p>
+            <p className="text-base text-white/80">
+              Chaque collaboration commence par une compréhension précise de vos besoins.
+            </p>
+            <p className="text-base text-white/70">
+              Discutons de vos objectifs et construisons ensemble une solution performante.
+            </p>
+          </div>
+          <Link href="/contact" className="btn-primary shrink-0">
+            {CTA_PRIMARY_LABEL}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

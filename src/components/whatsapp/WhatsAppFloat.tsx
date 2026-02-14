@@ -1,0 +1,40 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { WHATSAPP_MESSAGES, WHATSAPP_NUMBER } from "@/lib/constants";
+
+function getMessageForPath(pathname: string): string {
+  if (pathname.startsWith("/services")) return WHATSAPP_MESSAGES.services;
+  if (pathname.startsWith("/portfolio")) return WHATSAPP_MESSAGES.portfolio;
+  if (pathname.startsWith("/processus")) return WHATSAPP_MESSAGES.processus;
+  if (pathname.startsWith("/contact")) return WHATSAPP_MESSAGES.contact;
+  return WHATSAPP_MESSAGES.home;
+}
+
+export function WhatsAppFloat() {
+  const pathname = usePathname();
+
+  if (pathname === "/contact") {
+    return null;
+  }
+
+  const message = encodeURIComponent(getMessageForPath(pathname));
+  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 sm:px-5 text-sm font-semibold text-white shadow-soft min-h-[48px] touch-manipulation transition-transform duration-300 hover:scale-105"
+      data-tracking="whatsapp-float-click"
+    >
+      <span className="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center text-lg">
+        {/* Icône simple style bulle de chat */}
+        💬
+      </span>
+      <span className="hidden sm:inline">Discuter sur WhatsApp</span>
+    </a>
+  );
+}
+
