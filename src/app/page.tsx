@@ -144,29 +144,30 @@ export default function HomePage() {
 
               <div>
                 <p className="text-sm font-semibold text-white mb-2">
-                  🎨 Identité Visuelle
+                  📱 Développement Mobile
                 </p>
                 <ul className="space-y-2 text-sm">
                   <li>
                     <span className="font-medium text-white/90">
-                      🔹 Création de logo
+                      🔹 Apps natives iOS et Android
                     </span>
                     <p className="text-white/70 mt-0.5">
-                      Un design professionnel pour construire une image de marque
-                      forte et mémorable.
+                      Des applications performantes et optimisées pour chaque
+                      plateforme mobile.
                     </p>
                   </li>
                   <li>
                     <span className="font-medium text-white/90">
-                      🔹 Cartes de visite et affiches professionnelles
+                      🔹 Apps cross-platform (React Native, Flutter)
                     </span>
                     <p className="text-white/70 mt-0.5">
-                      Des supports de communication modernes pour valoriser votre
-                      entreprise et renforcer votre crédibilité.
+                      Une seule codebase pour iOS et Android, développement
+                      rapide et cohérent sur tous les appareils.
                     </p>
                   </li>
                 </ul>
               </div>
+
             </div>
           </div>
         </div>
@@ -254,9 +255,9 @@ export default function HomePage() {
                 "Excel / SQL",
                 "IA",
                 "Figma",
-                "Photoshop",
-                "Illustrator",
-                "Canva"
+                "Canva",
+                "Flutter",
+                "React Native"
               ].map((tech) => (
                 <span
                   key={tech}
@@ -277,27 +278,25 @@ export default function HomePage() {
             Quelques projets représentatifs
           </h2>
           <p className="text-base text-white/70 max-w-2xl">
-            Des plateformes éducatives et des logiciels métier avec
-            automatisation et IA, conçus pour être à la fois performants,
-            compréhensibles et prêts pour l&apos;évolution.
+            Des solutions digitales conçues pour valoriser les entreprises et
+            créer de la valeur.
           </p>
           <div className="grid gap-6 md:grid-cols-2">
-            <Link href="/portfolio/kanate" className="card overflow-hidden group block">
+            <Link href="/portfolio/optima-ia" className="card overflow-hidden group block">
               <div className="relative h-40 w-full bg-gradient-to-br from-white/5 to-accent/20">
                 <div className="absolute inset-4 rounded-2xl border border-white/10 bg-background/40 group-hover:border-accent/30 transition-colors" />
               </div>
               <div className="p-6 space-y-3">
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="font-semibold text-accent-soft">Kanate</span>
-                  <span className="text-white/50">· Plateforme éducative</span>
+                  <span className="font-semibold text-accent-soft">Optima IA</span>
+                  <span className="text-white/50">· Site vitrine</span>
                 </div>
                 <p className="text-sm text-white/70">
-                  Intégration front/back en React &amp; Django, APIs REST
-                  structurées et base de données robuste pour une plateforme
-                  pédagogique en ligne.
+                  Site vitrine pour une startup en solutions d&apos;intelligence
+                  artificielle. Pages Accueil, Solutions, Équipe, Contact.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {["React", "Django", "PostgreSQL", "API REST"].map((t) => (
+                  {["React", "Next.js", "Tailwind CSS", "IA"].map((t) => (
                     <span
                       key={t}
                       className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/75"
@@ -307,38 +306,7 @@ export default function HomePage() {
                   ))}
                 </div>
                 <p className="pt-2 text-sm font-medium text-accent-soft group-hover:underline">
-                  En savoir plus →
-                </p>
-              </div>
-            </Link>
-            <Link href="/portfolio/ataaba" className="card overflow-hidden group block">
-              <div className="relative h-40 w-full bg-gradient-to-br from-white/5 to-accent/20">
-                <div className="absolute inset-4 rounded-2xl border border-white/10 bg-background/40 group-hover:border-accent/30 transition-colors" />
-              </div>
-              <div className="p-6 space-y-3">
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="font-semibold text-accent-soft">ATAABA</span>
-                  <span className="text-white/50">
-                    · Logiciel comptable &amp; IA
-                  </span>
-                </div>
-                <p className="text-sm text-white/70">
-                  Application web combinant automatisation comptable, tableaux
-                  de bord visuels et composants UI soignés pour le suivi des
-                  performances.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {["Django", "React", "Automatisation", "IA"].map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/75"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <p className="pt-2 text-sm font-medium text-accent-soft group-hover:underline">
-                  En savoir plus →
+                  Voir l&apos;étude de cas →
                 </p>
               </div>
             </Link>

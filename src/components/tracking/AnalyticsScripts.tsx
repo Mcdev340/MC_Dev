@@ -11,9 +11,9 @@ export function AnalyticsScripts() {
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
-          <Script id="ga4-init" strategy="afterInteractive">
+          <Script id="ga4-init" strategy="lazyOnload">
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
@@ -25,7 +25,7 @@ export function AnalyticsScripts() {
       )}
 
       {META_PIXEL_ID && (
-        <Script id="meta-pixel" strategy="afterInteractive">
+        <Script id="meta-pixel" strategy="lazyOnload">
           {`
             !(function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -42,7 +42,7 @@ export function AnalyticsScripts() {
       )}
 
       {ADS_CONVERSION_ID && (
-        <Script id="google-ads" strategy="afterInteractive">
+        <Script id="google-ads" strategy="lazyOnload">
           {`
             var gtag = window.gtag || function(){(window.dataLayer = window.dataLayer || []).push(arguments);}
             gtag('config', '${ADS_CONVERSION_ID}');

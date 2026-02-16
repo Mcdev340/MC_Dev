@@ -37,59 +37,32 @@ export const categories: ProjectData["category"][] = [
 
 const projects: ProjectData[] = [
   {
-    id: "kanate",
-    slug: "plateforme-educative-kanate",
-    title: "Plateforme éducative Kanate",
-    tagline: "Développement FullStack d'une plateforme e-learning robuste.",
-    cover: "/projects/kanate/cover.jpg",
-    hero: "/projects/kanate/hero.jpg",
+    id: "optima-ia",
+    slug: "optima-ia",
+    title: "Optima IA",
+    tagline: "Site vitrine pour une startup spécialisée en solutions d'intelligence artificielle.",
+    cover: "/projects/optima-ia/cover.png",
+    hero: "/projects/optima-ia/hero.png",
     images: [
-      "/projects/kanate/screen1.jpg",
-      "/projects/kanate/screen2.jpg",
-      "/projects/kanate/screen3.jpg"
-    ],
-    video: "", // ex: "https://www.youtube.com/embed/VIDEO_ID"
-    stack: ["React", "Django", "PostgreSQL", "API REST"],
-    problem:
-      "Créer une plateforme éducative fiable capable de gérer utilisateurs, cours et contenus pédagogiques.",
-    solution:
-      "Mise en place d'une architecture client-serveur avec API REST, base de données optimisée et intégration front-back.",
-    results: [
-      "APIs structurées et documentées",
-      "Base de données évolutive",
-      "Architecture maintenable",
-      "Intégration fluide"
-    ],
-    featured: true,
-    category: "Applications métier"
-  },
-  {
-    id: "ataaba",
-    slug: "logiciel-comptable-ataaba",
-    title: "Logiciel comptable ATAABA",
-    tagline: "Logiciel comptable professionnel avec automatisation et IA.",
-    cover: "/projects/ataaba/cover.jpg",
-    hero: "/projects/ataaba/hero.jpg",
-    images: [
-      "/projects/ataaba/screen1.jpg",
-      "/projects/ataaba/screen2.jpg",
-      "/projects/ataaba/screen3.jpg"
+      "/projects/optima-ia/screen1.png",
+      "/projects/optima-ia/screen2.png",
+      "/projects/optima-ia/screen3.png",
+      "/projects/optima-ia/screen4.png"
     ],
     video: "",
-    stack: ["Django", "React", "PostgreSQL", "Automatisation", "IA", "UI/UX"],
+    stack: ["React", "Next.js", "Tailwind CSS", "IA"],
     problem:
-      "Besoin d'un logiciel comptable professionnel intégrant automatisation et intelligence artificielle pour simplifier la saisie, le suivi et la visualisation des données comptables.",
+      "Besoin d'une vitrine professionnelle pour présenter les solutions d'IA aux entreprises et générer des leads.",
     solution:
-      "Développement du logiciel (Django + React), automatisation comptable, authentification sécurisée, intégration front/back, UI/UX soignée, tableaux de bord et graphiques pour le suivi des performances.",
+      "Conception et développement d'un site vitrine moderne avec sections Accueil, Solutions, À Propos, Équipe, Ressources et Contact. Design épuré, formulaire de contact et mise en avant des experts.",
     results: [
-      "Logiciel comptable opérationnel",
-      "Automatisation des processus comptables",
-      "Authentification sécurisée",
-      "Tableaux de bord et visualisations",
-      "Interface utilisateur claire et professionnelle"
+      "Site en ligne et visible sur le net",
+      "Design moderne et professionnel",
+      "Formulaire de contact fonctionnel",
+      "Présentation de l'équipe et des solutions IA"
     ],
     featured: true,
-    category: "Tableaux de bord & Data"
+    category: "Sites web professionnels"
   }
 ];
 

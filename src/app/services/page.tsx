@@ -5,7 +5,7 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Services – Solutions digitales pour faire grandir votre entreprise",
   description:
-    "Services développeur web à Dakar : sites vitrines, e-commerce, applications web sur mesure, automatisation, chatbots, data et identité visuelle. PME et entrepreneurs au Sénégal."
+    "Services développeur web à Dakar : sites vitrines, e-commerce, applications web, applications mobiles, automatisation, chatbots et data. PME et entrepreneurs au Sénégal."
 };
 
 const servicesGrid = [
@@ -73,21 +73,21 @@ const servicesGrid = [
     footer: "Passez d'une gestion intuitive à une gestion pilotée par la donnée."
   },
   {
-    title: "Identité Visuelle",
-    emoji: "🎨",
-    intro: "Faites forte impression dès le premier regard",
+    title: "Application mobile",
+    emoji: "📱",
+    intro: "Votre entreprise dans la poche de vos clients",
     description:
-      "Votre image de marque influence directement la perception de votre entreprise.",
+      "Des applications mobiles natives ou cross-platform conçues pour iOS et Android, offrant une expérience utilisateur fluide et performante.",
     items: [
       {
-        title: "Création de logo professionnel",
+        title: "Apps natives iOS et Android",
         description:
-          "Un design unique et mémorable pour affirmer votre positionnement."
+          "Des applications performantes et optimisées pour chaque plateforme."
       },
       {
-        title: "Supports de communication",
+        title: "Apps cross-platform (React Native, Flutter)",
         description:
-          "Cartes de visite, affiches et visuels modernes pour renforcer votre crédibilité."
+          "Développement rapide et cohérent sur iOS et Android avec une seule codebase."
       }
     ]
   }

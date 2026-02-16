@@ -7,7 +7,7 @@ import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 export const metadata: Metadata = {
   title: "Portfolio – Solutions digitales & réalisations",
   description:
-    "Plateforme éducative Kanate, logiciel comptable ATAABA : développement FullStack, React, Django, APIs, automatisation et résultats mesurables."
+    "Optima IA et autres réalisations : sites vitrines, applications web et mobiles. Moussa Corréa, développeur freelance à Dakar."
 };
 
 export default function PortfolioPage() {
