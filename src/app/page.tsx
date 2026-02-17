@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
+import { ProjectImage } from "@/components/portfolio/ProjectImage";
 
 export const metadata: Metadata = {
   title: "Développeur Web Freelance – Sites vitrines premium orientés business",
@@ -282,9 +283,48 @@ export default function HomePage() {
             créer de la valeur.
           </p>
           <div className="grid gap-6 md:grid-cols-2">
+            <Link href="/portfolio/bigitalis" className="card overflow-hidden group block">
+              <div className="relative h-40 w-full bg-gradient-to-br from-white/5 to-accent/20">
+                <ProjectImage
+                  src="/projects/Bigitalis/page-1.png"
+                  alt="Bigitalis - page d'accueil"
+                  className="object-cover rounded-2xl"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <div className="absolute inset-4 rounded-2xl border border-white/10 bg-background/40/60 group-hover:border-accent/30 transition-colors pointer-events-none" />
+              </div>
+              <div className="p-6 space-y-3">
+                <div className="flex items-center gap-2 text-sm">
+                  <span className="font-semibold text-accent-soft">Bigitalis</span>
+                  <span className="text-white/50">· Site vitrine</span>
+                </div>
+                <p className="text-sm text-white/70">
+                  Site vitrine moderne pour présenter les services de conseil et solutions digitales de Bigitalis.
+                </p>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {["React", "Next.js", "Tailwind CSS"].map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/75"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <p className="pt-2 text-sm font-medium text-accent-soft group-hover:underline">
+                  Voir l&apos;étude de cas →
+                </p>
+              </div>
+            </Link>
             <Link href="/portfolio/optima-ia" className="card overflow-hidden group block">
               <div className="relative h-40 w-full bg-gradient-to-br from-white/5 to-accent/20">
-                <div className="absolute inset-4 rounded-2xl border border-white/10 bg-background/40 group-hover:border-accent/30 transition-colors" />
+                <ProjectImage
+                  src="/projects/optima-ia/page-1.png"
+                  alt="Optima IA - page d'accueil"
+                  className="object-cover rounded-2xl"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <div className="absolute inset-4 rounded-2xl border border-white/10 bg-background/40/60 group-hover:border-accent/30 transition-colors pointer-events-none" />
               </div>
               <div className="p-6 space-y-3">
                 <div className="flex items-center gap-2 text-sm">
@@ -296,7 +336,7 @@ export default function HomePage() {
                   artificielle. Pages Accueil, Solutions, Équipe, Contact.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {["React", "Next.js", "Tailwind CSS", "IA"].map((t) => (
+                  {["React", "Next.js", "Tailwind CSS"].map((t) => (
                     <span
                       key={t}
                       className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/75"
