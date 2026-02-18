@@ -145,25 +145,23 @@ export default function HomePage() {
 
               <div>
                 <p className="text-sm font-semibold text-white mb-2">
-                  📱 Développement Mobile
+                  🎨 Identité Visuelle
                 </p>
                 <ul className="space-y-2 text-sm">
                   <li>
                     <span className="font-medium text-white/90">
-                      🔹 Apps natives iOS et Android
+                      🔹 Création de logo
                     </span>
                     <p className="text-white/70 mt-0.5">
-                      Des applications performantes et optimisées pour chaque
-                      plateforme mobile.
+                      Un design professionnel pour construire une image de marque forte et mémorable.
                     </p>
                   </li>
                   <li>
                     <span className="font-medium text-white/90">
-                      🔹 Apps cross-platform (React Native, Flutter)
+                      🔹 Cartes de visite et affiches professionnelles
                     </span>
                     <p className="text-white/70 mt-0.5">
-                      Une seule codebase pour iOS et Android, développement
-                      rapide et cohérent sur tous les appareils.
+                      Des supports de communication modernes pour valoriser votre entreprise et renforcer votre crédibilité.
                     </p>
                   </li>
                 </ul>

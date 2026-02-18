@@ -23,7 +23,8 @@ export type ProjectData = {
     | "E-commerce"
     | "Tableaux de bord & Data"
     | "Solutions pour entreprises"
-    | "Automatisation & IA";
+    | "Automatisation & IA"
+    | "Identité visuelle";
 };
 
 export const categories: ProjectData["category"][] = [
@@ -32,7 +33,8 @@ export const categories: ProjectData["category"][] = [
   "E-commerce",
   "Tableaux de bord & Data",
   "Solutions pour entreprises",
-  "Automatisation & IA"
+  "Automatisation & IA",
+  "Identité visuelle"
 ];
 
 const projects: ProjectData[] = [
@@ -357,7 +359,11 @@ const projects: ProjectData[] = [
       "/projects/teranga-market/page-2.png",
       "/projects/teranga-market/page-3.png",
       "/projects/teranga-market/page-4.png",
-      "/projects/teranga-market/page-5.png"
+      "/projects/teranga-market/page-5.png",
+      "/projects/teranga-market/page-6.png",
+      "/projects/teranga-market/page-7.png",
+      "/projects/teranga-market/page-8.png",
+      "/projects/teranga-market/page-9.png"
     ],
     video: "",
     stack: ["Next.js", "Stripe", "Tailwind CSS", "PostgreSQL"],
@@ -374,25 +380,27 @@ const projects: ProjectData[] = [
     category: "E-commerce"
   },
   {
-    id: "mburu-shop",
-    slug: "mburu-shop",
-    title: "Mburu Shop",
-    tagline: "E-commerce dédié aux produits boulangers artisanaux.",
-    cover: "/projects/mburu-shop/page-1.png",
-    hero: "/projects/mburu-shop/page-1.png",
+    id: "multi-vendeurs",
+    slug: "multi-vendeurs",
+    title: "Multi-vendeurs",
+    tagline: "Site e-commerce multi-vendeurs avec gestion des produits, des paniers, des paiements et du suivi de commande.",
+    cover: "/projects/Multi-vendeurs/page-1.png",
+    hero: "/projects/Multi-vendeurs/page-1.png",
     images: [
-      "/projects/mburu-shop/page-1.png",
-      "/projects/mburu-shop/page-2.png",
-      "/projects/mburu-shop/page-3.png",
-      "/projects/mburu-shop/page-4.png",
-      "/projects/mburu-shop/page-5.png"
+      "/projects/Multi-vendeurs/page-1.png",
+      "/projects/Multi-vendeurs/page-2.png",
+      "/projects/Multi-vendeurs/page-3.png",
+      "/projects/Multi-vendeurs/page-4.png",
+      "/projects/Multi-vendeurs/page-5.png",
+      "/projects/Multi-vendeurs/page-6.png",
+      "/projects/Multi-vendeurs/page-7.png"
     ],
     video: "",
     stack: ["Next.js", "Stripe", "Tailwind CSS"],
     problem:
-      "Une boulangerie ne pouvait vendre qu’en physique et voulait tester la vente en ligne.",
+      "Plusieurs vendeurs souhaitaient centraliser leurs ventes en ligne avec une gestion unifiée des produits, des paniers et du suivi de commande.",
     solution:
-      "Création d’une boutique en ligne simple avec click & collect et paiement en ligne.",
+      "Création d’un site e-commerce multi-vendeurs avec gestion des produits, des paniers, des paiements en ligne et du suivi de commande.",
     results: [
       "Nouveaux revenus via la vente en ligne",
       "Fluidification des commandes aux heures de pointe",
@@ -413,7 +421,8 @@ const projects: ProjectData[] = [
       "/projects/sunu-style/page-2.png",
       "/projects/sunu-style/page-3.png",
       "/projects/sunu-style/page-4.png",
-      "/projects/sunu-style/page-5.png"
+      "/projects/sunu-style/page-5.png",
+      "/projects/sunu-style/page-6.png"
     ],
     video: "",
     stack: ["Next.js", "Stripe", "PostgreSQL"],

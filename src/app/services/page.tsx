@@ -73,21 +73,21 @@ const servicesGrid = [
     footer: "Passez d'une gestion intuitive à une gestion pilotée par la donnée."
   },
   {
-    title: "Application mobile",
-    emoji: "📱",
-    intro: "Votre entreprise dans la poche de vos clients",
+    title: "Identité visuelle",
+    emoji: "🎨",
+    intro: "Une image de marque cohérente et professionnelle",
     description:
-      "Des applications mobiles natives ou cross-platform conçues pour iOS et Android, offrant une expérience utilisateur fluide et performante.",
+      "Je vous accompagne dans la création d’une identité visuelle forte pour que votre entreprise soit immédiatement reconnaissable en ligne et sur vos supports physiques.",
     items: [
       {
-        title: "Apps natives iOS et Android",
+        title: "Création de logo",
         description:
-          "Des applications performantes et optimisées pour chaque plateforme."
+          "Un design professionnel pour construire une image de marque forte et mémorable."
       },
       {
-        title: "Apps cross-platform (React Native, Flutter)",
+        title: "Cartes de visite et supports imprimés",
         description:
-          "Développement rapide et cohérent sur iOS et Android avec une seule codebase."
+          "Des cartes de visite, flyers et affiches modernes pour valoriser votre entreprise et renforcer votre crédibilité."
       }
     ]
   }
