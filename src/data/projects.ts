@@ -70,7 +70,8 @@ const projects: ProjectData[] = [
     id: "optima-ia",
     slug: "optima-ia",
     title: "Optima IA",
-    tagline: "Site vitrine pour une startup spécialisée en solutions d'intelligence artificielle.",
+    tagline:
+      "Site vitrine stratégique pour une startup IA, pensé pour expliquer clairement l’offre et générer des prises de contact qualifiées.",
     cover: "/projects/optima-ia/page-1.png",
     hero: "/projects/optima-ia/page-1.png",
     images: [
@@ -83,14 +84,14 @@ const projects: ProjectData[] = [
     video: "",
     stack: ["React", "Next.js", "Tailwind CSS"],
     problem:
-      "Besoin d'une vitrine professionnelle pour présenter les solutions d'IA aux entreprises et générer des leads.",
+      "Optima IA est une startup spécialisée en solutions d'intelligence artificielle pour les entreprises. Leur ancien site était très basique, expliquait mal la valeur de leurs offres et ne donnait pas confiance à des décideurs non techniques. Ils avaient besoin d'une vitrine claire, professionnelle et orientée génération de leads B2B.",
     solution:
-      "Conception et développement d'un site vitrine moderne avec sections Accueil, Solutions, À Propos, Équipe, Ressources et Contact. Design épuré, formulaire de contact et mise en avant des experts.",
+      "Nous avons conçu et développé un site vitrine complet structuré autour des enjeux de leurs clients : cas d’usage concrets, bénéfices métiers et démonstration d’expertise. Le site comprend des pages dédiées aux solutions, à l’équipe et aux ressources (articles, contenus pédagogiques) pour rassurer les prospects à chaque étape. Le design, moderne et épuré, met en avant la marque, tandis que les formulaires de contact stratégiquement placés facilitent la prise de rendez-vous avec les équipes commerciales.",
     results: [
-      "Site en ligne et visible sur le net",
-      "Design moderne et professionnel",
-      "Formulaire de contact fonctionnel",
-      "Présentation de l'équipe et des solutions IA"
+      "Image d’expert renforcée auprès d’un public non technique",
+      "Meilleure compréhension des offres et cas d’usage IA",
+      "Augmentation des demandes de contact qualifiées via le site",
+      "Base solide pour lancer des campagnes marketing et LinkedIn",
     ],
     featured: true,
     category: "Sites web professionnels"
@@ -351,7 +352,8 @@ const projects: ProjectData[] = [
     id: "teranga-market",
     slug: "teranga-market",
     title: "Teranga Market",
-    tagline: "Boutique en ligne pour producteurs locaux sénégalais.",
+    tagline:
+      "Boutique en ligne pour producteurs locaux sénégalais, conçue pour vendre au‑delà de leur zone géographique en toute simplicité.",
     cover: "/projects/teranga-market/page-1.png",
     hero: "/projects/teranga-market/page-1.png",
     images: [
@@ -368,13 +370,14 @@ const projects: ProjectData[] = [
     video: "",
     stack: ["Next.js", "Stripe", "Tailwind CSS", "PostgreSQL"],
     problem:
-      "Des producteurs locaux avaient du mal à vendre en ligne et à toucher une clientèle au-delà de leur zone géographique.",
+      "De nombreux producteurs locaux vendaient principalement sur les marchés physiques ou via les réseaux sociaux, avec une portée limitée et une gestion des commandes compliquée (messages privés, paiements manuels, suivi approximatif). Ils avaient besoin d’une plateforme professionnelle pour toucher une clientèle plus large tout en simplifiant la gestion quotidienne.",
     solution:
-      "Création d’un site e-commerce multi-vendeurs avec gestion des produits, des paniers, des paiements en ligne et du suivi de commande.",
+      "Nous avons conçu un site e‑commerce multi‑vendeurs adapté aux réalités des producteurs locaux : création de comptes vendeurs, gestion autonome des produits, des stocks et des prix, panier unifié et paiement en ligne sécurisé via Stripe. Le parcours client a été travaillé pour être simple, clair et rassurant, avec un suivi de commande centralisé et des notifications à chaque étape. L’interface est optimisée pour le mobile afin de permettre aux clients comme aux vendeurs d’y accéder facilement.",
     results: [
-      "Nouveaux canaux de vente pour les producteurs",
-      "Expérience d’achat fluide pour les clients",
-      "Suivi des commandes et paiements centralisé"
+      "Ouverture de nouveaux canaux de vente pour les producteurs au‑delà de leur région",
+      "Expérience d’achat en ligne plus fluide et professionnelle pour les clients",
+      "Centralisation des commandes et des paiements dans un seul outil",
+      "Gain de temps sur la gestion des échanges et des livraisons",
     ],
     featured: false,
     category: "E-commerce"
@@ -383,7 +386,8 @@ const projects: ProjectData[] = [
     id: "multi-vendeurs",
     slug: "multi-vendeurs",
     title: "Multi-vendeurs",
-    tagline: "Site e-commerce multi-vendeurs avec gestion des produits, des paniers, des paiements et du suivi de commande.",
+    tagline:
+      "Plateforme e‑commerce multi‑vendeurs permettant de centraliser les produits, les commandes et les paiements dans un seul espace.",
     cover: "/projects/Multi-vendeurs/page-1.png",
     hero: "/projects/Multi-vendeurs/page-1.png",
     images: [
@@ -398,13 +402,14 @@ const projects: ProjectData[] = [
     video: "",
     stack: ["Next.js", "Stripe", "Tailwind CSS"],
     problem:
-      "Plusieurs vendeurs souhaitaient centraliser leurs ventes en ligne avec une gestion unifiée des produits, des paniers et du suivi de commande.",
+      "Un groupement de vendeurs souhaitait mutualiser leurs efforts pour vendre en ligne, mais chacun gérait ses produits, commandes et paiements de son côté. Cela créait des erreurs, des oublis et une expérience client peu fluide. Ils avaient besoin d’une plateforme unique pour regrouper l’offre, simplifier les achats pour les clients et suivre les ventes par vendeur.",
     solution:
-      "Création d’un site e-commerce multi-vendeurs avec gestion des produits, des paniers, des paiements en ligne et du suivi de commande.",
+      "Nous avons mis en place un site e‑commerce multi‑vendeurs permettant à chaque vendeur de gérer son catalogue (produits, stocks, prix) tout en offrant au client une expérience unifiée : un seul panier, un processus de paiement unique et un suivi de commande centralisé. L’intégration de Stripe assure des paiements en ligne sécurisés, et l’interface d’administration permet de suivre les performances de chaque vendeur. Le design a été pensé pour être clair, rassurant et adapté aux pics de trafic.",
     results: [
-      "Nouveaux revenus via la vente en ligne",
-      "Fluidification des commandes aux heures de pointe",
-      "Fidélisation accrue de la clientèle"
+      "Nouveaux revenus générés via la vente en ligne pour l’ensemble des vendeurs",
+      "Centralisation et traçabilité des commandes, même en période de forte demande",
+      "Amélioration de la satisfaction et de la fidélisation client",
+      "Vision plus claire des performances par vendeur et par produit",
     ],
     featured: false,
     category: "E-commerce"
@@ -413,7 +418,8 @@ const projects: ProjectData[] = [
     id: "sunu-style",
     slug: "sunu-style",
     title: "Sunu Style",
-    tagline: "Marketplace pour créateurs de mode sénégalais.",
+    tagline:
+      "Marketplace moderne pour créateurs de mode sénégalais, pensée pour augmenter leur visibilité et professionnaliser la vente en ligne.",
     cover: "/projects/sunu-style/page-1.png",
     hero: "/projects/sunu-style/page-1.png",
     images: [
@@ -427,13 +433,14 @@ const projects: ProjectData[] = [
     video: "",
     stack: ["Next.js", "Stripe", "PostgreSQL"],
     problem:
-      "Les jeunes créateurs avaient peu de visibilité en ligne et vendaient principalement via les réseaux sociaux.",
+      "De nombreux jeunes créateurs de mode sénégalais vendaient leurs pièces via Instagram, WhatsApp ou en physique, sans véritable vitrine professionnelle. La visibilité était limitée, la gestion des commandes chronophage et il n’y avait pas de suivi structuré des ventes. Ils avaient besoin d’un espace commun pour exposer leurs collections et vendre en ligne de manière plus organisée.",
     solution:
-      "Mise en place d’une marketplace avec profils vendeurs, gestion de catalogue et paiements sécurisés.",
+      "Nous avons développé une marketplace dédiée aux créateurs de mode avec profils vendeurs complets (bio, photos, collections), gestion du catalogue (produits, tailles, stock) et tunnel de commande simplifié. Les paiements sont sécurisés et la plateforme permet de centraliser les échanges entre créateurs et clients. Le design met l’accent sur l’univers visuel des marques, avec une expérience utilisateur fluide sur mobile pour coller aux usages des clients et des créateurs.",
     results: [
-      "Visibilité accrue pour les créateurs",
-      "Processus d’achat plus professionnel pour les clients",
-      "Base de données pour suivre les ventes par créateur"
+      "Visibilité en ligne renforcée pour les créateurs participants",
+      "Parcours d’achat plus professionnel que la vente uniquement via réseaux sociaux",
+      "Meilleure organisation des commandes et suivi des ventes par créateur",
+      "Base de données exploitable pour analyser les produits et styles qui fonctionnent le mieux",
     ],
     featured: false,
     category: "E-commerce"
