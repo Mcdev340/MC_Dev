@@ -42,7 +42,8 @@ const projects: ProjectData[] = [
     id: "bigitalis",
     slug: "bigitalis",
     title: "Bigitalis",
-    tagline: "Plateforme moderne pour une agence spécialisée en solutions digitales et business.",
+    tagline:
+      "Site vitrine premium pour une agence digitale B2B, conçu pour rassurer les prospects et générer des prises de contact qualifiées.",
     cover: "/projects/Bigitalis/page-1.png",
     hero: "/projects/Bigitalis/page-1.png",
     images: [
@@ -55,13 +56,14 @@ const projects: ProjectData[] = [
     video: "",
     stack: ["React", "Next.js", "Tailwind CSS"],
     problem:
-      "Mettre en avant les services et l’expertise de l’agence avec une image forte et professionnelle.",
+      "Bigitalis est une agence spécialisée en solutions digitales et business qui disposait d’un site ancien, peu clair sur ses offres et peu adapté au mobile. Les prospects ne comprenaient pas rapidement la valeur ajoutée de l’agence, et le site générait très peu de demandes de contact. Il fallait une vitrine à la hauteur de leur positionnement premium.",
     solution:
-      "Création d’un site vitrine moderne avec une page d’accueil impactante, des sections claires pour les offres et une mise en page orientée conversion.",
+      "Nous avons repensé entièrement le site vitrine pour structurer l’offre autour des besoins réels des clients : conseil, développement, data. Le nouveau site met en avant les services clés, les cas clients et les preuves sociales, avec une page d’accueil orientée conversion. Le design, moderne et épuré, est optimisé pour le mobile et les performances. Un parcours de contact simple a été mis en place (CTA clairs, formulaires courts) afin de faciliter la prise de rendez-vous et renforcer la crédibilité auprès des décideurs.",
     results: [
-      "Image de marque renforcée",
-      "Meilleure compréhension des services proposés",
-      "Base solide pour la prospection en ligne"
+      "Compréhension immédiate des services grâce à une navigation claire",
+      "Image de marque renforcée et alignée avec le positionnement premium de l’agence",
+      "Hausse du nombre de demandes de contact via le site après mise en ligne",
+      "Base solide pour lancer des campagnes de prospection et de trafic ciblé"
     ],
     featured: true,
     category: "Sites web professionnels"
@@ -184,7 +186,8 @@ const projects: ProjectData[] = [
     id: "dak-auto-flow",
     slug: "dak-auto-flow",
     title: "DakAuto Flow",
-    tagline: "Automatisation des tâches administratives pour une entreprise de services à Dakar.",
+    tagline:
+      "Automatisation des tâches commerciales et administratives pour une entreprise de services à Dakar : relances, devis et CRM sans effort manuel.",
     cover: "/projects/dak-auto-flow/page-1.png",
     hero: "/projects/dak-auto-flow/page-1.png",
     images: [
@@ -192,18 +195,22 @@ const projects: ProjectData[] = [
       "/projects/dak-auto-flow/page-2.png",
       "/projects/dak-auto-flow/page-3.png",
       "/projects/dak-auto-flow/page-4.png",
-      "/projects/dak-auto-flow/page-5.png"
+      "/projects/dak-auto-flow/page-5.png",
+      "/projects/dak-auto-flow/page-6.png",
+      "/projects/dak-auto-flow/page-7.png",
+      "/projects/dak-auto-flow/page-8.png"
     ],
     video: "",
     stack: ["Next.js", "n8n", "API REST", "PostgreSQL"],
     problem:
-      "Beaucoup de tâches répétitives (relances mails, génération de devis, mises à jour de CRM) étaient faites manuellement.",
+      "Une entreprise de services à Dakar passait plusieurs heures par semaine sur des tâches répétitives : relances clients par mail, génération de devis à la main, mise à jour du CRM après chaque échange. Les oublis et retards nuisaient à la relation client, et l’équipe commerciale avait moins de temps pour prospecter et conclure. Ils avaient besoin d’automatiser ces flux sans tout réécrire.",
     solution:
-      "Création de scénarios d’automatisation reliés au site web et au CRM pour envoyer automatiquement les relances, générer les documents et synchroniser les données.",
+      "Nous avons conçu et déployé des scénarios d’automatisation (n8n) reliés au site web et au CRM : envoi automatique des relances selon des règles (impayés, devis non signés), génération des devis et documents à partir des données déjà saisies, et synchronisation bidirectionnelle avec la base PostgreSQL. Une interface Next.js permet à l’équipe de suivre les workflows et de lancer des actions manuelles si besoin. Les processus ont été définis avec eux pour coller à leurs habitudes et à leur rythme.",
     results: [
-      "Moins de tâches répétitives pour l’équipe",
-      "Meilleure réactivité vis-à-vis des clients",
-      "Suivi plus fiable des opportunités commerciales"
+      "Réduction nette du temps passé sur les tâches répétitives (relances, devis, saisie CRM)",
+      "Meilleure réactivité et régularité vis-à-vis des clients, moins d’oublis",
+      "Suivi plus fiable des opportunités commerciales et des impayés",
+      "Équipe commerciale recentrée sur la vente et l’accompagnement client"
     ],
     featured: false,
     category: "Automatisation & IA"
@@ -212,7 +219,8 @@ const projects: ProjectData[] = [
     id: "niani-automation",
     slug: "niani-automation",
     title: "Niani Automation",
-    tagline: "Automatisation des processus RH pour une structure multi-sites.",
+    tagline:
+      "Portail RH automatisé pour une structure multi-sites : congés, validations et reporting centralisés, avec traçabilité à chaque étape.",
     cover: "/projects/niani-automation/page-1.png",
     hero: "/projects/niani-automation/page-1.png",
     images: [
@@ -220,18 +228,23 @@ const projects: ProjectData[] = [
       "/projects/niani-automation/page-2.png",
       "/projects/niani-automation/page-3.png",
       "/projects/niani-automation/page-4.png",
-      "/projects/niani-automation/page-5.png"
+      "/projects/niani-automation/page-5.png",
+      "/projects/niani-automation/page-6.png",
+      "/projects/niani-automation/page-7.png",
+      "/projects/niani-automation/page-8.png",
+      "/projects/niani-automation/page-9.png"
     ],
     video: "",
     stack: ["Next.js", "n8n", "API REST"],
     problem:
-      "Les demandes de congés, validations et reporting RH se faisaient par papier ou par mail.",
+      "Une structure avec plusieurs sites géographiques gérait les demandes de congés, les validations hiérarchiques et le reporting RH par papier ou par mail. Les dossiers se perdaient, les délais de validation étaient imprévisibles et la direction n’avait pas de vue consolidée sur les absences et les effectifs. Ils avaient besoin d’un processus unique, numérique et tracé pour tous les sites.",
     solution:
-      "Mise en place d’un portail RH avec des workflows automatisés et des notifications à chaque étape.",
+      "Nous avons mis en place un portail RH (Next.js) accessible aux collaborateurs et aux managers : dépôt des demandes de congés, validation en chaîne selon l’organigramme, et tableaux de bord pour le suivi des absences et des disponibilités. Les workflows (n8n) envoient des notifications à chaque étape (demande reçue, validée, refusée) et synchronisent les données avec les systèmes existants. L’interface est simple et utilisable même par des équipes peu habituées aux outils numériques.",
     results: [
-      "Processus RH fluides et tracés",
-      "Réduction des erreurs de saisie",
-      "Visibilité sur les absences et disponibilités"
+      "Processus RH fluides, homogènes et tracés sur tous les sites",
+      "Réduction des erreurs de saisie et des dossiers perdus",
+      "Visibilité en temps réel sur les absences et les disponibilités pour la direction",
+      "Délais de validation plus courts et plus prévisibles pour les collaborateurs"
     ],
     featured: false,
     category: "Automatisation & IA"
@@ -240,7 +253,8 @@ const projects: ProjectData[] = [
     id: "smart-contact-center",
     slug: "smart-contact-center",
     title: "Smart Contact Center",
-    tagline: "Automatisation partielle du support client pour un call center sénégalais.",
+    tagline:
+      "Espace self-care et assistant automatisé pour un call center sénégalais : traiter les demandes simples en amont et libérer les agents pour les cas complexes.",
     cover: "/projects/smart-contact-center/page-1.png",
     hero: "/projects/smart-contact-center/page-1.png",
     images: [
@@ -248,18 +262,22 @@ const projects: ProjectData[] = [
       "/projects/smart-contact-center/page-2.png",
       "/projects/smart-contact-center/page-3.png",
       "/projects/smart-contact-center/page-4.png",
-      "/projects/smart-contact-center/page-5.png"
+      "/projects/smart-contact-center/page-5.png",
+      "/projects/smart-contact-center/page-6.png",
+      "/projects/smart-contact-center/page-7.png",
+      "/projects/smart-contact-center/page-8.png"
     ],
     video: "",
     stack: ["Next.js", "Automatisation & IA", "API REST"],
     problem:
-      "Le centre d’appels recevait beaucoup de questions répétitives, saturant les équipes.",
+      "Un call center sénégalais recevait un volume élevé d’appels pour des questions répétitives (horaires, statut de commande, FAQ). Les équipes étaient saturées, les temps d’attente augmentaient et les agents avaient moins de temps pour les dossiers complexes ou les réclamations. Il fallait filtrer les demandes simples sans dégrader l’expérience client.",
     solution:
-      "Mise en place d’un espace self-care et d’un assistant automatisé pour traiter les demandes simples en amont.",
+      "Nous avons mis en place un espace self-care (site Next.js) où les clients peuvent consulter la FAQ, vérifier le statut de leur demande ou de leur commande, et obtenir des réponses instantanées. Un assistant automatisé (chat ou formulaire guidé) traite les demandes les plus fréquentes et oriente vers un agent humain uniquement quand c’est nécessaire. L’ensemble est relié aux APIs du centre d’appels pour garder une vue unifiée des interactions et éviter les doublons.",
     results: [
-      "Réduction du volume d’appels simples",
-      "Agents concentrés sur les cas à forte valeur",
-      "Temps de réponse global amélioré"
+      "Réduction nette du volume d’appels et de demandes simples traités par les agents",
+      "Agents recentrés sur les cas à forte valeur et les situations sensibles",
+      "Temps de réponse global amélioré et temps d’attente réduit pour les clients",
+      "Meilleure expérience pour les clients autonomes qui trouvent une réponse immédiate"
     ],
     featured: false,
     category: "Automatisation & IA"
@@ -459,4 +477,25 @@ export function getAllProjectSlugs(): string[] {
 
 export function getProjectsSortedByFeatured(): ProjectData[] {
   return [...projects].sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1));
+}
+
+/** Slug URL pour une catégorie (ex. "Automatisation & IA" → "automatisation-ia") */
+export function categoryToSlug(category: ProjectData["category"]): string {
+  const normalized = category
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replace(/\s*&\s*/g, "-")
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
+  return normalized;
+}
+
+/** Catégorie à partir du slug (ex. "automatisation-ia" → "Automatisation & IA") */
+export function slugToCategory(slug: string): ProjectData["category"] | null {
+  const map: Record<string, ProjectData["category"]> = {};
+  categories.forEach((cat) => {
+    map[categoryToSlug(cat)] = cat;
+  });
+  return map[slug] ?? null;
 }

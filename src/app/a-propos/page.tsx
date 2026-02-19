@@ -206,6 +206,22 @@ export default function AProposPage() {
                 ))}
               </div>
             </article>
+            <article className="card p-6 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-base">Développeur Freelance</span>
+                <span className="text-sm text-white/50">· ATAABA</span>
+              </div>
+              <p className="text-base text-white/70">
+              Freelance chez ATAABA, je conçois et développe des applications métiers sur mesure pour les entreprises. J’analyse les besoins des clients, conçois l’architecture technique, développe les fonctionnalités front-end et back-end, et mets en place des solutions d’automatisation et d’intelligence artificielle afin d’optimiser les processus internes. J’accorde une attention particulière à la sécurité, à la performance et à l’expérience utilisateur (UI/UX), avec la mise en place de tableaux de bord et d’outils de reporting adaptés.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {["Django", "React", "Automatisation", "IA", "UI/UX"].map((t) => (
+                  <span key={t} className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </article>
           </div>
         </section>
 

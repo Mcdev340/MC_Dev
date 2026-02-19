@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 import Link from "next/link";
-import { getProjectsSortedByFeatured } from "@/data/projects";
+import { getProjectsSortedByFeatured, slugToCategory } from "@/data/projects";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 
 export const metadata: Metadata = {
@@ -10,7 +10,11 @@ export const metadata: Metadata = {
     "Optima IA et autres réalisations : sites vitrines, applications web et mobiles. Moussa Corréa, développeur freelance à Dakar."
 };
 
-export default function PortfolioPage() {
+type Props = { searchParams: Promise<{ domaine?: string }> };
+
+export default async function PortfolioPage({ searchParams }: Props) {
+  const { domaine } = await searchParams;
+  const initialCategory = domaine ? slugToCategory(domaine) : null;
   const sortedProjects = getProjectsSortedByFeatured();
 
   return (
@@ -27,7 +31,7 @@ export default function PortfolioPage() {
           </p>
         </header>
 
-        <PortfolioGrid projects={sortedProjects} />
+        <PortfolioGrid projects={sortedProjects} initialFilter={initialCategory ?? undefined} />
 
         {/* CTA */}
         <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8 space-y-4">

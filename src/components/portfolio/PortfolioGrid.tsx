@@ -8,10 +8,12 @@ import { useState } from "react";
 
 type PortfolioGridProps = {
   projects: ProjectData[];
+  /** Filtre initial (ex. depuis ?domaine=automatisation-ia) */
+  initialFilter?: ProjectData["category"];
 };
 
-export function PortfolioGrid({ projects }: PortfolioGridProps) {
-  const [filter, setFilter] = useState<ProjectData["category"] | "Tous">("Tous");
+export function PortfolioGrid({ projects, initialFilter }: PortfolioGridProps) {
+  const [filter, setFilter] = useState<ProjectData["category"] | "Tous">(initialFilter ?? "Tous");
 
   const filtered =
     filter === "Tous"

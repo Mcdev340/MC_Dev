@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
-import { getProjectBySlug, getAllProjectSlugs } from "@/data/projects";
+import { getProjectBySlug, getAllProjectSlugs, categoryToSlug } from "@/data/projects";
 import { ProjectImage } from "@/components/portfolio/ProjectImage";
 import { ProjectVideoPlayer } from "@/components/portfolio/ProjectVideoPlayer";
 
@@ -32,19 +32,19 @@ export default async function ProjectDetailPage({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const displayImages = project.images.slice(0, 6);
+  const displayImages = project.images;
   const hasVideo = Boolean(project.video && project.video.trim());
 
   return (
     <div className="pt-6 md:pt-8 pb-12 md:pb-16">
       <div className="container-page max-w-6xl mx-auto space-y-12 md:space-y-16">
-        {/* Lien retour */}
+        {/* Lien retour vers la page du domaine (catégorie) */}
         <div>
           <Link
-            href="/portfolio"
+            href={`/portfolio?domaine=${categoryToSlug(project.category)}`}
             className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-base font-medium text-accent-soft transition-colors hover:bg-white/10 hover:text-white/90"
           >
-            ← Retour au portfolio
+            ← Retour au portfolio · {project.category}
           </Link>
         </div>
 
