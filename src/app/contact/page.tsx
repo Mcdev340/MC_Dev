@@ -12,8 +12,7 @@ const discussItems = [
   "créer un site professionnel",
   "développer une application web",
   "automatiser vos processus",
-  "exploiter vos données",
-  "moderniser votre image de marque"
+  "exploiter vos données"
 ];
 
 export default function ContactPage() {

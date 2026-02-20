@@ -71,25 +71,6 @@ const servicesGrid = [
       }
     ],
     footer: "Passez d'une gestion intuitive à une gestion pilotée par la donnée."
-  },
-  {
-    title: "Identité visuelle",
-    emoji: "🎨",
-    intro: "Une image de marque cohérente et professionnelle",
-    description:
-      "Je vous accompagne dans la création d’une identité visuelle forte pour que votre entreprise soit immédiatement reconnaissable en ligne et sur vos supports physiques.",
-    items: [
-      {
-        title: "Création de logo",
-        description:
-          "Un design professionnel pour construire une image de marque forte et mémorable."
-      },
-      {
-        title: "Cartes de visite et supports imprimés",
-        description:
-          "Des cartes de visite, flyers et affiches modernes pour valoriser votre entreprise et renforcer votre crédibilité."
-      }
-    ]
   }
 ];
 
