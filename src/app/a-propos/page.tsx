@@ -279,10 +279,10 @@ export default function AProposPage() {
           <div className="grid gap-6 md:grid-cols-2">
             <blockquote className="card p-6 border-l-4 border-accent">
               <p className="text-base text-white/80 italic leading-relaxed">
-                &ldquo;Moussa est un développeur rigoureux et très impliqué dans ses projets.&rdquo;
+                &ldquo;Moussa a effectué son stage au sein de notre entreprise avec sérieux. Il a participé aux activités de développement web de nos projets et a fait preuve d&apos;un bon esprit d&apos;équipe tout au long de son stage.&rdquo;
               </p>
               <footer className="mt-3 text-sm text-white/50">
-                — Maître de stage / encadrant
+                — Amadou Bamba CISS, Directeur Général d&apos;ATAABA ENTREPRISE
               </footer>
             </blockquote>
             <blockquote className="card p-6 border-l-4 border-accent">

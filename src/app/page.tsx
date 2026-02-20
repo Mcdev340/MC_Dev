@@ -143,30 +143,6 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <div>
-                <p className="text-sm font-semibold text-white mb-2">
-                  🎨 Identité Visuelle
-                </p>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Création de logo
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Un design professionnel pour construire une image de marque forte et mémorable.
-                    </p>
-                  </li>
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Cartes de visite et affiches professionnelles
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Des supports de communication modernes pour valoriser votre entreprise et renforcer votre crédibilité.
-                    </p>
-                  </li>
-                </ul>
-              </div>
-
             </div>
           </div>
         </div>

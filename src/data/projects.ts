@@ -23,8 +23,7 @@ export type ProjectData = {
     | "E-commerce"
     | "Tableaux de bord & Data"
     | "Solutions pour entreprises"
-    | "Automatisation & IA"
-    | "Identité visuelle";
+    | "Automatisation & IA";
 };
 
 export const categories: ProjectData["category"][] = [
@@ -33,8 +32,7 @@ export const categories: ProjectData["category"][] = [
   "E-commerce",
   "Tableaux de bord & Data",
   "Solutions pour entreprises",
-  "Automatisation & IA",
-  "Identité visuelle"
+  "Automatisation & IA"
 ];
 
 const projects: ProjectData[] = [
@@ -260,119 +258,95 @@ const projects: ProjectData[] = [
     featured: false,
     category: "Automatisation & IA"
   },
+ 
   {
-    id: "smart-contact-center",
-    slug: "smart-contact-center",
-    title: "Smart Contact Center",
+    id: "accidents-de-la-route",
+    slug: "accidents-de-la-route",
+    title: "Accidents de la Route",
     tagline:
-      "Espace self-care et assistant automatisé pour un call center sénégalais : traiter les demandes simples en amont et libérer les agents pour les cas complexes.",
-    cover: "/projects/smart-contact-center/page-1.png",
-    hero: "/projects/smart-contact-center/page-1.png",
+      "Tableau de bord décisionnel sur les accidents de la route : visualisation, analyse et pilotage des actions de prévention.",
+    cover: "/projects/Accidents_de_la_Route/page-1.png",
+    hero: "/projects/Accidents_de_la_Route/page-1.png",
     images: [
-      "/projects/smart-contact-center/page-1.png",
-      "/projects/smart-contact-center/page-2.png",
-      "/projects/smart-contact-center/page-3.png",
-      "/projects/smart-contact-center/page-4.png",
-      "/projects/smart-contact-center/page-5.png",
-      "/projects/smart-contact-center/page-6.png",
-      "/projects/smart-contact-center/page-7.png",
-      "/projects/smart-contact-center/page-8.png"
+      "/projects/Accidents_de_la_Route/page-1.png",
+      "/projects/Accidents_de_la_Route/page-2.png",
+      "/projects/Accidents_de_la_Route/page-3.png",
+      "/projects/Accidents_de_la_Route/page-4.png",
+      "/projects/Accidents_de_la_Route/page-5.png"
     ],
     video: "",
-    stack: ["Next.js", "Automatisation & IA", "API REST"],
+    stack: ["Power BI", "Power BI Service"],
     problem:
-      "Un call center sénégalais recevait un volume élevé d’appels pour des questions répétitives (horaires, statut de commande, FAQ). Les équipes étaient saturées, les temps d’attente augmentaient et les agents avaient moins de temps pour les dossiers complexes ou les réclamations. Il fallait filtrer les demandes simples sans dégrader l’expérience client.",
+      "Une insécurité routière persistante : malgré une baisse d’environ 11,9 % des victimes totales, le volume reste critique (195 700 victimes sur l’année). Points d’alerte majeurs : vulnérabilité par infrastructure (145 000 accidents sur routes à chaussée unique — single carriageway —, principal point noir) ; typologie des véhicules (les voitures particulières impliquées dans l’écrasante majorité des cas, 155 804 victimes, loin devant motos et bus) ; zones à risque (urbain nettement plus accidentogène, 61,95 %, que le rural) ; pic temporel en novembre (conditions météo et baisse de luminosité) ; concentration géographique extrême autour des grandes métropoles.",
     solution:
-      "Nous avons mis en place un espace self-care (site Next.js) où les clients peuvent consulter la FAQ, vérifier le statut de leur demande ou de leur commande, et obtenir des réponses instantanées. Un assistant automatisé (chat ou formulaire guidé) traite les demandes les plus fréquentes et oriente vers un agent humain uniquement quand c’est nécessaire. L’ensemble est relié aux APIs du centre d’appels pour garder une vue unifiée des interactions et éviter les doublons.",
+      "Tableau de bord décisionnel (React, Next.js, Power BI) pour piloter la prévention. Axes d’amélioration intégrés : (1) Infrastructures — sécurisation des single carriageways (séparateurs de voies, accotements, zones de dépassement), urbanisme apaisé en zone urbaine (zones 30, protection des carrefours) ; (2) Prévention et régulation — campagnes ciblées octobre-novembre (visibilité, pneus, fatigue), renforcement des contrôles techniques et de la surveillance automatisée sur les axes urbains denses ; (3) Éclairage et visibilité — 26,16 % des victimes liées à la nuit ou au mauvais éclairage : modernisation du réseau (éclairage LED intelligent aux points critiques). Cartes, graphiques et filtres pour prioriser les actions.",
     results: [
-      "Réduction nette du volume d’appels et de demandes simples traités par les agents",
-      "Agents recentrés sur les cas à forte valeur et les situations sensibles",
-      "Temps de réponse global amélioré et temps d’attente réduit pour les clients",
-      "Meilleure expérience pour les clients autonomes qui trouvent une réponse immédiate"
-    ],
-    featured: false,
-    category: "Automatisation & IA"
-  },
-  {
-    id: "senstats-dashboard",
-    slug: "senstats-dashboard",
-    title: "SenStats Dashboard",
-    tagline: "Tableau de bord décisionnel pour un réseau de boutiques au Sénégal.",
-    cover: "/projects/senstats-dashboard/page-1.png",
-    hero: "/projects/senstats-dashboard/page-1.png",
-    images: [
-      "/projects/senstats-dashboard/page-1.png",
-      "/projects/senstats-dashboard/page-2.png",
-      "/projects/senstats-dashboard/page-3.png",
-      "/projects/senstats-dashboard/page-4.png",
-      "/projects/senstats-dashboard/page-5.png"
-    ],
-    video: "",
-    stack: ["React", "Next.js", "BI & Data", "Excel / SQL"],
-    problem:
-      "Les responsables n’avaient pas une vue claire et en temps quasi réel sur les ventes par boutique et par produit.",
-    solution:
-      "Conception d’un tableau de bord interactif avec filtres par période, région et magasin, alimenté par les données de caisse.",
-    results: [
-      "Décisions plus rapides sur les réassorts",
-      "Identification des produits les plus rentables",
-      "Meilleure visibilité sur les performances de chaque boutique"
+      "Identification des points noirs (chaussées à voie unique, zones urbaines, pic de novembre)",
+      "Pilotage des axes : infrastructures, campagnes ciblées, éclairage aux points critiques",
+      "Décisions fondées sur la typologie des véhicules et la concentration géographique",
+      "Meilleure priorisation des investissements et de la prévention pour les gestionnaires"
     ],
     featured: false,
     category: "Tableaux de bord & Data"
   },
   {
-    id: "sahel-insights",
-    slug: "sahel-insights",
-    title: "Sahel Insights",
-    tagline: "Dashboard marketing pour suivre les campagnes digitales d’une marque sénégalaise.",
-    cover: "/projects/sahel-insights/page-1.png",
-    hero: "/projects/sahel-insights/page-1.png",
+    id: "cas-des-ressources-humaines",
+    slug: "cas-des-ressources-humaines",
+    title: "Cas des ressources humaines",
+    tagline:
+      "Dashboard RH pour piloter effectifs, absences, recrutement et formation dans une structure à forte croissance.",
+    cover: "/projects/Cas_des_ressources_humaines/page-1.png",
+    hero: "/projects/Cas_des_ressources_humaines/page-1.png",
     images: [
-      "/projects/sahel-insights/page-1.png",
-      "/projects/sahel-insights/page-2.png",
-      "/projects/sahel-insights/page-3.png",
-      "/projects/sahel-insights/page-4.png",
-      "/projects/sahel-insights/page-5.png"
+      "/projects/Cas_des_ressources_humaines/page-1.png",
+      "/projects/Cas_des_ressources_humaines/page-2.png",
+      "/projects/Cas_des_ressources_humaines/page-3.png",
+      "/projects/Cas_des_ressources_humaines/page-4.png",
+      "/projects/Cas_des_ressources_humaines/page-5.png"
     ],
     video: "",
-    stack: ["Next.js", "BI & Data", "Excel / SQL"],
+    stack: ["Power BI", "Power BI Service"],
     problem:
-      "Les équipes marketing devaient passer par plusieurs plateformes pour analyser les performances des campagnes.",
+      "Déséquilibre de la structure de l’emploi et satisfaction mitigée. L’analyse des données révèle trois points de friction majeurs : (1) Déséquilibre de genre marqué — prédominance masculine nette, notamment en R&D et dans les 25-44 ans ; (2) Satisfaction au travail perfectible — note moyenne 2,73/4, 289 employés au niveau le plus bas (niveau 1), Sales Representatives particulièrement touchés ; (3) Écart de revenus par rôle — disparité massive entre Managers/Research Directors (16K-17K) et rôles opérationnels (Sales Representatives, Laboratory Technicians autour de 3K), ce qui peut expliquer la satisfaction moyenne.",
     solution:
-      "Centralisation des KPIs (clics, leads, ventes) dans un seul tableau de bord avec filtres et comparaisons.",
+      "Dashboard RH (Power BI, Power BI Service) pour piloter la diversité, l’engagement et la rémunération. Axes d’amélioration intégrés : (1) Diversification et inclusion (DEI) — équilibrage du recrutement (profils féminins en R&D et Sales), gestion des âges (moyenne 36,92 ans, mieux intégrer les 55+ pour le transfert de compétences) ; (2) Engagement employé — plan d’action pour les Sales (environnement, primes), système de reconnaissance et perspectives d’évolution ; (3) Rémunération et formation — révision de la courbe salariale pour réduire l’écart, valorisation des diplômes (formation continue Bachelor vers Master/Doctorate).",
     results: [
-      "Temps d’analyse réduit",
-      "Meilleure compréhension du ROI des campagnes",
-      "Décisions d’investissement plus rapides"
+      "Identification des déséquilibres (genre, satisfaction, rémunération) pour la direction RH",
+      "Pilotage DEI, engagement et courbe salariale via un seul tableau de bord",
+      "Décisions fondées sur les rôles les plus impactés (Sales, Lab Tech) et les tranches d’âge",
+      "Meilleure priorisation des plans d’action (recrutement, formation, reconnaissance)"
     ],
     featured: false,
     category: "Tableaux de bord & Data"
   },
   {
-    id: "kawdata-analytics",
-    slug: "kawdata-analytics",
-    title: "KawData Analytics",
-    tagline: "Outil d’analyse des ventes agro-alimentaires pour un distributeur sénégalais.",
-    cover: "/projects/kawdata-analytics/page-1.png",
-    hero: "/projects/kawdata-analytics/page-1.png",
+    id: "hospital-das",
+    slug: "hospital-das",
+    title: "Hospital DAS",
+    tagline:
+      "Tableau de bord décisionnel pour un établissement de santé : indicateurs cliniques, occupation des lits et pilotage de la qualité des soins.",
+    cover: "/projects/Hospital_das/page-1.png",
+    hero: "/projects/Hospital_das/page-1.png",
     images: [
-      "/projects/kawdata-analytics/page-1.png",
-      "/projects/kawdata-analytics/page-2.png",
-      "/projects/kawdata-analytics/page-3.png",
-      "/projects/kawdata-analytics/page-4.png",
-      "/projects/kawdata-analytics/page-5.png"
+      "/projects/Hospital_das/page-1.png",
+      "/projects/Hospital_das/page-2.png",
+      "/projects/Hospital_das/page-3.png",
+      "/projects/Hospital_das/page-4.png",
+      "/projects/Hospital_das/page-5.png",
+      "/projects/Hospital_das/page-6.png",
+      "/projects/Hospital_das/page-7.png"
     ],
     video: "",
-    stack: ["React", "Next.js", "BI & Data"],
+    stack: ["Power BI", "Power BI Service", "BI & Data", "Excel / SQL"],
     problem:
-      "Les rapports de ventes étaient produits manuellement, avec peu de visibilité sur les tendances par région.",
+      "Un établissement de santé gérait ses indicateurs (occupation, séjours, délais, activité par service) sur des tableaux Excel et des rapports papier. La direction et les cadres médicaux n’avaient pas de vue consolidée en temps quasi réel pour piloter les lits, anticiper les pics d’activité ou suivre la qualité des soins. Les données étaient dispersées et les décisions prises avec retard.",
     solution:
-      "Tableau de bord interactif avec cartes, graphiques et segmentation par produit et zone géographique.",
+      "Nous avons conçu un tableau de bord hospitalier (Power BI, Power BI Service) centralisant les indicateurs clés : occupation des lits par service et par période, durée moyenne de séjour, activité par type de prise en charge, délais et flux. Les vues sont filtrables par date, par service et par type d’indicateur. L’interface permet à la direction et aux responsables de service de suivre les performances, d’identifier les goulots d’étranglement et de partager des rapports ciblés sans ressaisie.",
     results: [
-      "Meilleure planification logistique",
-      "Identification des zones sous-exploitées",
-      "Pilotage plus fin de la stratégie commerciale"
+      "Vision centralisée et à jour des indicateurs pour la direction et les cadres",
+      "Pilotage de l’occupation et des flux pour une meilleure répartition des ressources",
+      "Identification des tendances et des points à améliorer (délais, séjours, activité)",
+      "Réduction du temps passé à produire les reporting et base pour la qualité des soins"
     ],
     featured: false,
     category: "Tableaux de bord & Data"
