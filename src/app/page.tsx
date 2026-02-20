@@ -255,8 +255,8 @@ export default function HomePage() {
                 "IA",
                 "Figma",
                 "Canva",
-                "Flutter",
-                "React Native"
+                "Python",
+                "Power BI"
               ].map((tech) => (
                 <span
                   key={tech}

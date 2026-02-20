@@ -25,6 +25,8 @@ export function ProjectImage({
 }: ProjectImageProps) {
   const [failed, setFailed] = useState(false);
   const effectiveSrc = failed ? FALLBACK : src;
+  // Images locales (/projects/...) : pas d'optimisation pour éviter les échecs d'affichage (ex. ndakaru-consulting)
+  const isLocal = effectiveSrc.startsWith("/");
 
   return (
     <Image
@@ -34,6 +36,7 @@ export function ProjectImage({
       className={className}
       sizes={sizes}
       priority={priority}
+      unoptimized={isLocal}
       loading={priority ? "eager" : "lazy"}
       placeholder="blur"
       blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iIzEwMTcyYSIvPjwvc3ZnPg=="

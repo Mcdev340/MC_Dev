@@ -102,7 +102,8 @@ const projects: ProjectData[] = [
     id: "senbiz-solutions",
     slug: "senbiz-solutions",
     title: "SenBiz Solutions",
-    tagline: "Plateforme B2B pour centraliser les opérations d’une PME sénégalaise.",
+    tagline:
+      "Plateforme B2B unifiée pour une PME sénégalaise : ventes, stocks, commandes et facturation dans une seule interface.",
     cover: "/projects/senbiz-solutions/page-1.png",
     hero: "/projects/senbiz-solutions/page-1.png",
     images: [
@@ -115,13 +116,14 @@ const projects: ProjectData[] = [
     video: "",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     problem:
-      "Une PME sénégalaise gérait ses ventes, stocks et factures sur plusieurs outils différents, avec beaucoup de perte de temps.",
+      "Une PME sénégalaise gérait ses ventes, stocks, commandes et facturation sur plusieurs outils (Excel, mails, carnets), sans vue d’ensemble. Les doublons de saisie, les oublis et les délais de mise à jour compliquaient le pilotage et la relation avec les clients. Ils avaient besoin d’une solution unique, fiable et accessible pour toute l’équipe.",
     solution:
-      "Mise en place d’une solution unifiée pour suivre les clients, les commandes, la facturation et les stocks dans une seule interface web.",
+      "Nous avons conçu et déployé une plateforme web (Next.js, TypeScript, PostgreSQL) centralisant les clients, les commandes, la facturation et les stocks dans une seule interface. Chaque acteur dispose d’un accès adapté à son rôle ; les données sont synchronisées en temps réel et la traçabilité des opérations est assurée. L’interface a été pensée pour être simple à prendre en main, même pour des équipes peu habituées aux outils numériques.",
     results: [
-      "Vision centralisée de l’activité",
-      "Réduction des erreurs de saisie",
-      "Gain de temps sur la gestion quotidienne"
+      "Vision centralisée et à jour de l’activité pour la direction",
+      "Réduction des erreurs de saisie et des doublons",
+      "Gain de temps significatif sur la gestion quotidienne et les reporting",
+      "Base solide pour scaler l’activité sans multiplier les outils"
     ],
     featured: false,
     category: "Solutions pour entreprises"
@@ -130,7 +132,8 @@ const projects: ProjectData[] = [
     id: "sahel-logistics",
     slug: "sahel-logistics",
     title: "Sahel Logistics",
-    tagline: "Plateforme de suivi des livraisons pour une entreprise de logistique au Sénégal.",
+    tagline:
+      "Portail de suivi des livraisons en temps réel pour une entreprise de logistique au Sénégal : colis, tournées et incidents centralisés.",
     cover: "/projects/sahel-logistics/page-1.png",
     hero: "/projects/sahel-logistics/page-1.png",
     images: [
@@ -138,18 +141,22 @@ const projects: ProjectData[] = [
       "/projects/sahel-logistics/page-2.png",
       "/projects/sahel-logistics/page-3.png",
       "/projects/sahel-logistics/page-4.png",
-      "/projects/sahel-logistics/page-5.png"
+      "/projects/sahel-logistics/page-5.png",
+      "/projects/sahel-logistics/page-6.png",
+      "/projects/sahel-logistics/page-7.png",
+      "/projects/sahel-logistics/page-8.png"
     ],
     video: "",
     stack: ["Next.js", "Tailwind CSS", "API REST"],
     problem:
-      "Les équipes terrain et le siège n’avaient pas la même information sur l’état des livraisons.",
+      "Une entreprise de logistique au Sénégal gérait les livraisons par téléphone et feuilles papier : le siège et les équipes terrain n’avaient pas la même information sur l’état des colis et des tournées. Les retards et incidents étaient difficiles à anticiper, et les clients B2B demandaient des mises à jour sans réponse fiable. Il fallait une visibilité partagée et en temps réel.",
     solution:
-      "Mise en place d’un portail web pour suivre en temps réel les colis, les tournées et les incidents.",
+      "Nous avons mis en place un portail web (Next.js) relié aux APIs métier : suivi des colis, planification et suivi des tournées, enregistrement des incidents et alertes. Les chauffeurs et le back-office voient la même donnée ; les clients B2B peuvent consulter le statut de leurs livraisons. L’interface est utilisable sur mobile pour les équipes terrain et sur desktop pour le siège.",
     results: [
-      "Meilleure coordination entre les équipes",
-      "Moins de litiges sur les livraisons",
-      "Visibilité en temps réel pour les clients B2B"
+      "Coordination renforcée entre siège et terrain, une seule source de vérité",
+      "Réduction des litiges et des appels de relance grâce à la traçabilité",
+      "Visibilité en temps réel pour les clients B2B, meilleure satisfaction",
+      "Pilotage plus réactif des retards et incidents"
     ],
     featured: false,
     category: "Solutions pour entreprises"
@@ -158,7 +165,8 @@ const projects: ProjectData[] = [
     id: "ndakaru-consulting",
     slug: "ndakaru-consulting",
     title: "Ndakaru Consulting",
-    tagline: "Espace client pour une société de conseil basée à Dakar.",
+    tagline:
+      "Portail client sécurisé pour une société de conseil à Dakar : projets, livrables et factures accessibles en un seul endroit.",
     cover: "/projects/ndakaru-consulting/page-1.png",
     hero: "/projects/ndakaru-consulting/page-1.png",
     images: [
@@ -166,18 +174,21 @@ const projects: ProjectData[] = [
       "/projects/ndakaru-consulting/page-2.png",
       "/projects/ndakaru-consulting/page-3.png",
       "/projects/ndakaru-consulting/page-4.png",
-      "/projects/ndakaru-consulting/page-5.png"
+      "/projects/ndakaru-consulting/page-5.png",
+      "/projects/ndakaru-consulting/page-6.png",
+      "/projects/ndakaru-consulting/page-7.png"
     ],
     video: "",
     stack: ["Next.js", "TypeScript", "PostgreSQL"],
     problem:
-      "Les comptes-rendus de mission et documents étaient envoyés par mail, difficiles à retrouver.",
+      "Une société de conseil basée à Dakar envoyait comptes-rendus de mission, livrables et factures par mail. Les clients perdaient des pièces, demandaient des renvois et l’équipe passait du temps à rechercher les bons documents. Il fallait un espace dédié, sécurisé et professionnel où chaque client retrouve l’historique de ses missions et de ses échanges.",
     solution:
-      "Création d’un portail sécurisé où chaque client retrouve ses projets, livrables et factures.",
+      "Nous avons créé un portail client (Next.js, TypeScript, PostgreSQL) avec authentification sécurisée : chaque client accède uniquement à ses projets, livrables et factures. Les documents sont organisés par mission et par type ; l’équipe support peut déposer les nouveaux livrables sans ressaisie. L’interface est sobre et rassurante pour des décideurs et des responsables projet.",
     results: [
-      "Meilleure expérience client",
-      "Centralisation des documents",
-      "Gain de temps pour l’équipe support"
+      "Meilleure expérience client : accès autonome à tous les documents",
+      "Centralisation des livrables et factures, plus de pièces perdues",
+      "Gain de temps pour l’équipe support et moins de demandes de renvoi",
+      "Image professionnelle renforcée auprès des clients"
     ],
     featured: false,
     category: "Solutions pour entreprises"
