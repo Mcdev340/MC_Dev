@@ -81,5 +81,19 @@ export const pricingItems: PricingItem[] = [
       "Rapports et indicateurs clés"
     ],
     emoji: "📊"
+  },
+  {
+    id: "affiche-branding",
+    title: "Affiche & branding",
+    description:
+      "Création d'affiches, supports visuels et identité de marque pour renforcer votre image et votre crédibilité.",
+    price: "À partir de 300 000 FCFA",
+    features: [
+      "Création d'affiches et supports visuels",
+      "Logo et identité visuelle",
+      "Charte graphique (optionnel)",
+      "Fichiers prêts pour impression et web"
+    ],
+    emoji: "🎨"
   }
 ];

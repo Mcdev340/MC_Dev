@@ -143,6 +143,32 @@ export default function HomePage() {
                 </ul>
               </div>
 
+              <div>
+                <p className="text-sm font-semibold text-white mb-2">
+                  🎨 Affiche &amp; Branding
+                </p>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <span className="font-medium text-white/90">
+                      🔹 Création d&apos;affiches et supports visuels
+                    </span>
+                    <p className="text-white/70 mt-0.5">
+                      Des visuels percutants pour vos campagnes, événements et
+                      communication en ligne ou imprimée.
+                    </p>
+                  </li>
+                  <li>
+                    <span className="font-medium text-white/90">
+                      🔹 Branding et identité visuelle
+                    </span>
+                    <p className="text-white/70 mt-0.5">
+                      Cohérence de votre image de marque : logos, charte
+                      graphique et supports pour renforcer votre positionnement.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+
             </div>
           </div>
         </div>

@@ -30,7 +30,7 @@ const delayOptions = [
 export function ContactForm() {
   const [state, setState] = useState<FormState>("idle");
 
-  const endpoint = "https://formspree.io/f/xxxxxxxx"; // TODO: remplacer par ton endpoint
+  const endpoint = "https://formspree.io/f/mkovpnbz";
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -5,6 +5,7 @@ import { WHATSAPP_MESSAGES, WHATSAPP_NUMBER } from "@/lib/constants";
 
 function getMessageForPath(pathname: string): string {
   if (pathname.startsWith("/services")) return WHATSAPP_MESSAGES.services;
+  if (pathname.startsWith("/tarifs")) return WHATSAPP_MESSAGES.tarifs;
   if (pathname.startsWith("/portfolio")) return WHATSAPP_MESSAGES.portfolio;
   if (pathname.startsWith("/processus")) return WHATSAPP_MESSAGES.processus;
   if (pathname.startsWith("/contact")) return WHATSAPP_MESSAGES.contact;
@@ -37,4 +38,3 @@ export function WhatsAppFloat() {
     </a>
   );
 }
-

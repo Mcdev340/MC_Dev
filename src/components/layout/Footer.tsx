@@ -35,6 +35,9 @@ export function Footer() {
               Création de sites vitrines, apps web et solutions digitales
               sur mesure pour PME, startups et entrepreneurs.
             </p>
+            <p className="text-sm text-white/60">
+              Devis gratuit, réponse sous 24-48h.
+            </p>
           </div>
 
           {/* Grille plus souple : 1 col sur mobile, 2 cols sur tablette, 3 cols sur desktop */}
@@ -87,6 +90,7 @@ export function Footer() {
                 <li>Applications web</li>
                 <li>Automatisation &amp; chatbots</li>
                 <li>Data &amp; tableaux de bord</li>
+                <li>Affiche &amp; branding</li>
               </ul>
             </div>
 

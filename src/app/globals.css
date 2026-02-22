@@ -69,15 +69,6 @@ body {
 [data-theme="light"] .bg-background\/95 {
   background-color: rgba(241, 245, 249, 0.95) !important;
 }
-[data-theme="light"] .theme-toggle {
-  border-color: var(--theme-border);
-  background: rgba(0, 0, 0, 0.04);
-  color: var(--theme-fg-muted);
-}
-[data-theme="light"] .theme-toggle:hover {
-  background: rgba(0, 0, 0, 0.08);
-  color: var(--theme-fg);
-}
 [data-theme="light"] .xl\:hidden.bg-background.border-white\/10,
 [data-theme="light"] .border-l.border-white\/10 {
   background-color: var(--theme-bg);

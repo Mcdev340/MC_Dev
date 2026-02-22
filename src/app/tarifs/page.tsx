@@ -6,7 +6,7 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Tarifs – Réalisations et prestations",
   description:
-    "Tarifs indicatifs pour sites vitrines, e-commerce, applications web, automatisation et data. Devis gratuit et sans engagement pour votre projet à Dakar."
+    "Tarifs indicatifs pour sites vitrines, e-commerce, applications web, automatisation, data et affiche & branding. Devis gratuit, sans engagement, à Dakar."
 };
 
 export default function TarifsPage() {

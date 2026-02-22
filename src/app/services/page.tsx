@@ -71,6 +71,25 @@ const servicesGrid = [
       }
     ],
     footer: "Passez d'une gestion intuitive à une gestion pilotée par la donnée."
+  },
+  {
+    title: "Affiche & Branding",
+    emoji: "🎨",
+    intro: "Une image de marque cohérente et professionnelle",
+    description:
+      "Je vous accompagne sur la création d'affiches, supports visuels et l'identité de marque pour que votre entreprise soit reconnue et mémorable.",
+    items: [
+      {
+        title: "Création d'affiches et supports visuels",
+        description:
+          "Visuels percutants pour vos campagnes, événements et communication en ligne ou imprimée."
+      },
+      {
+        title: "Branding et identité visuelle",
+        description:
+          "Logos, charte graphique et supports cohérents pour renforcer votre positionnement et votre crédibilité."
+      }
+    ]
   }
 ];
 

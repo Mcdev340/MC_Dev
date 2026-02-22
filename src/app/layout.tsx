@@ -64,20 +64,10 @@ export const viewport: Viewport = {
   viewportFit: "cover"
 };
 
-const themeScript = `
-(function() {
-  try {
-    var t = localStorage.getItem('mcdev-theme');
-    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans">
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd />
         <AnalyticsScripts />
         <div className="min-h-screen flex flex-col bg-background text-foreground overflow-x-hidden w-full min-w-0">

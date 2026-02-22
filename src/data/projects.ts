@@ -23,7 +23,8 @@ export type ProjectData = {
     | "E-commerce"
     | "Tableaux de bord & Data"
     | "Solutions pour entreprises"
-    | "Automatisation & IA";
+    | "Automatisation & IA"
+    | "Affiche & Branding";
 };
 
 export const categories: ProjectData["category"][] = [
@@ -32,7 +33,8 @@ export const categories: ProjectData["category"][] = [
   "E-commerce",
   "Tableaux de bord & Data",
   "Solutions pour entreprises",
-  "Automatisation & IA"
+  "Automatisation & IA",
+  "Affiche & Branding"
 ];
 
 const projects: ProjectData[] = [
@@ -448,8 +450,6 @@ const projects: ProjectData[] = [
     category: "E-commerce"
   }
 ];
-
-export default projects;
 
 export function getProjectBySlug(slug: string): ProjectData | undefined {
   return projects.find((p) => p.slug === slug);
