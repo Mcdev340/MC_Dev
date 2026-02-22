@@ -14,6 +14,8 @@ export const WHATSAPP_MESSAGES = {
   processus:
     "Bonjour Moussa,\n\nJe souhaite être accompagné(e) sur la création de mon projet et ai consulté votre page Processus.\n\nMerci de me recontacter.",
   contact:
-    "Bonjour Moussa,\n\nJe viens de consulter votre page Contact et souhaite lancer un projet avec vous.\n\nPourriez-vous me recontacter ?"
+    "Bonjour Moussa,\n\nJe viens de consulter votre page Contact et souhaite lancer un projet avec vous.\n\nPourriez-vous me recontacter ?",
+  tarifs:
+    "Bonjour Moussa,\n\nJ'ai consulté vos tarifs et souhaite obtenir un devis pour un projet.\n\nMerci de me recontacter."
 } as const;
 

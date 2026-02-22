@@ -258,7 +258,6 @@ const projects: ProjectData[] = [
     featured: false,
     category: "Automatisation & IA"
   },
- 
   {
     id: "accidents-de-la-route",
     slug: "accidents-de-la-route",

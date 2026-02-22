@@ -7,6 +7,7 @@ const navItems = [
   { href: "/", label: "Accueil" },
   { href: "/a-propos", label: "À propos" },
   { href: "/services", label: "Services" },
+  { href: "/tarifs", label: "Tarifs" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/processus", label: "Processus" },
   { href: "/faq", label: "FAQ" }
