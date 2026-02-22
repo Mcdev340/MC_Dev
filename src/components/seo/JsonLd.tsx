@@ -6,9 +6,9 @@ export function JsonLd() {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: "Moussa Corréa",
-    jobTitle: "Développeur Web Freelance",
+    jobTitle: "Consultant en solutions digitales & performance",
     description:
-      "Développeur web freelance à Dakar, Sénégal. Spécialisé en sites vitrines Next.js, applications web React/Django, automatisation et solutions digitales pour PME et entrepreneurs.",
+      "Consultant en solutions digitales & performance à Dakar, Sénégal. Spécialisé en sites vitrines Next.js, applications web React/Django, automatisation pour PME et entrepreneurs.",
     url: SITE_URL,
     image: `${SITE_URL}/logo1.png`,
     address: {
@@ -38,7 +38,7 @@ export function JsonLd() {
     url: SITE_URL,
     name: "MC Dev – Moussa Corréa",
     description:
-      "Développeur web freelance à Dakar. Sites vitrines, applications web, automatisation.",
+      "Consultant en solutions digitales & performance à Dakar. Sites vitrines, applications web, automatisation.",
     inLanguage: "fr-FR",
     publisher: { "@id": `${SITE_URL}/#person` },
   };

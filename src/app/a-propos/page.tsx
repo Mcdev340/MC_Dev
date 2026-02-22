@@ -6,7 +6,7 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "À propos – Technicien Supérieur en Analyse de Performance Digital",
   description:
-    "Moussa Corréa – Développeur web freelance à Dakar, Sénégal. Technicien Supérieur en Analyse de Performance Digital. React, Django, automatisation et solutions data pour entreprises."
+    "Moussa Corréa – Consultant en solutions digitales & performance à Dakar, Sénégal. Technicien Supérieur en Analyse de Performance Digital. React, Django, automatisation et solutions data pour entreprises."
 };
 
 export default function AProposPage() {
@@ -64,7 +64,7 @@ export default function AProposPage() {
             <div className="relative w-full flex-1 min-h-[200px] md:min-h-0 flex items-stretch">
               <Image
                 src="/profile.png"
-                alt="Moussa Corréa, développeur web et solutions digitales"
+                alt="Moussa Corréa, consultant en solutions digitales et performance"
                 width={416}
                 height={520}
                 className="w-full h-full object-cover object-top"

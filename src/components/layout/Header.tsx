@@ -36,7 +36,7 @@ export function Header() {
               Moussa Corréa
             </span>
             <span className="text-xs sm:text-sm text-white/50 hidden sm:block truncate">
-              Développeur web & solutions digitales
+              Consultant en solutions digitales & performance
             </span>
           </div>
         </Link>

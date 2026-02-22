@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "MC Dev – Moussa Corréa",
     short_name: "MC Dev",
     description:
-      "Développeur web freelance à Dakar. Sites vitrines, applications web, automatisation et solutions digitales pour PME.",
+      "Consultant en solutions digitales & performance à Dakar. Sites vitrines, applications web, automatisation pour PME.",
     start_url: "/",
     display: "standalone",
     background_color: "#050816",

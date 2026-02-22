@@ -20,7 +20,7 @@ export const pricingItems: PricingItem[] = [
     title: "Site vitrine",
     description:
       "Site professionnel, responsive et optimisé SEO. Idéal pour présenter votre activité et générer des contacts.",
-    price: "À partir de 350 000 FCFA",
+    price: "À partir de 250 000 FCFA",
     features: [
       "Design sur mesure ou template premium",
       "5 à 10 pages",
@@ -34,7 +34,7 @@ export const pricingItems: PricingItem[] = [
     title: "Site e-commerce",
     description:
       "Boutique en ligne sécurisée, gestion des produits et des commandes, paiement en ligne.",
-    price: "À partir de 800 000 FCFA",
+    price: "À partir de 600 000 FCFA",
     features: [
       "Catalogue produits illimité",
       "Paiement en ligne (Stripe, etc.)",
@@ -48,7 +48,7 @@ export const pricingItems: PricingItem[] = [
     title: "Application web sur mesure",
     description:
       "Outil adapté à vos processus : gestion interne, portail client, tableau de bord, automatisation.",
-    price: "À partir de 1 000 000 FCFA",
+    price: "À partir de 900 000 FCFA",
     features: [
       "Fonctionnalités définies avec vous",
       "Design et UX sur mesure",
@@ -71,7 +71,7 @@ export const pricingItems: PricingItem[] = [
   },
   {
     id: "data",
-    title: "Data & tableaux de bord",
+    title: "Data & BI",
     description:
       "Mise en forme de vos données, tableaux de bord (Power BI, etc.) et rapports pour piloter votre activité.",
     price: "À partir de 400 000 FCFA",

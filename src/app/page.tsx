@@ -4,13 +4,13 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 import { ProjectImage } from "@/components/portfolio/ProjectImage";
 
 export const metadata: Metadata = {
-  title: "Développeur Web Freelance – Sites vitrines premium orientés business",
+  title: "Consultant en solutions digitales & performance – Sites vitrines, apps web, automatisation",
   description:
-    "Moussa Corréa, développeur web freelance à Dakar (Sénégal). Création de sites vitrines, applications web, automatisation et solutions digitales pour PME et entrepreneurs. Next.js, React, Django.",
+    "Moussa Corréa, consultant en solutions digitales & performance à Dakar (Sénégal). Création de sites vitrines, applications web, automatisation pour PME et entrepreneurs. Next.js, React, Django.",
   openGraph: {
-    title: "Moussa Corréa – Développeur Web Freelance | Dakar, Sénégal",
+    title: "Moussa Corréa – Consultant en solutions digitales & performance | Dakar, Sénégal",
     description:
-      "Sites vitrines, applications web, automatisation. Développeur freelance à Dakar pour PME et startups.",
+      "Sites vitrines, applications web, automatisation. Consultant en solutions digitales & performance à Dakar pour PME et startups.",
     url: "/",
   },
 };

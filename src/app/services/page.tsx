@@ -5,7 +5,7 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Services – Solutions digitales pour faire grandir votre entreprise",
   description:
-    "Services développeur web à Dakar : sites vitrines, e-commerce, applications web, applications mobiles, automatisation, chatbots et data. PME et entrepreneurs au Sénégal."
+    "Services consultant en solutions digitales & performance à Dakar : sites vitrines, e-commerce, applications web, automatisation, chatbots et data. PME et entrepreneurs au Sénégal."
 };
 
 const servicesGrid = [

@@ -7,7 +7,7 @@ import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 export const metadata: Metadata = {
   title: "Portfolio – Solutions digitales & réalisations",
   description:
-    "Optima IA et autres réalisations : sites vitrines, applications web et mobiles. Moussa Corréa, développeur freelance à Dakar."
+    "Optima IA et autres réalisations : sites vitrines, applications web et mobiles. Moussa Corréa, consultant en solutions digitales & performance à Dakar."
 };
 
 type Props = { searchParams: Promise<{ domaine?: string }> };

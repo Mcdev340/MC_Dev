@@ -27,7 +27,7 @@ export function Footer() {
                   Moussa Corréa
                 </span>
                 <span className="text-sm text-white/50">
-                  Développeur web & solutions digitales
+                  Consultant en solutions digitales & performance
                 </span>
               </div>
             </div>
