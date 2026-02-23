@@ -455,14 +455,20 @@ const projects: ProjectData[] = [
     title: "Trouvez votre voiture d'occasion idéale avec OccazCar",
     tagline:
       "Plateforme web moderne pour acheter et vendre des voitures d'occasion en toute confiance, avec un parcours simple et sécurisé.",
-    cover: "/projects/Occazcar/page-1.png",
-    hero: "/projects/Occazcar/page-1.png",
+    cover: "/projects/Occazcar/page 1.png",
+    hero: "/projects/Occazcar/page 1.png",
     images: [
-      "/projects/Occazcar/page-1.png",
-      "/projects/Occazcar/page-2.png",
-      "/projects/Occazcar/page-3.png",
-      "/projects/Occazcar/page-4.png",
-      "/projects/Occazcar/page-5.png"
+      "/projects/Occazcar/page 1.png",
+      "/projects/Occazcar/page 2.png",
+      "/projects/Occazcar/page 3.png",
+      "/projects/Occazcar/page 4.png",
+      "/projects/Occazcar/page 5.png",
+      "/projects/Occazcar/page 6.png",
+      "/projects/Occazcar/page 7.png",
+      "/projects/Occazcar/page 8.png",
+      "/projects/Occazcar/page 9.png",
+      "/projects/Occazcar/page 10.png",
+      "/projects/Occazcar/page 11.png"
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn-ui"],
     problem:
@@ -483,13 +489,22 @@ const projects: ProjectData[] = [
     title: "Plateforme Numerique de Gestion de plaintes Citoyenne",
     tagline:
       "SAMA PLAINTE, une plateforme numérique innovante conçue pour améliorer la gestion des plaintes citoyennes au Sénégal.",
-    cover: "/projects/Gestion_Plaintes_Citoyenne/page-1.png",
-    hero: "/projects/Gestion_Plaintes_Citoyenne/page-1.png",
+    cover: "/projects/gestion_plaintes_citoyenne/page 1.png",
+    hero: "/projects/gestion_plaintes_citoyenne/page 1.png",
     images: [
-      "/projects/Gestion_Plaintes_Citoyenne/page-1.png",
-      "/projects/Gestion_Plaintes_Citoyenne/page-2.png",
-      "/projects/Gestion_Plaintes_Citoyenne/page-3.png",
-      "/projects/Gestion_Plaintes_Citoyenne/page-4.png"
+      "/projects/gestion_plaintes_citoyenne/page 1.png",
+      "/projects/gestion_plaintes_citoyenne/page 2.png",
+      "/projects/gestion_plaintes_citoyenne/page 3.png",
+      "/projects/gestion_plaintes_citoyenne/page 4.png",
+      "/projects/gestion_plaintes_citoyenne/page 5.png",
+      "/projects/gestion_plaintes_citoyenne/page 6.png",
+      "/projects/gestion_plaintes_citoyenne/page 7.png",
+      "/projects/gestion_plaintes_citoyenne/page 8.png",
+      "/projects/gestion_plaintes_citoyenne/page 9.png",
+      "/projects/gestion_plaintes_citoyenne/page 10.png",
+      "/projects/gestion_plaintes_citoyenne/page 11.png",
+      "/projects/gestion_plaintes_citoyenne/page 12.png",
+      "/projects/gestion_plaintes_citoyenne/page 13.png"
     ],
     stack: ["React", "Django", "PostgreSQL"],
     problem:
@@ -506,29 +521,28 @@ const projects: ProjectData[] = [
     category: "Applications métier"
   },
   {
-    id: "planning-clinique",
-    slug: "planning-clinique",
-    title: "Planning pour clinique",
+    id: "sama-ouvrier",
+    slug: "sama-ouvrier",
+    title: "Sama Ouvrier",
     tagline:
-      "Outil métier pour gérer les rendez-vous, les salles et les plannings des praticiens dans une clinique privée.",
-    cover: "/projects/Planning_clinique/page-1.png",
-    hero: "/projects/Planning_clinique/page-1.png",
+      "Place de marché moderne pour mettre en relation clients et artisans de confiance avec un suivi structuré.",
+    cover: "/projects/sama_ouvrier/page-1.png",
+    hero: "/projects/sama_ouvrier/page-1.png",
     images: [
-      "/projects/Planning_clinique/page-1.png",
-      "/projects/Planning_clinique/page-2.png",
-      "/projects/Planning_clinique/page-3.png",
-      "/projects/Planning_clinique/page-4.png"
+      "/projects/sama_ouvrier/page-1.png",
+      "/projects/sama_ouvrier/page-2.png",
+      "/projects/sama_ouvrier/page-3.png",
+      "/projects/sama_ouvrier/page-4.png"
     ],
-    video: "",
-    stack: ["Next.js", "Node.js", "PostgreSQL"],
+    stack: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
     problem:
-      "La clinique coordonnait les rendez-vous des patients par téléphone et sur papier. Les conflits de planning (salles, praticiens) étaient fréquents et le temps d’attente difficile à anticiper.",
+      "Difficulté à mettre en relation clients et artisans de confiance faute de place de marché centralisée. Recherche peu structurée (bouche à oreille, petites annonces éparses), manque de visibilité et de professionnalisation pour les artisans (peu d’outils pour présenter un portfolio, se différencier, recueillir des avis) et suivi des échanges très dispersé entre téléphone, WhatsApp et autres canaux, sans tableau de bord ni mécanismes clairs de confiance.",
     solution:
-      "Conception d’une application métier permettant de réserver des créneaux, d’attribuer les salles et de visualiser en un coup d’œil la charge de chaque praticien. Les secrétaires disposent d’une interface claire pour planifier, déplacer ou annuler les rendez-vous.",
+      "Sama Ouvrier est une plateforme web moderne construite avec React et TypeScript, proposant des pages dédiées pour les tableaux de bord artisans et clients, des profils et portfolios d’artisans, la gestion d’annonces, et une mise en relation structurée. La plateforme intègre Supabase pour la gestion des données, des contexts pour l’authentification, les notifications et le thème, ainsi qu’un chatbot IA pour guider les utilisateurs. L’interface s’appuie sur une bibliothèque de composants UI réutilisables pour offrir une expérience cohérente, responsive et professionnelle.",
     results: [
-      "Meilleure répartition de la charge entre praticiens",
-      "Réduction des conflits de planning et des temps d’attente",
-      "Expérience plus fluide pour les patients comme pour le personnel"
+      "Pour les clients : recherche d’artisan plus rapide et plus fiable grâce aux filtres par métier, localisation et aux profils détaillés avec avis",
+      "Pour les artisans : gain de visibilité et d’image professionnelle via un profil complet, un portfolio et une gestion d’annonces avec options premium",
+      "Pour la plateforme : base technique solide et évolutive (React/TS, Supabase, composants UI, hooks personnalisés) prête à accueillir de nouveaux cas d’usage"
     ],
     featured: false,
     category: "Applications métier"
