@@ -92,7 +92,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             <h3 className="text-sm font-semibold uppercase tracking-wider text-accent-soft">
               Problématique
             </h3>
-            <p className="text-base text-white/70 leading-relaxed">
+            <p className="text-base text-white/70 leading-relaxed whitespace-pre-line">
               {project.problem}
             </p>
           </div>
@@ -100,7 +100,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             <h3 className="text-sm font-semibold uppercase tracking-wider text-accent-soft">
               Solution
             </h3>
-            <p className="text-base text-white/70 leading-relaxed">
+            <p className="text-base text-white/70 leading-relaxed whitespace-pre-line">
               {project.solution}
             </p>
           </div>

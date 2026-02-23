@@ -448,6 +448,118 @@ const projects: ProjectData[] = [
     ],
     featured: false,
     category: "E-commerce"
+  },
+  {
+    id: "occazcar",
+    slug: "occazcar",
+    title: "Trouvez votre voiture d'occasion idéale avec OccazCar",
+    tagline:
+      "Plateforme web moderne pour acheter et vendre des voitures d'occasion en toute confiance, avec un parcours simple et sécurisé.",
+    cover: "/projects/Occazcar/page-1.png",
+    hero: "/projects/Occazcar/page-1.png",
+    images: [
+      "/projects/Occazcar/page-1.png",
+      "/projects/Occazcar/page-2.png",
+      "/projects/Occazcar/page-3.png",
+      "/projects/Occazcar/page-4.png",
+      "/projects/Occazcar/page-5.png"
+    ],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn-ui"],
+    problem:
+      "Le marché de la voiture d'occasion manque de confiance, de transparence et de simplicité : les acheteurs ont du mal à vérifier l'historique du véhicule, la fiabilité du vendeur et à comparer les offres, tandis que les vendeurs peinent à toucher un large public, à valoriser leurs annonces et à gérer la partie administrative et sécurité. Les parcours sont éclatés entre sites d'annonces, garages, banques et démarches administratives, sans outil unifié ni back-office professionnel.",
+    solution:
+      "OccazCar est une plateforme web moderne d'achat/vente de voitures d'occasion, construite avec React, TypeScript, Vite, Tailwind et shadcn-ui. Elle propose un catalogue de voitures avec recherche et filtres avancés, un système de comptes pour acheteurs et vendeurs (gestion de profil, annonces, favoris), un back-office administrateur simulé pour la modération, les statistiques et la sécurité, ainsi qu'un chatbot CarBot qui accompagne les utilisateurs dans leurs démarches et assiste l'administrateur dans la vue globale de la plateforme. L'interface est moderne, responsive, avec gestion du thème clair/sombre.",
+    results: [
+      "Espace dédié pour les vendeurs et acheteurs : création de compte, dépôt et gestion des annonces de voitures dans une interface claire",
+      "Parcours d'achat plus structuré et rassurant pour les acheteurs grâce au catalogue filtrable et aux informations centralisées",
+      "Back-office administrateur simulé permettant de visualiser les statistiques globales, de suivre la modération et les aspects sécurité de la plateforme"
+    ],
+    featured: false,
+    category: "Applications métier"
+  },
+  {
+    id: "gestion-plaintes-citoyenne",
+    slug: "gestion-plaintes-citoyenne",
+    title: "Plateforme Numerique de Gestion de plaintes Citoyenne",
+    tagline:
+      "SAMA PLAINTE, une plateforme numérique innovante conçue pour améliorer la gestion des plaintes citoyennes au Sénégal.",
+    cover: "/projects/Gestion_Plaintes_Citoyenne/page-1.png",
+    hero: "/projects/Gestion_Plaintes_Citoyenne/page-1.png",
+    images: [
+      "/projects/Gestion_Plaintes_Citoyenne/page-1.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page-2.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page-3.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page-4.png"
+    ],
+    stack: ["React", "Django", "PostgreSQL"],
+    problem:
+      "Au Sénégal, malgré les efforts constants de modernisation et de digitalisation des services publics, les citoyens rencontrent encore d'importantes difficultés pour transmettre efficacement leurs plaintes et doléances aux autorités compétentes. Les canaux traditionnels de communication demeurent souvent informels, dispersés et peu efficaces, entraînant frustrations, insatisfactions et perte de confiance envers les institutions publiques. Cette situation souligne la nécessité de mettre en place des outils modernes et structurés permettant aux citoyens d'exprimer leurs préoccupations tout en garantissant un traitement rapide, transparent et responsable de celles-ci.",
+    solution:
+      "SAMA PLAINTES est une plateforme web intuitive et moderne qui permet aux citoyens sénégalais de signaler facilement leurs problèmes (eau, électricité, voirie, etc.) aux autorités locales, avec un suivi transparent et un traitement rapide.\n\nPour les citoyens : simplicité au quotidien — Accès 24h/24 sur mobile ou ordinateur via une interface claire en français et wolof. Dépôt de plainte en 3 clics : description, photos/vidéos, localisation GPS auto, niveau d'urgence. Suivi personnel en temps réel (statuts : reçue, assignée, en cours, résolue…) avec notifications SMS/email.\n\nPour les autorités : efficacité centralisée — Plaintes routées automatiquement vers la bonne mairie/service selon localisation et type. Tableaux de bord dédiés : assignation, traitement, messagerie interne, relances auto en cas de retard. Rapports analytiques pour superviseurs (stats, performances, tendances par région).\n\nGains immédiats : zéro papier et moins de déplacements ; délais divisés par 3 grâce à l'automatisation ; transparence totale et évaluations post-résolution ; stack Django/React, prêt pour tout le Sénégal, coût OVH abordable.",
+    results: [
+      "Soumission des plaintes 24/7 sans déplacement physique",
+      "Suivi en temps réel de l’état de chaque dossier par le citoyen",
+      "Meilleure coordination entre services grâce à des workflows numériques",
+      "Plus de transparence et de redevabilité vis-à-vis des citoyens"
+    ],
+    featured: false,
+    category: "Applications métier"
+  },
+  {
+    id: "planning-clinique",
+    slug: "planning-clinique",
+    title: "Planning pour clinique",
+    tagline:
+      "Outil métier pour gérer les rendez-vous, les salles et les plannings des praticiens dans une clinique privée.",
+    cover: "/projects/Planning_clinique/page-1.png",
+    hero: "/projects/Planning_clinique/page-1.png",
+    images: [
+      "/projects/Planning_clinique/page-1.png",
+      "/projects/Planning_clinique/page-2.png",
+      "/projects/Planning_clinique/page-3.png",
+      "/projects/Planning_clinique/page-4.png"
+    ],
+    video: "",
+    stack: ["Next.js", "Node.js", "PostgreSQL"],
+    problem:
+      "La clinique coordonnait les rendez-vous des patients par téléphone et sur papier. Les conflits de planning (salles, praticiens) étaient fréquents et le temps d’attente difficile à anticiper.",
+    solution:
+      "Conception d’une application métier permettant de réserver des créneaux, d’attribuer les salles et de visualiser en un coup d’œil la charge de chaque praticien. Les secrétaires disposent d’une interface claire pour planifier, déplacer ou annuler les rendez-vous.",
+    results: [
+      "Meilleure répartition de la charge entre praticiens",
+      "Réduction des conflits de planning et des temps d’attente",
+      "Expérience plus fluide pour les patients comme pour le personnel"
+    ],
+    featured: false,
+    category: "Applications métier"
+  },
+  {
+    id: "pack-branding-conseil",
+    slug: "pack-branding-conseil",
+    title: "Pack Affiche & Logo pour cabinet de conseil",
+    tagline:
+      "Création d’un logo, d’une mini charte graphique et d’affiches pour professionnaliser l’image d’un cabinet de conseil.",
+    cover: "/projects/Pack_branding_conseil/page-1.png",
+    hero: "/projects/Pack_branding_conseil/page-1.png",
+    images: [
+      "/projects/Pack_branding_conseil/page-1.png",
+      "/projects/Pack_branding_conseil/page-2.png",
+      "/projects/Pack_branding_conseil/page-3.png",
+      "/projects/Pack_branding_conseil/page-4.png"
+    ],
+    video: "",
+    stack: ["Figma", "Illustrator"],
+    problem:
+      "Un cabinet de conseil manquait de cohérence visuelle : ancien logo, supports hétérogènes, difficile de transmettre un positionnement premium à ses prospects.",
+    solution:
+      "Création d’un nouveau logo, d’un système de couleurs et de typographies, ainsi que d’affiches et visuels pour les réseaux sociaux alignés avec le positionnement du cabinet. Tous les éléments ont été livrés dans des formats prêts pour le web et l’impression.",
+    results: [
+      "Image de marque plus professionnelle et cohérente sur tous les supports",
+      "Meilleure perception de la valeur par les prospects",
+      "Base graphique claire pour les futures campagnes marketing"
+    ],
+    featured: false,
+    category: "Affiche & Branding"
   }
 ];
 
