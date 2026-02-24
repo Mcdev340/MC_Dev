@@ -19,7 +19,7 @@ export default function TarifsPage() {
             Tarifs de réalisations
           </h1>
           <p className="text-lg sm:text-xl text-white/80 leading-relaxed">
-            Indications de prix pour les prestations les plus demandées. Chaque projet étant unique, un devis personnalisé vous est remis après échange, sans engagement.
+            Les montants ci-dessous sont des tarifs de base (« à partir de ») pour les prestations les plus demandées. Chaque projet étant unique, un devis personnalisé précise le coût final après échange sur vos besoins — sans engagement.
           </p>
         </header>
 

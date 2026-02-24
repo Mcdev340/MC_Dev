@@ -26,12 +26,12 @@ export function PortfolioGrid({ projects, initialFilter }: PortfolioGridProps) {
         Projets
       </h2>
 
-      {/* Filtre par catégorie */}
-      <div className="flex flex-wrap gap-2">
+      {/* Filtre par catégorie — une seule ligne, défilement horizontal si besoin */}
+      <div className="flex flex-nowrap gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           onClick={() => setFilter("Tous")}
-          className={`rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ${
+          className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ${
             filter === "Tous"
               ? "border-accent bg-accent/20 text-accent-soft"
               : "border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10"
@@ -44,7 +44,7 @@ export function PortfolioGrid({ projects, initialFilter }: PortfolioGridProps) {
             key={cat}
             type="button"
             onClick={() => setFilter(cat)}
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ${
+            className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ${
               filter === cat
                 ? "border-accent bg-accent/20 text-accent-soft"
                 : "border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10"
