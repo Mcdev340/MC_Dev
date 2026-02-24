@@ -526,13 +526,22 @@ const projects: ProjectData[] = [
     title: "Sama Ouvrier",
     tagline:
       "Place de marché moderne pour mettre en relation clients et artisans de confiance avec un suivi structuré.",
-    cover: "/projects/sama_ouvrier/page-1.png",
-    hero: "/projects/sama_ouvrier/page-1.png",
+    cover: "/projects/sama_ouvrier/page 1.png",
+    hero: "/projects/sama_ouvrier/page 1.png",
     images: [
-      "/projects/sama_ouvrier/page-1.png",
-      "/projects/sama_ouvrier/page-2.png",
-      "/projects/sama_ouvrier/page-3.png",
-      "/projects/sama_ouvrier/page-4.png"
+      "/projects/sama_ouvrier/page 1.png",
+      "/projects/sama_ouvrier/page 2.png",
+      "/projects/sama_ouvrier/page 3.png",
+      "/projects/sama_ouvrier/page 4.png",
+      "/projects/sama_ouvrier/page 5.png",
+      "/projects/sama_ouvrier/page 6.png",
+      "/projects/sama_ouvrier/page 7.png",
+      "/projects/sama_ouvrier/page 8.png",
+      "/projects/sama_ouvrier/page 9.png",
+      "/projects/sama_ouvrier/page 10.png",
+      "/projects/sama_ouvrier/page 11.png",
+      "/projects/sama_ouvrier/page 12.png",
+      "/projects/sama_ouvrier/page 13.png"
     ],
     stack: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
     problem:

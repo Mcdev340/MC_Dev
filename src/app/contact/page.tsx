@@ -17,6 +17,11 @@ const discussItems = [
 
 export default function ContactPage() {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
+  const emailSubject = encodeURIComponent("Demande de projet via le site");
+  const emailBody = encodeURIComponent(
+    "Bonjour Moussa,\n\nJe vous contacte depuis votre site pour échanger à propos de mon projet :\n- Type de projet :\n- Secteur d’activité :\n- Objectifs principaux :\n- Délais souhaités :\n\nMerci d’avance pour votre retour.\n\nCordialement,\n"
+  );
+  const mailtoLink = `mailto:${EMAIL}?subject=${emailSubject}&body=${emailBody}`;
 
   return (
     <div className="pt-4 md:pt-6 pb-12 md:pb-16">
@@ -71,7 +76,7 @@ export default function ContactPage() {
             <p className="text-base text-white/90 mb-2">
               📩 <strong>Email :</strong>{" "}
               <a
-                href={`mailto:${EMAIL}`}
+                href={mailtoLink}
                 className="text-accent-soft underline-offset-2 hover:underline"
               >
                 {EMAIL}

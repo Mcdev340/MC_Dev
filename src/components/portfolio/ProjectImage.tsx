@@ -1,10 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-
-const FALLBACK =
-  "https://placehold.co/800x500/1e293b/475569.webp?text=Projet";
 
 type ProjectImageProps = {
   src: string;
@@ -23,24 +17,21 @@ export function ProjectImage({
   sizes,
   priority
 }: ProjectImageProps) {
-  const [failed, setFailed] = useState(false);
-  const effectiveSrc = failed ? FALLBACK : src;
-  // Images locales (/projects/...) : pas d'optimisation pour éviter les échecs d'affichage (ex. ndakaru-consulting)
-  const isLocal = effectiveSrc.startsWith("/");
+  const isProjectImage = src.startsWith("/projects/");
 
   return (
     <Image
-      src={effectiveSrc}
+      src={src}
       alt={alt}
       fill={fill}
       className={className}
       sizes={sizes}
       priority={priority}
-      unoptimized={isLocal}
       loading={priority ? "eager" : "lazy"}
-      placeholder="blur"
-      blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iIzEwMTcyYSIvPjwvc3ZnPg=="
-      onError={() => setFailed(true)}
+      // Pour les nombreuses captures d'écran de projets, on évite
+      // l'optimisation et le blur pour réduire le travail côté serveur.
+      unoptimized={isProjectImage}
+      placeholder={isProjectImage ? "empty" : "blur"}
     />
   );
 }

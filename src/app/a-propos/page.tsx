@@ -285,14 +285,6 @@ export default function AProposPage() {
                 — Amadou Bamba CISS, Directeur Général d&apos;ATAABA ENTREPRISE
               </footer>
             </blockquote>
-            <blockquote className="card p-6 border-l-4 border-accent">
-              <p className="text-base text-white/80 italic leading-relaxed">
-                &ldquo;Ajoutez ici un court témoignage (collègue, formateur, client).&rdquo;
-              </p>
-              <footer className="mt-3 text-sm text-white/50">
-                — À compléter
-              </footer>
-            </blockquote>
           </div>
         </section>
 
