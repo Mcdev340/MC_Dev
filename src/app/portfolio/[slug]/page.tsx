@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 import { getProjectBySlug, getAllProjectSlugs, categoryToSlug } from "@/data/projects";
 import { ProjectImage } from "@/components/portfolio/ProjectImage";
-import { ProjectVideoPlayer } from "@/components/portfolio/ProjectVideoPlayer";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,7 +32,6 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!project) notFound();
 
   const displayImages = project.images;
-  const hasVideo = Boolean(project.video && project.video.trim());
 
   return (
     <div className="pt-6 md:pt-8 pb-12 md:pb-16">
@@ -66,16 +64,6 @@ export default async function ProjectDetailPage({ params }: Props) {
               <p className="mt-2 text-base md:text-lg text-white/90 max-w-2xl">
                 {project.tagline}
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-medium text-white/90"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
         </header>
@@ -130,36 +118,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </section>
         )}
 
-        {/* 4. VIDÉO — une seule si elle existe (chargée uniquement au clic) */}
-        {hasVideo && project.video && project.video.trim() && (
-          <section className="space-y-4" aria-labelledby="video-heading">
-            <h2 id="video-heading" className="font-display text-xl font-semibold">
-              Démonstration
-            </h2>
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-primary shadow-lg aspect-video w-full">
-              <ProjectVideoPlayer src={project.video} title={`Vidéo ${project.title}`} />
-            </div>
-          </section>
-        )}
-
-        {/* 5. STACK TECHNIQUE — badges */}
-        <section className="space-y-4" aria-labelledby="stack-heading">
-          <h2 id="stack-heading" className="font-display text-xl font-semibold">
-            Stack technique
-          </h2>
-          <div className="flex flex-wrap gap-3">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white/80"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        {/* 6. RÉSULTATS — checklist */}
+        {/* 4. RÉSULTATS — checklist */}
         <section className="space-y-4" aria-labelledby="resultats-heading">
           <h2 id="resultats-heading" className="font-display text-xl font-semibold">
             Résultats
@@ -178,7 +137,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
         </section>
 
-        {/* 7. CTA FINAL */}
+        {/* 5. CTA FINAL */}
         <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <p className="text-lg font-semibold text-white">

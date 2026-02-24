@@ -11,7 +11,6 @@ export type ProjectData = {
   cover: string;
   hero: string;
   images: string[];
-  video?: string;
   stack: string[];
   problem: string;
   solution: string;
@@ -53,7 +52,6 @@ const projects: ProjectData[] = [
       "/projects/Bigitalis/page-4.png",
       "/projects/Bigitalis/page-5.png"
     ],
-    video: "",
     stack: ["React", "Next.js", "Tailwind CSS"],
     problem:
       "Bigitalis est une agence spécialisée en solutions digitales et business qui disposait d’un site ancien, peu clair sur ses offres et peu adapté au mobile. Les prospects ne comprenaient pas rapidement la valeur ajoutée de l’agence, et le site générait très peu de demandes de contact. Il fallait une vitrine à la hauteur de leur positionnement premium.",
@@ -83,7 +81,6 @@ const projects: ProjectData[] = [
       "/projects/optima-ia/page-4.png",
       "/projects/optima-ia/page-5.png"
     ],
-    video: "",
     stack: ["React", "Next.js", "Tailwind CSS"],
     problem:
       "Optima IA est une startup spécialisée en solutions d'intelligence artificielle pour les entreprises. Leur ancien site était très basique, expliquait mal la valeur de leurs offres et ne donnait pas confiance à des décideurs non techniques. Ils avaient besoin d'une vitrine claire, professionnelle et orientée génération de leads B2B.",
@@ -113,7 +110,6 @@ const projects: ProjectData[] = [
       "/projects/senbiz-solutions/page-4.png",
       "/projects/senbiz-solutions/page-5.png"
     ],
-    video: "",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     problem:
       "Une PME sénégalaise gérait ses ventes, stocks, commandes et facturation sur plusieurs outils (Excel, mails, carnets), sans vue d’ensemble. Les doublons de saisie, les oublis et les délais de mise à jour compliquaient le pilotage et la relation avec les clients. Ils avaient besoin d’une solution unique, fiable et accessible pour toute l’équipe.",
@@ -146,7 +142,6 @@ const projects: ProjectData[] = [
       "/projects/sahel-logistics/page-7.png",
       "/projects/sahel-logistics/page-8.png"
     ],
-    video: "",
     stack: ["Next.js", "Tailwind CSS", "API REST"],
     problem:
       "Une entreprise de logistique au Sénégal gérait les livraisons par téléphone et feuilles papier : le siège et les équipes terrain n’avaient pas la même information sur l’état des colis et des tournées. Les retards et incidents étaient difficiles à anticiper, et les clients B2B demandaient des mises à jour sans réponse fiable. Il fallait une visibilité partagée et en temps réel.",
@@ -178,7 +173,6 @@ const projects: ProjectData[] = [
       "/projects/ndakaru-consulting/page-6.png",
       "/projects/ndakaru-consulting/page-7.png"
     ],
-    video: "",
     stack: ["Next.js", "TypeScript", "PostgreSQL"],
     problem:
       "Une société de conseil basée à Dakar envoyait comptes-rendus de mission, livrables et factures par mail. Les clients perdaient des pièces, demandaient des renvois et l’équipe passait du temps à rechercher les bons documents. Il fallait un espace dédié, sécurisé et professionnel où chaque client retrouve l’historique de ses missions et de ses échanges.",
@@ -211,7 +205,6 @@ const projects: ProjectData[] = [
       "/projects/dak-auto-flow/page-7.png",
       "/projects/dak-auto-flow/page-8.png"
     ],
-    video: "",
     stack: ["Next.js", "n8n", "API REST", "PostgreSQL"],
     problem:
       "Une entreprise de services à Dakar passait plusieurs heures par semaine sur des tâches répétitives : relances clients par mail, génération de devis à la main, mise à jour du CRM après chaque échange. Les oublis et retards nuisaient à la relation client, et l’équipe commerciale avait moins de temps pour prospecter et conclure. Ils avaient besoin d’automatiser ces flux sans tout réécrire.",
@@ -245,7 +238,6 @@ const projects: ProjectData[] = [
       "/projects/niani-automation/page-8.png",
       "/projects/niani-automation/page-9.png"
     ],
-    video: "",
     stack: ["Next.js", "n8n", "API REST"],
     problem:
       "Une structure avec plusieurs sites géographiques gérait les demandes de congés, les validations hiérarchiques et le reporting RH par papier ou par mail. Les dossiers se perdaient, les délais de validation étaient imprévisibles et la direction n’avait pas de vue consolidée sur les absences et les effectifs. Ils avaient besoin d’un processus unique, numérique et tracé pour tous les sites.",
@@ -275,7 +267,6 @@ const projects: ProjectData[] = [
       "/projects/Accidents_de_la_Route/page-4.png",
       "/projects/Accidents_de_la_Route/page-5.png"
     ],
-    video: "",
     stack: ["Power BI", "Power BI Service"],
     problem:
       "Une insécurité routière persistante : malgré une baisse d’environ 11,9 % des victimes totales, le volume reste critique (195 700 victimes sur l’année). Points d’alerte majeurs : vulnérabilité par infrastructure (145 000 accidents sur routes à chaussée unique — single carriageway —, principal point noir) ; typologie des véhicules (les voitures particulières impliquées dans l’écrasante majorité des cas, 155 804 victimes, loin devant motos et bus) ; zones à risque (urbain nettement plus accidentogène, 61,95 %, que le rural) ; pic temporel en novembre (conditions météo et baisse de luminosité) ; concentration géographique extrême autour des grandes métropoles.",
@@ -305,7 +296,6 @@ const projects: ProjectData[] = [
       "/projects/Cas_des_ressources_humaines/page-4.png",
       "/projects/Cas_des_ressources_humaines/page-5.png"
     ],
-    video: "",
     stack: ["Power BI", "Power BI Service"],
     problem:
       "Déséquilibre de la structure de l’emploi et satisfaction mitigée. L’analyse des données révèle trois points de friction majeurs : (1) Déséquilibre de genre marqué — prédominance masculine nette, notamment en R&D et dans les 25-44 ans ; (2) Satisfaction au travail perfectible — note moyenne 2,73/4, 289 employés au niveau le plus bas (niveau 1), Sales Representatives particulièrement touchés ; (3) Écart de revenus par rôle — disparité massive entre Managers/Research Directors (16K-17K) et rôles opérationnels (Sales Representatives, Laboratory Technicians autour de 3K), ce qui peut expliquer la satisfaction moyenne.",
@@ -337,7 +327,6 @@ const projects: ProjectData[] = [
       "/projects/Hospital_das/page-6.png",
       "/projects/Hospital_das/page-7.png"
     ],
-    video: "",
     stack: ["Power BI", "Power BI Service", "BI & Data", "Excel / SQL"],
     problem:
       "Un établissement de santé gérait ses indicateurs (occupation, séjours, délais, activité par service) sur des tableaux Excel et des rapports papier. La direction et les cadres médicaux n’avaient pas de vue consolidée en temps quasi réel pour piloter les lits, anticiper les pics d’activité ou suivre la qualité des soins. Les données étaient dispersées et les décisions prises avec retard.",
@@ -371,7 +360,6 @@ const projects: ProjectData[] = [
       "/projects/teranga-market/page-8.png",
       "/projects/teranga-market/page-9.png"
     ],
-    video: "",
     stack: ["Next.js", "Stripe", "Tailwind CSS", "PostgreSQL"],
     problem:
       "De nombreux producteurs locaux vendaient principalement sur les marchés physiques ou via les réseaux sociaux, avec une portée limitée et une gestion des commandes compliquée (messages privés, paiements manuels, suivi approximatif). Ils avaient besoin d’une plateforme professionnelle pour toucher une clientèle plus large tout en simplifiant la gestion quotidienne.",
@@ -403,7 +391,6 @@ const projects: ProjectData[] = [
       "/projects/Multi-vendeurs/page-6.png",
       "/projects/Multi-vendeurs/page-7.png"
     ],
-    video: "",
     stack: ["Next.js", "Stripe", "Tailwind CSS"],
     problem:
       "Un groupement de vendeurs souhaitait mutualiser leurs efforts pour vendre en ligne, mais chacun gérait ses produits, commandes et paiements de son côté. Cela créait des erreurs, des oublis et une expérience client peu fluide. Ils avaient besoin d’une plateforme unique pour regrouper l’offre, simplifier les achats pour les clients et suivre les ventes par vendeur.",
@@ -434,7 +421,6 @@ const projects: ProjectData[] = [
       "/projects/sunu-style/page-5.png",
       "/projects/sunu-style/page-6.png"
     ],
-    video: "",
     stack: ["Next.js", "Stripe", "PostgreSQL"],
     problem:
       "De nombreux jeunes créateurs de mode sénégalais vendaient leurs pièces via Instagram, WhatsApp ou en physique, sans véritable vitrine professionnelle. La visibilité était limitée, la gestion des commandes chronophage et il n’y avait pas de suivi structuré des ventes. Ils avaient besoin d’un espace commun pour exposer leurs collections et vendre en ligne de manière plus organisée.",
@@ -570,7 +556,6 @@ const projects: ProjectData[] = [
       "/projects/Pack_branding_conseil/page-3.png",
       "/projects/Pack_branding_conseil/page-4.png"
     ],
-    video: "",
     stack: ["Figma", "Illustrator"],
     problem:
       "Un cabinet de conseil manquait de cohérence visuelle : ancien logo, supports hétérogènes, difficile de transmettre un positionnement premium à ses prospects.",

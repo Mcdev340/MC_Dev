@@ -27,10 +27,10 @@ export function WhatsAppFloat() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 sm:px-5 text-sm font-semibold text-white shadow-soft min-h-[48px] touch-manipulation transition-transform duration-300 hover:scale-105"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full bg-background/95 border border-accent px-4 py-3 sm:px-5 text-sm font-semibold text-white/90 shadow-soft min-h-[44px] touch-manipulation transition-transform duration-300 hover:scale-105 hover:bg-accent-soft/15"
       data-tracking="whatsapp-float-click"
     >
-      <span className="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center text-lg">
+      <span className="h-6 w-6 rounded-full bg-[#25D366] flex items-center justify-center text-base">
         {/* Icône simple style bulle de chat */}
         💬
       </span>

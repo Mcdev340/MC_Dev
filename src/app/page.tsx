@@ -26,10 +26,9 @@ export default function HomePage() {
               Des solutions web qui transforment vos idées en résultats concrets.
             </h1>
             <p className="text-base sm:text-lg text-white/70 max-w-xl">
-              Passionné par le codage, l&apos;intelligence artificielle et l&apos;analyse de
-              données, je conçois des solutions innovantes, optimise vos processus
-              et interprète vos données pour des insights pertinents. Une approche
-              rigoureuse, créative et orientée résultats.
+              Passionné par le codage, l&apos;intelligence artificielle et l&apos;analyse de données,
+              je conçois des solutions web qui optimisent vos processus et soutiennent votre
+              croissance, avec une approche rigoureuse et orientée résultats.
             </p>
             <div className="flex flex-wrap items-center gap-3 gap-y-2">
               <Link href="/contact" className="btn-primary text-sm">
@@ -39,6 +38,20 @@ export default function HomePage() {
                 Voir mes réalisations
               </Link>
             </div>
+            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-white/60">
+              <span className="inline-flex items-center gap-1">
+                <span className="text-accent-soft">★</span>
+                <span>+10 projets académiques &amp; professionnels réalisés</span>
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="text-accent-soft">★</span>
+                <span>2 expériences concrètes en entreprise</span>
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="text-accent-soft">★</span>
+                <span>Réponse sous 24–48h</span>
+              </span>
+            </div>
             <ul className="mt-4 grid gap-2 text-sm text-white/60 sm:text-base sm:grid-cols-2">
               <li>• Méthodologie claire de A à Z</li>
               <li>• Respect strict des délais</li>
@@ -47,128 +60,40 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <div className="card p-6 sm:p-8 space-y-5 max-h-[70vh] overflow-y-auto min-w-0">
+          <div className="card p-6 sm:p-8 space-y-5 min-w-0">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-white/90">
               Ce que je propose
             </h2>
-            <div className="space-y-5 text-white/80">
-              <div>
-                <p className="text-sm font-semibold text-white mb-2">
-                  💻 Développement Web
-                </p>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Création de sites vitrines
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Des sites modernes et professionnels pour renforcer votre
-                      image et permettre à vos clients de vous trouver facilement
-                      en ligne.
-                    </p>
-                  </li>
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Sites e-commerce
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Des boutiques en ligne sécurisées et performantes pour
-                      vendre vos produits et développer votre chiffre
-                      d&apos;affaires.
-                    </p>
-                  </li>
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Développement d&apos;applications web
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Des solutions sur mesure conçues pour optimiser votre
-                      organisation et améliorer votre productivité.
-                    </p>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold text-white mb-2">
-                  ⚙️ Automatisation &amp; Solutions Intelligentes
-                </p>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Automatisation des tâches
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Simplifiez votre travail en automatisant les processus
-                      répétitifs afin de gagner du temps et réduire les erreurs.
-                    </p>
-                  </li>
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Chatbots interactifs
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Améliorez votre relation client grâce à des assistants
-                      capables de répondre instantanément aux demandes.
-                    </p>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold text-white mb-2">
-                  📊 Data &amp; Aide à la Décision
-                </p>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Analyse des performances de votre entreprise
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Transformez vos données en indicateurs clairs pour mieux
-                      comprendre votre activité et identifier des opportunités de
-                      croissance.
-                    </p>
-                  </li>
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Prévisions et aide à la décision
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Grâce à l&apos;analyse des données, anticipez les tendances
-                      et prenez des décisions stratégiques plus efficaces pour
-                      votre entreprise.
-                    </p>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold text-white mb-2">
-                  🎨 Affiche &amp; Branding
-                </p>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Création d&apos;affiches et supports visuels
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Des visuels percutants pour vos campagnes, événements et
-                      communication en ligne ou imprimée.
-                    </p>
-                  </li>
-                  <li>
-                    <span className="font-medium text-white/90">
-                      🔹 Branding et identité visuelle
-                    </span>
-                    <p className="text-white/70 mt-0.5">
-                      Cohérence de votre image de marque : logos, charte
-                      graphique et supports pour renforcer votre positionnement.
-                    </p>
-                  </li>
-                </ul>
-              </div>
-
+            <div className="space-y-4 text-white/80">
+              <p className="text-sm text-white/70">
+                Je conçois des interfaces modernes et performantes pour mettre en valeur votre activité en ligne.
+              </p>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <span className="font-medium text-white/90">
+                    🔹 Sites vitrines professionnels
+                  </span>
+                  <p className="text-white/70 mt-0.5">
+                    Présentez clairement votre activité, vos services et vos contacts dans une interface soignée.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-medium text-white/90">
+                    🔹 Sites e-commerce
+                  </span>
+                  <p className="text-white/70 mt-0.5">
+                    Vendez vos produits en ligne avec un parcours simple, sécurisé et pensé pour la conversion.
+                  </p>
+                </li>
+                <li>
+                  <span className="font-medium text-white/90">
+                    🔹 Applications web sur mesure
+                  </span>
+                  <p className="text-white/70 mt-0.5">
+                    Outils métiers adaptés à vos besoins : tableau de bord, gestion interne, portail client, etc.
+                  </p>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
