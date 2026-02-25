@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Désactive l'indicateur "Static route" (badge en bas à gauche en dev)
+  devIndicators: false,
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "placehold.co", pathname: "/**" }

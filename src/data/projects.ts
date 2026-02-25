@@ -96,6 +96,37 @@ const projects: ProjectData[] = [
     category: "Sites web professionnels"
   },
   {
+    id: "cabinet-expertise",
+    slug: "cabinet-expertise",
+    title: "Cabinet Expertise",
+    tagline:
+      "Site vitrine professionnel pour un cabinet de conseil, conçu pour valoriser l’expertise et faciliter la prise de contact avec les décideurs.",
+    cover: "/projects/cabinet-expertise/page 1.png",
+    hero: "/projects/cabinet-expertise/page 1.png",
+    images: [
+      "/projects/cabinet-expertise/page 1.png",
+      "/projects/cabinet-expertise/page 2.png",
+      "/projects/cabinet-expertise/page 3.png",
+      "/projects/cabinet-expertise/page 4.png",
+      "/projects/cabinet-expertise/page 5.png",
+      "/projects/cabinet-expertise/page 6.png",
+      "/projects/cabinet-expertise/page 7.png",
+    ],
+    stack: ["React", "Next.js", "Tailwind CSS"],
+    problem:
+      "Un cabinet de conseil en stratégie avait besoin d’une vitrine en ligne à la hauteur de son positionnement. L’ancien site était obsolète et ne reflétait pas la qualité des services proposés. Il fallait une présence digitale claire, rassurante et orientée conversion pour attirer des clients qualifiés.",
+    solution:
+      "Nous avons conçu un site vitrine moderne et épuré mettant en avant l’expertise du cabinet, ses domaines d’intervention et ses références. La navigation est intuitive, le design professionnel renforce la crédibilité, et les appels à l’action stratégiquement placés facilitent les prises de contact. Le site est responsive, performant et optimisé pour le référencement.",
+    results: [
+      "Image de marque renforcée et alignée avec le positionnement premium",
+      "Augmentation des demandes de contact via le site",
+      "Présence digitale professionnelle et rassurante pour les prospects",
+      "Base solide pour les campagnes de prospection et de notoriété"
+    ],
+    featured: false,
+    category: "Sites web professionnels"
+  },
+  {
     id: "senbiz-solutions",
     slug: "senbiz-solutions",
     title: "SenBiz Solutions",

@@ -6,6 +6,9 @@ import { ProjectImage } from "./ProjectImage";
 import { categories } from "@/data/projects";
 import { useState } from "react";
 
+// Affiche & Branding masqué pour l'instant — retirer le filtre ci-dessous pour réafficher
+const PORTFOLIO_CATEGORIES = categories.filter((c) => c !== "Affiche & Branding");
+
 type PortfolioGridProps = {
   projects: ProjectData[];
   /** Filtre initial (ex. depuis ?domaine=automatisation-ia) */
@@ -15,10 +18,15 @@ type PortfolioGridProps = {
 export function PortfolioGrid({ projects, initialFilter }: PortfolioGridProps) {
   const [filter, setFilter] = useState<ProjectData["category"] | "Tous">(initialFilter ?? "Tous");
 
+  // Exclure les projets "Affiche & Branding" du portfolio pour l'instant
+  const projectsWithoutAfficheBranding = projects.filter(
+    (p) => p.category !== "Affiche & Branding"
+  );
+
   const filtered =
     filter === "Tous"
-      ? projects
-      : projects.filter((p) => p.category === filter);
+      ? projectsWithoutAfficheBranding
+      : projectsWithoutAfficheBranding.filter((p) => p.category === filter);
 
   return (
     <section className="space-y-8" aria-labelledby="portfolio-grille">
@@ -39,7 +47,7 @@ export function PortfolioGrid({ projects, initialFilter }: PortfolioGridProps) {
         >
           Tous
         </button>
-        {categories.map((cat) => (
+        {PORTFOLIO_CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
