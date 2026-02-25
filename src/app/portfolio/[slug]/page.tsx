@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${project.title} – Portfolio`,
     description: project.solution,
     openGraph: {
-      title: `${project.title} | Moussa Corréa`,
+      title: `${project.title} | Moussa Kathieuness Corréa`,
       description: project.solution,
       images: [project.hero],
     },

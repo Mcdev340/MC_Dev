@@ -24,10 +24,10 @@ export function Footer() {
               </Link>
               <div className="flex flex-col leading-tight">
                 <span className="font-display text-base font-semibold text-white">
-                  Moussa Corréa
+                  Moussa Kathieuness Corréa
                 </span>
                 <span className="text-sm text-white/50">
-                  Consultant en solutions digitales & performance
+                  Développeur web & Data Analyst
                 </span>
               </div>
             </div>
@@ -117,7 +117,7 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-3 border-t border-white/5 pt-4 text-sm text-white/50 md:flex-row md:items-center">
           <p suppressHydrationWarning>
-            © {new Date().getFullYear()} Moussa Corréa. Tous droits réservés.
+            © {new Date().getFullYear()} Moussa Kathieuness Corréa. Tous droits réservés.
           </p>
           <p>
             Freelance structuré, approche d&apos;agence digitale haut de gamme.

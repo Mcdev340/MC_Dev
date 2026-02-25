@@ -119,7 +119,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
           </nav>
 
           <div className="px-6 py-4 text-xs text-white/40 border-t border-white/10 pb-[env(safe-area-inset-bottom)]">
-            © Moussa Corréa
+            © Moussa Kathieuness Corréa
           </div>
         </div>
       </div>

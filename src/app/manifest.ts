@@ -4,10 +4,10 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MC Dev – Moussa Corréa",
+    name: "MC Dev – Moussa Kathieuness Corréa",
     short_name: "MC Dev",
     description:
-      "Consultant en solutions digitales & performance à Dakar. Sites vitrines, applications web, automatisation pour PME.",
+      "Développeur web & Data Analyst à Dakar. Sites vitrines, applications web, automatisation pour PME.",
     start_url: "/",
     display: "standalone",
     background_color: "#050816",

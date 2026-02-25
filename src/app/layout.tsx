@@ -20,25 +20,25 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Consultant en solutions digitales & performance | Moussa Corréa",
-    template: "%s | Moussa Corréa",
+    default: "Développeur web & Data Analyst | Moussa Kathieuness Corréa",
+    template: "%s | Moussa Kathieuness Corréa",
   },
   description:
-    "Moussa Corréa – Consultant en solutions digitales & performance à Dakar (Sénégal). Sites vitrines, applications web, automatisation et solutions digitales pour PME et entrepreneurs. Réponse sous 24-48h.",
+    "Moussa Kathieuness Corréa – Développeur web & Data Analyst à Dakar (Sénégal). Sites vitrines, applications web, automatisation et solutions digitales pour PME et entrepreneurs. Réponse sous 24-48h.",
   openGraph: {
     type: "website",
     locale: "fr_FR",
     siteName: "MC Dev",
-    title: "Moussa Corréa – Consultant en solutions digitales & performance",
+    title: "Moussa Kathieuness Corréa – Développeur web & Data Analyst",
     description:
-      "Consultant en solutions digitales & performance à Dakar. Sites vitrines Next.js, applications web React/Django, automatisation pour PME au Sénégal.",
+      "Développeur web & Data Analyst à Dakar. Sites vitrines Next.js, applications web React/Django, automatisation pour PME au Sénégal.",
     images: ["/logo1.png"],
   },
   twitter: {
     card: "summary",
-    title: "Moussa Corréa – Consultant en solutions digitales & performance",
+    title: "Moussa Kathieuness Corréa – Développeur web & Data Analyst",
     description:
-      "Consultant en solutions digitales & performance à Dakar. Sites vitrines, applications web et solutions digitales pour PME au Sénégal.",
+      "Développeur web & Data Analyst à Dakar. Sites vitrines, applications web et solutions digitales pour PME au Sénégal.",
   },
   robots: {
     index: true,

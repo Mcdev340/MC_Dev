@@ -33,10 +33,10 @@ export function Header() {
           </span>
           <div className="flex flex-col leading-tight min-w-0">
             <span className="font-display text-sm sm:text-base font-semibold truncate">
-              Moussa Corréa
+              Moussa Kathieuness Corréa
             </span>
             <span className="text-xs sm:text-sm text-white/50 hidden sm:block truncate">
-              Consultant en solutions digitales & performance
+              Développeur web & Data Analyst
             </span>
           </div>
         </Link>

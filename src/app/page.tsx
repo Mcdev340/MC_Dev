@@ -4,13 +4,13 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 import { ProjectImage } from "@/components/portfolio/ProjectImage";
 
 export const metadata: Metadata = {
-  title: "Consultant en solutions digitales & performance – Sites vitrines, apps web, automatisation",
+  title: "Développeur web & Data Analyst – Sites vitrines, apps web, automatisation",
   description:
-    "Moussa Corréa, consultant en solutions digitales & performance à Dakar (Sénégal). Création de sites vitrines, applications web, automatisation pour PME et entrepreneurs. Next.js, React, Django.",
+    "Moussa Kathieuness Corréa, développeur web & Data Analyst à Dakar (Sénégal). Création de sites vitrines, applications web, automatisation pour PME et entrepreneurs. Next.js, React, Django.",
   openGraph: {
-    title: "Moussa Corréa – Consultant en solutions digitales & performance | Dakar, Sénégal",
+    title: "Moussa Kathieuness Corréa – Développeur web & Data Analyst | Dakar, Sénégal",
     description:
-      "Sites vitrines, applications web, automatisation. Consultant en solutions digitales & performance à Dakar pour PME et startups.",
+      "Sites vitrines, applications web, automatisation. Développeur web & Data Analyst à Dakar pour PME et startups.",
     url: "/",
   },
 };

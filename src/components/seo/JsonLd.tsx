@@ -5,10 +5,10 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
-    name: "Moussa Corréa",
-    jobTitle: "Consultant en solutions digitales & performance",
+    name: "Moussa Kathieuness Corréa",
+    jobTitle: "Développeur web & Data Analyst",
     description:
-      "Consultant en solutions digitales & performance à Dakar, Sénégal. Spécialisé en sites vitrines Next.js, applications web React/Django, automatisation pour PME et entrepreneurs.",
+      "Développeur web & Data Analyst à Dakar, Sénégal. Spécialisé en sites vitrines Next.js, applications web React/Django, automatisation pour PME et entrepreneurs.",
     url: SITE_URL,
     image: `${SITE_URL}/logo1.png`,
     address: {
@@ -36,9 +36,9 @@ export function JsonLd() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
-    name: "MC Dev – Moussa Corréa",
+    name: "MC Dev – Moussa Kathieuness Corréa",
     description:
-      "Consultant en solutions digitales & performance à Dakar. Sites vitrines, applications web, automatisation.",
+      "Développeur web & Data Analyst à Dakar. Sites vitrines, applications web, automatisation.",
     inLanguage: "fr-FR",
     publisher: { "@id": `${SITE_URL}/#person` },
   };
