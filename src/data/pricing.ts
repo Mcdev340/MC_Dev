@@ -1,99 +1,269 @@
 /**
- * Tarifs de réalisations — modifiez les montants et libellés ici.
- * Préférez des estimations (À partir de X FCFA) pour que le client ait une idée avant de vous contacter.
+ * Tarifs de réalisations — Version premium et stratégique
  */
 
 export type PricingItem = {
   id: string;
   title: string;
   description: string;
-  /** Prix affiché (ex. "À partir de 350 000 FCFA", "Entre 400 000 et 800 000 FCFA") */
   price: string;
-  /** Optionnel : détails ou inclus dans l'offre */
   features?: string[];
   emoji?: string;
 };
 
 export const pricingItems: PricingItem[] = [
+
+  // -----------------------------
+  // SITE VITRINE - PACKS
+  // -----------------------------
+
   {
-    id: "site-vitrine",
-    title: "Site vitrine",
+    id: "site-vitrine-essentiel",
+    title: "Site vitrine — Pack Essentiel",
     description:
-      "Site professionnel, responsive et optimisé SEO. Idéal pour présenter votre activité et générer des contacts.",
+      "Présence en ligne professionnelle pour démarrer et rassurer vos clients.",
+    price: "À partir de 150 000 FCFA",
+    features: [
+      "Design moderne et responsive",
+      "Jusqu’à 5 pages",
+      "Formulaire de contact sécurisé",
+      "Optimisation SEO de base",
+      "Intégration WhatsApp",
+      "1 mois de support offert"
+    ],
+    emoji: "🌐"
+  },
+
+  {
+    id: "site-vitrine-business",
+    title: "Site vitrine — Pack Business",
+    description:
+      "Idéal pour entreprises ambitieuses souhaitant générer plus de prospects.",
     price: "À partir de 250 000 FCFA",
     features: [
-      "Design sur mesure ou template premium",
-      "5 à 10 pages",
-      "Formulaire de contact",
-      "Hébergement et domaine non inclus"
+      "Design sur mesure",
+      "Jusqu’à 10 pages",
+      "Blog intégré",
+      "SEO optimisé",
+      "Hébergement + nom de domaine 1 an inclus",
+      "3 mois de support"
     ],
-    emoji: "💻"
+    emoji: "🚀"
   },
+
+  // -----------------------------
+  // SERVICES À L'UNITÉ
+  // -----------------------------
+
   {
-    id: "ecommerce",
-    title: "Site e-commerce",
+    id: "logo-seul",
+    title: "Logo professionnel",
     description:
-      "Boutique en ligne sécurisée, gestion des produits et des commandes, paiement en ligne.",
-    price: "À partir de 600 000 FCFA",
+      "Création d'un logo unique et moderne adapté à votre activité.",
+    price: "À partir de 15 000 FCFA",
+    features: [
+      "2 à 3 propositions créatives",
+      "2 révisions incluses",
+      "Fichiers HD (PNG, JPG, PDF, SVG)",
+      "Version couleur et noir & blanc"
+    ],
+    emoji: "🖋"
+  },
+
+  {
+    id: "affiche-seule",
+    title: "Affiche publicitaire",
+    description:
+      "Design d'affiche professionnelle pour vos campagnes et événements.",
+    price: "À partir de 30 000 FCFA",
+    features: [
+      "Design moderne et impactant",
+      "Format personnalisé",
+      "Fichier prêt pour impression",
+    ],
+    emoji: "📢"
+  },
+
+  {
+    id: "carte-visite",
+    title: "Carte de visite",
+    description:
+      "Carte de visite élégante et professionnelle.",
+    price: "À partir de 20 000 FCFA",
+    features: [
+      "Design recto/verso",
+      "Format standard ou personnalisé",
+      "Fichier prêt pour impression"
+    ],
+    emoji: "💳"
+  },
+
+  // -----------------------------
+  // PACKS COMBINÉS
+  // -----------------------------
+
+  {
+    id: "branding-essentiel",
+    title: "Pack Branding Essentiel",
+    description:
+      "Les éléments indispensables pour lancer votre image professionnelle.",
+    price: "À partir de 100 000 FCFA",
+    features: [
+      "Logo professionnel",
+      "Carte de visite",
+      "2 affiches publicitaires + 1 offre gratuites",
+      "Fichiers HD prêts à imprimer"
+    ],
+    emoji: "✨"
+  },
+
+  // {
+  //   id: "branding-business",
+  //   title: "Pack Branding Business",
+  //   description:
+  //     "Image de marque complète pour entreprises ambitieuses.",
+  //   price: "À partir de 250 000 FCFA",
+  //   features: [
+  //     "Logo premium",
+  //     "Charte graphique simplifiée",
+  //     "Cartes de visite",
+  //     "2 affiches publicitaires",
+  //     "Visuels réseaux sociaux"
+  //   ],
+  //   emoji: "🚀"
+  // },
+
+  // {
+  //   id: "branding-premium",
+  //   title: "Pack Branding Premium",
+  //   description:
+  //     "Identité visuelle stratégique et haut de gamme.",
+  //   price: "À partir de 800 000 FCFA",
+  //   features: [
+  //     "Logo stratégique + étude positionnement",
+  //     "Charte graphique complète",
+  //     "Cartes de visite",
+  //     "Affiches illimitées (campagne)",
+  //     "Kit réseaux sociaux",
+  //     "Guide d'utilisation de la marque"
+  //   ],
+  //   emoji: "💎"
+  // },
+
+  // -----------------------------
+  // E-COMMERCE
+  // -----------------------------
+
+  {
+    id: "ecommerce-pro",
+    title: "Boutique en ligne — Pack Professionnel",
+    description:
+      "Solution e-commerce complète pour vendre en ligne au Sénégal et à l’international.",
+    price: "À partir de 750 000 FCFA",
     features: [
       "Catalogue produits illimité",
-      "Paiement en ligne (Stripe, etc.)",
+      "Paiement en ligne (Wave, Orange Money, PayPal, etc.)",
       "Gestion des stocks et commandes",
-      "Interface admin dédiée"
+      "Tableau de bord avancé",
+      "Système de codes promo",
+      "SEO e-commerce optimisé",
+      "3 mois de maintenance offerte"
     ],
     emoji: "🛒"
   },
+
+  // {
+  //   id: "ecommerce-premium",
+  //   title: "Boutique en ligne — Pack Premium",
+  //   description:
+  //     "E-commerce haute performance avec stratégie de conversion intégrée.",
+  //   price: "À partir de 1 200 000 FCFA",
+  //   features: [
+  //     "Design UX sur mesure",
+  //     "Tunnel de vente optimisé",
+  //     "Automatisation marketing",
+  //     "Intégration CRM",
+  //     "Multi-vendeurs (optionnel)",
+  //     "Sécurité avancée",
+  //     "6 mois de maintenance incluse"
+  //   ],
+  //   emoji: "💎"
+  // },
+
+  // -----------------------------
+  // APPLICATION WEB
+  // -----------------------------
+
   {
     id: "application-web",
     title: "Application web sur mesure",
     description:
-      "Outil adapté à vos processus : gestion interne, portail client, tableau de bord, automatisation.",
-    price: "À partir de 900 000 FCFA",
+      "Développement d’outils métier personnalisés (SaaS, gestion interne).",
+    price: "À partir de 1 000 000 FCFA",
     features: [
-      "Fonctionnalités définies avec vous",
-      "Design et UX sur mesure",
-      "Évolutif et maintenable"
+      "Analyse complète des besoins",
+      "Architecture évolutive",
+      "UX/UI sur mesure",
+      "API & intégrations externes",
+      "Formation équipe incluse"
     ],
     emoji: "⚙️"
   },
+
+  // -----------------------------
+  // AUTOMATISATION
+  // -----------------------------
+
   {
     id: "automatisation",
-    title: "Automatisation & chatbots",
+    title: "Automatisation & IA",
     description:
-      "Automatisation de vos flux (relances, devis, CRM) et chatbots pour assurer vos clients 24/7.",
-    price: "À partir de 450 000 FCFA",
+      "Optimisation de vos processus grâce à l’automatisation et aux assistants intelligents.",
+    price: "À partir de 500 000 FCFA",
     features: [
-      "Scénarios d'automatisation (n8n, Zapier, etc.)",
-      "Chatbot personnalisé",
-      "Intégration à votre site ou outils"
+      "Automatisation (n8n)",
+      "Chatbot IA personnalisé",
+      "Réduction des tâches répétitives",
+      "Support 2 mois inclus"
     ],
     emoji: "🤖"
   },
+
+  // -----------------------------
+  // DATA & PERFORMANCE
+  // -----------------------------
+
   {
-    id: "data",
-    title: "Data & BI",
+    id: "data-bi",
+    title: "Data & Business Intelligence",
     description:
-      "Mise en forme de vos données, tableaux de bord (Power BI, etc.) et rapports pour piloter votre activité.",
-    price: "À partir de 400 000 FCFA",
+      "Tableaux de bord décisionnels pour piloter votre croissance.",
+    price: "À partir de 450 000 FCFA",
     features: [
-      "Collecte et structuration des données",
-      "Tableaux de bord interactifs",
-      "Rapports et indicateurs clés"
+      "Collecte et nettoyage des données",
+      "Dashboard interactif (Power BI, etc.)",
+      "Indicateurs clés personnalisés",
+      "Rapports automatisés"
     ],
     emoji: "📊"
   },
+
+  // -----------------------------
+  // MAINTENANCE
+  // -----------------------------
+
   {
-    id: "affiche-branding",
-    title: "Affiche & branding",
+    id: "maintenance",
+    title: "Maintenance & support annuel",
     description:
-      "Création d'affiches, supports visuels et identité de marque pour renforcer votre image et votre crédibilité.",
-    price: "À partir de 300 000 FCFA",
+      "Sécurité, mises à jour et accompagnement continu pour votre plateforme.",
+    price: "À partir de 250 000 FCFA / an",
     features: [
-      "Création d'affiches et supports visuels",
-      "Logo et identité visuelle",
-      "Charte graphique (optionnel)",
-      "Fichiers prêts pour impression et web"
+      "Mises à jour techniques",
+      "Sauvegardes régulières",
+      "Surveillance sécurité",
+      "Support prioritaire"
     ],
-    emoji: "🎨"
+    emoji: "🛠"
   }
 ];

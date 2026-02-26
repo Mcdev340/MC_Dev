@@ -276,13 +276,38 @@ export default function AProposPage() {
           <h2 className="font-display text-xl font-semibold">
             Témoignages
           </h2>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <blockquote className="card p-6 border-l-4 border-accent">
+              <p className="text-base text-white/80 italic leading-relaxed">
+                &ldquo;Une collaboration professionnelle et sécurisante. Moussa livre des projets de qualité dans les délais convenus. Nous nous sentons en totale confiance pour lui confier nos développements. Un partenaire fiable sur lequel on peut compter.&rdquo;
+              </p>
+              <footer className="mt-3 text-sm text-white/50">
+                — Babacar Sane, CEO{" "}
+                <a href="https://www.optimaia.sn/" target="_blank" rel="noopener noreferrer" className="text-accent-soft hover:text-accent transition underline">
+                  Optimaia
+                </a>
+              </footer>
+            </blockquote>
+            <blockquote className="card p-6 border-l-4 border-accent">
+              <p className="text-base text-white/80 italic leading-relaxed">
+                &ldquo;Rigueur, transparence et maîtrise technique : Moussa est quelqu'un de discipliné, passionné et qui inspire confiance dès les premiers échanges. Notre collaboration nous a rassurés sur la sécurité et la pérennité de nos solutions. Je le recommande sans réserve.&rdquo;
+              </p>
+              <footer className="mt-3 text-sm text-white/50">
+                — Issa Bathily, CEO{" "}
+                <a href="https://bigitalis.com/" target="_blank" rel="noopener noreferrer" className="text-accent-soft hover:text-accent transition underline">
+                  Bigitalis
+                </a>
+              </footer>
+            </blockquote>
             <blockquote className="card p-6 border-l-4 border-accent">
               <p className="text-base text-white/80 italic leading-relaxed">
                 &ldquo;Moussa a effectué son stage au sein de notre entreprise avec sérieux. Il a participé aux activités de développement web de nos projets et a fait preuve d&apos;un bon esprit d&apos;équipe tout au long de son stage.&rdquo;
               </p>
               <footer className="mt-3 text-sm text-white/50">
-                — Amadou Bamba CISS, Directeur Général d&apos;ATAABA ENTREPRISE
+                — Amadou Bamba CISS, Directeur Général d&apos;
+                {/* <a href="https://vc4a.com/ventures/ataaba-entreprise/?lang=fr" target="_blank" rel="noopener noreferrer" className="text-accent-soft hover:text-accent transition underline">
+                  ATAABA Entreprise
+                </a> */}
               </footer>
             </blockquote>
           </div>
