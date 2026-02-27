@@ -33,7 +33,7 @@ export const categories: ProjectData["category"][] = [
   "Tableaux de bord & Data",
   "Solutions pour entreprises",
   "Automatisation & IA",
-  "Affiche & Branding"
+  "Affiche & Branding",
 ];
 
 const projects: ProjectData[] = [
@@ -50,7 +50,7 @@ const projects: ProjectData[] = [
       "/projects/Bigitalis/page-2.png",
       "/projects/Bigitalis/page-3.png",
       "/projects/Bigitalis/page-4.png",
-      "/projects/Bigitalis/page-5.png"
+      "/projects/Bigitalis/page-5.png",
     ],
     stack: ["React", "Next.js", "Tailwind CSS"],
     problem:
@@ -61,10 +61,10 @@ const projects: ProjectData[] = [
       "Compréhension immédiate des services grâce à une navigation claire",
       "Image de marque renforcée et alignée avec le positionnement premium de l’agence",
       "Hausse du nombre de demandes de contact via le site après mise en ligne",
-      "Base solide pour lancer des campagnes de prospection et de trafic ciblé"
+      "Base solide pour lancer des campagnes de prospection et de trafic ciblé",
     ],
     featured: true,
-    category: "Sites web professionnels"
+    category: "Sites web professionnels",
   },
   {
     id: "optima-ia",
@@ -79,7 +79,7 @@ const projects: ProjectData[] = [
       "/projects/optima-ia/page-2.png",
       "/projects/optima-ia/page-3.png",
       "/projects/optima-ia/page-4.png",
-      "/projects/optima-ia/page-5.png"
+      "/projects/optima-ia/page-5.png",
     ],
     stack: ["React", "Next.js", "Tailwind CSS"],
     problem:
@@ -93,7 +93,7 @@ const projects: ProjectData[] = [
       "Base solide pour lancer des campagnes marketing et LinkedIn",
     ],
     featured: true,
-    category: "Sites web professionnels"
+    category: "Sites web professionnels",
   },
   {
     id: "cabinet-expertise",
@@ -121,10 +121,10 @@ const projects: ProjectData[] = [
       "Image de marque renforcée et alignée avec le positionnement premium",
       "Augmentation des demandes de contact via le site",
       "Présence digitale professionnelle et rassurante pour les prospects",
-      "Base solide pour les campagnes de prospection et de notoriété"
+      "Base solide pour les campagnes de prospection et de notoriété",
     ],
     featured: false,
-    category: "Sites web professionnels"
+    category: "Sites web professionnels",
   },
   {
     id: "senbiz-solutions",
@@ -139,7 +139,7 @@ const projects: ProjectData[] = [
       "/projects/senbiz-solutions/page-2.png",
       "/projects/senbiz-solutions/page-3.png",
       "/projects/senbiz-solutions/page-4.png",
-      "/projects/senbiz-solutions/page-5.png"
+      "/projects/senbiz-solutions/page-5.png",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     problem:
@@ -150,10 +150,10 @@ const projects: ProjectData[] = [
       "Vision centralisée et à jour de l’activité pour la direction",
       "Réduction des erreurs de saisie et des doublons",
       "Gain de temps significatif sur la gestion quotidienne et les reporting",
-      "Base solide pour scaler l’activité sans multiplier les outils"
+      "Base solide pour scaler l’activité sans multiplier les outils",
     ],
     featured: false,
-    category: "Solutions pour entreprises"
+    category: "Solutions pour entreprises",
   },
   {
     id: "sahel-logistics",
@@ -171,7 +171,7 @@ const projects: ProjectData[] = [
       "/projects/sahel-logistics/page-5.png",
       "/projects/sahel-logistics/page-6.png",
       "/projects/sahel-logistics/page-7.png",
-      "/projects/sahel-logistics/page-8.png"
+      "/projects/sahel-logistics/page-8.png",
     ],
     stack: ["Next.js", "Tailwind CSS", "API REST"],
     problem:
@@ -182,10 +182,10 @@ const projects: ProjectData[] = [
       "Coordination renforcée entre siège et terrain, une seule source de vérité",
       "Réduction des litiges et des appels de relance grâce à la traçabilité",
       "Visibilité en temps réel pour les clients B2B, meilleure satisfaction",
-      "Pilotage plus réactif des retards et incidents"
+      "Pilotage plus réactif des retards et incidents",
     ],
     featured: false,
-    category: "Solutions pour entreprises"
+    category: "Solutions pour entreprises",
   },
   {
     id: "ndakaru-consulting",
@@ -202,7 +202,7 @@ const projects: ProjectData[] = [
       "/projects/ndakaru-consulting/page-4.png",
       "/projects/ndakaru-consulting/page-5.png",
       "/projects/ndakaru-consulting/page-6.png",
-      "/projects/ndakaru-consulting/page-7.png"
+      "/projects/ndakaru-consulting/page-7.png",
     ],
     stack: ["Next.js", "TypeScript", "PostgreSQL"],
     problem:
@@ -213,10 +213,10 @@ const projects: ProjectData[] = [
       "Meilleure expérience client : accès autonome à tous les documents",
       "Centralisation des livrables et factures, plus de pièces perdues",
       "Gain de temps pour l’équipe support et moins de demandes de renvoi",
-      "Image professionnelle renforcée auprès des clients"
+      "Image professionnelle renforcée auprès des clients",
     ],
     featured: false,
-    category: "Solutions pour entreprises"
+    category: "Solutions pour entreprises",
   },
   {
     id: "dak-auto-flow",
@@ -234,7 +234,7 @@ const projects: ProjectData[] = [
       "/projects/dak-auto-flow/page-5.png",
       "/projects/dak-auto-flow/page-6.png",
       "/projects/dak-auto-flow/page-7.png",
-      "/projects/dak-auto-flow/page-8.png"
+      "/projects/dak-auto-flow/page-8.png",
     ],
     stack: ["Next.js", "n8n", "API REST", "PostgreSQL"],
     problem:
@@ -245,10 +245,10 @@ const projects: ProjectData[] = [
       "Réduction nette du temps passé sur les tâches répétitives (relances, devis, saisie CRM)",
       "Meilleure réactivité et régularité vis-à-vis des clients, moins d’oublis",
       "Suivi plus fiable des opportunités commerciales et des impayés",
-      "Équipe commerciale recentrée sur la vente et l’accompagnement client"
+      "Équipe commerciale recentrée sur la vente et l’accompagnement client",
     ],
     featured: false,
-    category: "Automatisation & IA"
+    category: "Automatisation & IA",
   },
   {
     id: "niani-automation",
@@ -267,7 +267,7 @@ const projects: ProjectData[] = [
       "/projects/niani-automation/page-6.png",
       "/projects/niani-automation/page-7.png",
       "/projects/niani-automation/page-8.png",
-      "/projects/niani-automation/page-9.png"
+      "/projects/niani-automation/page-9.png",
     ],
     stack: ["Next.js", "n8n", "API REST"],
     problem:
@@ -278,10 +278,10 @@ const projects: ProjectData[] = [
       "Processus RH fluides, homogènes et tracés sur tous les sites",
       "Réduction des erreurs de saisie et des dossiers perdus",
       "Visibilité en temps réel sur les absences et les disponibilités pour la direction",
-      "Délais de validation plus courts et plus prévisibles pour les collaborateurs"
+      "Délais de validation plus courts et plus prévisibles pour les collaborateurs",
     ],
     featured: false,
-    category: "Automatisation & IA"
+    category: "Automatisation & IA",
   },
   {
     id: "accidents-de-la-route",
@@ -296,7 +296,7 @@ const projects: ProjectData[] = [
       "/projects/Accidents_de_la_Route/page-2.png",
       "/projects/Accidents_de_la_Route/page-3.png",
       "/projects/Accidents_de_la_Route/page-4.png",
-      "/projects/Accidents_de_la_Route/page-5.png"
+      "/projects/Accidents_de_la_Route/page-5.png",
     ],
     stack: ["Power BI", "Power BI Service"],
     problem:
@@ -307,10 +307,10 @@ const projects: ProjectData[] = [
       "Identification des points noirs (chaussées à voie unique, zones urbaines, pic de novembre)",
       "Pilotage des axes : infrastructures, campagnes ciblées, éclairage aux points critiques",
       "Décisions fondées sur la typologie des véhicules et la concentration géographique",
-      "Meilleure priorisation des investissements et de la prévention pour les gestionnaires"
+      "Meilleure priorisation des investissements et de la prévention pour les gestionnaires",
     ],
     featured: false,
-    category: "Tableaux de bord & Data"
+    category: "Tableaux de bord & Data",
   },
   {
     id: "cas-des-ressources-humaines",
@@ -325,7 +325,7 @@ const projects: ProjectData[] = [
       "/projects/Cas_des_ressources_humaines/page-2.png",
       "/projects/Cas_des_ressources_humaines/page-3.png",
       "/projects/Cas_des_ressources_humaines/page-4.png",
-      "/projects/Cas_des_ressources_humaines/page-5.png"
+      "/projects/Cas_des_ressources_humaines/page-5.png",
     ],
     stack: ["Power BI", "Power BI Service"],
     problem:
@@ -336,10 +336,10 @@ const projects: ProjectData[] = [
       "Identification des déséquilibres (genre, satisfaction, rémunération) pour la direction RH",
       "Pilotage DEI, engagement et courbe salariale via un seul tableau de bord",
       "Décisions fondées sur les rôles les plus impactés (Sales, Lab Tech) et les tranches d’âge",
-      "Meilleure priorisation des plans d’action (recrutement, formation, reconnaissance)"
+      "Meilleure priorisation des plans d’action (recrutement, formation, reconnaissance)",
     ],
     featured: false,
-    category: "Tableaux de bord & Data"
+    category: "Tableaux de bord & Data",
   },
   {
     id: "hospital-das",
@@ -356,7 +356,7 @@ const projects: ProjectData[] = [
       "/projects/Hospital_das/page-4.png",
       "/projects/Hospital_das/page-5.png",
       "/projects/Hospital_das/page-6.png",
-      "/projects/Hospital_das/page-7.png"
+      "/projects/Hospital_das/page-7.png",
     ],
     stack: ["Power BI", "Power BI Service", "BI & Data", "Excel / SQL"],
     problem:
@@ -367,10 +367,10 @@ const projects: ProjectData[] = [
       "Vision centralisée et à jour des indicateurs pour la direction et les cadres",
       "Pilotage de l’occupation et des flux pour une meilleure répartition des ressources",
       "Identification des tendances et des points à améliorer (délais, séjours, activité)",
-      "Réduction du temps passé à produire les reporting et base pour la qualité des soins"
+      "Réduction du temps passé à produire les reporting et base pour la qualité des soins",
     ],
     featured: false,
-    category: "Tableaux de bord & Data"
+    category: "Tableaux de bord & Data",
   },
   {
     id: "teranga-market",
@@ -389,7 +389,7 @@ const projects: ProjectData[] = [
       "/projects/teranga-market/page-6.png",
       "/projects/teranga-market/page-7.png",
       "/projects/teranga-market/page-8.png",
-      "/projects/teranga-market/page-9.png"
+      "/projects/teranga-market/page-9.png",
     ],
     stack: ["Next.js", "Stripe", "Tailwind CSS", "PostgreSQL"],
     problem:
@@ -403,7 +403,7 @@ const projects: ProjectData[] = [
       "Gain de temps sur la gestion des échanges et des livraisons",
     ],
     featured: false,
-    category: "E-commerce"
+    category: "E-commerce",
   },
   {
     id: "multi-vendeurs",
@@ -420,7 +420,7 @@ const projects: ProjectData[] = [
       "/projects/Multi-vendeurs/page-4.png",
       "/projects/Multi-vendeurs/page-5.png",
       "/projects/Multi-vendeurs/page-6.png",
-      "/projects/Multi-vendeurs/page-7.png"
+      "/projects/Multi-vendeurs/page-7.png",
     ],
     stack: ["Next.js", "Stripe", "Tailwind CSS"],
     problem:
@@ -434,7 +434,7 @@ const projects: ProjectData[] = [
       "Vision plus claire des performances par vendeur et par produit",
     ],
     featured: false,
-    category: "E-commerce"
+    category: "E-commerce",
   },
   {
     id: "sunu-style",
@@ -450,7 +450,7 @@ const projects: ProjectData[] = [
       "/projects/sunu-style/page-3.png",
       "/projects/sunu-style/page-4.png",
       "/projects/sunu-style/page-5.png",
-      "/projects/sunu-style/page-6.png"
+      "/projects/sunu-style/page-6.png",
     ],
     stack: ["Next.js", "Stripe", "PostgreSQL"],
     problem:
@@ -464,7 +464,7 @@ const projects: ProjectData[] = [
       "Base de données exploitable pour analyser les produits et styles qui fonctionnent le mieux",
     ],
     featured: false,
-    category: "E-commerce"
+    category: "E-commerce",
   },
   {
     id: "occazcar",
@@ -485,7 +485,7 @@ const projects: ProjectData[] = [
       "/projects/Occazcar/page 8.png",
       "/projects/Occazcar/page 9.png",
       "/projects/Occazcar/page 10.png",
-      "/projects/Occazcar/page 11.png"
+      "/projects/Occazcar/page 11.png",
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn-ui"],
     problem:
@@ -495,10 +495,10 @@ const projects: ProjectData[] = [
     results: [
       "Espace dédié pour les vendeurs et acheteurs : création de compte, dépôt et gestion des annonces de voitures dans une interface claire",
       "Parcours d'achat plus structuré et rassurant pour les acheteurs grâce au catalogue filtrable et aux informations centralisées",
-      "Back-office administrateur simulé permettant de visualiser les statistiques globales, de suivre la modération et les aspects sécurité de la plateforme"
+      "Back-office administrateur simulé permettant de visualiser les statistiques globales, de suivre la modération et les aspects sécurité de la plateforme",
     ],
     featured: false,
-    category: "Applications métier"
+    category: "Applications métier",
   },
   {
     id: "gestion-plaintes-citoyenne",
@@ -507,21 +507,21 @@ const projects: ProjectData[] = [
     tagline:
       "SAMA PLAINTE, une plateforme numérique innovante conçue pour améliorer la gestion des plaintes citoyennes au Sénégal.",
     cover: "/projects/gestion_plaintes_citoyenne/page 1.png",
-    hero: "/projects/gestion_plaintes_citoyenne/page 1.png",
+    hero: "/projects/Gestion_Plaintes_citoyenne/page 1.png",
     images: [
-      "/projects/gestion_plaintes_citoyenne/page 1.png",
-      "/projects/gestion_plaintes_citoyenne/page 2.png",
-      "/projects/gestion_plaintes_citoyenne/page 3.png",
-      "/projects/gestion_plaintes_citoyenne/page 4.png",
-      "/projects/gestion_plaintes_citoyenne/page 5.png",
-      "/projects/gestion_plaintes_citoyenne/page 6.png",
-      "/projects/gestion_plaintes_citoyenne/page 7.png",
-      "/projects/gestion_plaintes_citoyenne/page 8.png",
-      "/projects/gestion_plaintes_citoyenne/page 9.png",
-      "/projects/gestion_plaintes_citoyenne/page 10.png",
-      "/projects/gestion_plaintes_citoyenne/page 11.png",
-      "/projects/gestion_plaintes_citoyenne/page 12.png",
-      "/projects/gestion_plaintes_citoyenne/page 13.png"
+      "/projects/Gestion_Plaintes_Citoyenne/page 1.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 2.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 3.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 4.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 5.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 6.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 7.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 8.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 9.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 10.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 11.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 12.png",
+      "/projects/Gestion_Plaintes_Citoyenne/page 13.png",
     ],
     stack: ["React", "Django", "PostgreSQL"],
     problem:
@@ -532,10 +532,10 @@ const projects: ProjectData[] = [
       "Soumission des plaintes 24/7 sans déplacement physique",
       "Suivi en temps réel de l’état de chaque dossier par le citoyen",
       "Meilleure coordination entre services grâce à des workflows numériques",
-      "Plus de transparence et de redevabilité vis-à-vis des citoyens"
+      "Plus de transparence et de redevabilité vis-à-vis des citoyens",
     ],
     featured: false,
-    category: "Applications métier"
+    category: "Applications métier",
   },
   {
     id: "sama-ouvrier",
@@ -558,7 +558,7 @@ const projects: ProjectData[] = [
       "/projects/sama_ouvrier/page 10.png",
       "/projects/sama_ouvrier/page 11.png",
       "/projects/sama_ouvrier/page 12.png",
-      "/projects/sama_ouvrier/page 13.png"
+      "/projects/sama_ouvrier/page 13.png",
     ],
     stack: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
     problem:
@@ -568,10 +568,10 @@ const projects: ProjectData[] = [
     results: [
       "Pour les clients : recherche d’artisan plus rapide et plus fiable grâce aux filtres par métier, localisation et aux profils détaillés avec avis",
       "Pour les artisans : gain de visibilité et d’image professionnelle via un profil complet, un portfolio et une gestion d’annonces avec options premium",
-      "Pour la plateforme : base technique solide et évolutive (React/TS, Supabase, composants UI, hooks personnalisés) prête à accueillir de nouveaux cas d’usage"
+      "Pour la plateforme : base technique solide et évolutive (React/TS, Supabase, composants UI, hooks personnalisés) prête à accueillir de nouveaux cas d’usage",
     ],
     featured: false,
-    category: "Applications métier"
+    category: "Applications métier",
   },
   {
     id: "pack-branding-conseil",
@@ -585,7 +585,7 @@ const projects: ProjectData[] = [
       "/projects/Pack_branding_conseil/page-1.png",
       "/projects/Pack_branding_conseil/page-2.png",
       "/projects/Pack_branding_conseil/page-3.png",
-      "/projects/Pack_branding_conseil/page-4.png"
+      "/projects/Pack_branding_conseil/page-4.png",
     ],
     stack: ["Figma", "Illustrator"],
     problem:
@@ -595,11 +595,11 @@ const projects: ProjectData[] = [
     results: [
       "Image de marque plus professionnelle et cohérente sur tous les supports",
       "Meilleure perception de la valeur par les prospects",
-      "Base graphique claire pour les futures campagnes marketing"
+      "Base graphique claire pour les futures campagnes marketing",
     ],
     featured: false,
-    category: "Affiche & Branding"
-  }
+    category: "Affiche & Branding",
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectData | undefined {
@@ -611,7 +611,9 @@ export function getAllProjectSlugs(): string[] {
 }
 
 export function getProjectsSortedByFeatured(): ProjectData[] {
-  return [...projects].sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1));
+  return [...projects].sort((a, b) =>
+    a.featured === b.featured ? 0 : a.featured ? -1 : 1,
+  );
 }
 
 /** Slug URL pour une catégorie (ex. "Automatisation & IA" → "automatisation-ia") */
