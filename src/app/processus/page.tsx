@@ -136,7 +136,7 @@ export default function ProcessusPage() {
         </header>
 
         {/* 7 étapes */}
-        <ol className="space-y-10 md:space-y-12">
+        <ol className="grid gap-10 md:gap-12 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((step) => (
             <li key={step.id} className="card p-6 sm:p-8 space-y-5">
               <p className="text-sm font-semibold text-accent-soft uppercase tracking-wide">

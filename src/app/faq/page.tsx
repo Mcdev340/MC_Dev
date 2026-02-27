@@ -117,7 +117,7 @@ export default function FAQPage() {
         </header>
 
         {/* FAQ */}
-        <div className="space-y-6">
+        <div className="grid gap-6 md:grid-cols-2">
           {faqs.map((item) => (
             <article
               key={item.question}

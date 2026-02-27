@@ -3,7 +3,16 @@ import { getAllProjectSlugs } from "@/data/projects";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
 
-const staticPages = ["", "/a-propos", "/services", "/tarifs", "/portfolio", "/processus", "/faq", "/contact"];
+const staticPages = [
+  "",
+  "/a-propos",
+  "/services",
+  "/tarifs",
+  "/portfolio",
+  "/processus",
+  "/faq",
+  "/contact",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectSlugs = getAllProjectSlugs();
@@ -17,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticUrls = staticPages.map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(),
-    changeFrequency: (path === "" ? "weekly" : "monthly") as const,
+    changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
     priority: path === "" ? 1 : 0.9,
   }));
 

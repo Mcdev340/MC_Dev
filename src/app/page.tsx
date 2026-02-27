@@ -45,7 +45,7 @@ export default function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent-soft">★</span>
-                <span>2 expériences concrètes en entreprise</span>
+                <span>3 ans d'expérience professionnelle</span>
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent-soft">★</span>

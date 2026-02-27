@@ -117,8 +117,8 @@ export default function AProposPage() {
               <p className="text-sm text-white/70 mt-1">projets académiques et professionnels réalisés</p>
             </div>
             <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">2</p>
-              <p className="text-sm text-white/70 mt-1">expériences concrètes en entreprise</p>
+              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">3 ans</p>
+              <p className="text-sm text-white/70 mt-1">d'expérience professionnelle</p>
             </div>
             <div className="card p-5 text-center">
               <p className="text-2xl sm:text-3xl font-bold text-accent-soft">Full</p>
@@ -232,7 +232,7 @@ export default function AProposPage() {
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="card p-5 space-y-2">
-              <h3 className="text-base font-semibold">BTS en Analyse de Performance Digital</h3>
+              <h3 className="text-base font-semibold">Certification en Analyse de Performance Digital</h3>
               <p className="text-sm text-white/60">2024–2025 · ISEPAT de Diamniadio</p>
             </div>
             <div className="card p-5 space-y-2">
