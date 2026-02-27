@@ -17,7 +17,6 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "baseUrl": ".",
     "plugins": [
       {
         "name": "next"
