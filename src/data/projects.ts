@@ -506,8 +506,8 @@ const projects: ProjectData[] = [
     title: "Plateforme Numerique de Gestion de plaintes Citoyenne",
     tagline:
       "SAMA PLAINTE, une plateforme numérique innovante conçue pour améliorer la gestion des plaintes citoyennes au Sénégal.",
-    cover: "/projects/gestion_plaintes_citoyenne/page 1.png",
-    hero: "/projects/Gestion_Plaintes_citoyenne/page 1.png",
+    cover: "/projects/Gestion_Plaintes_Citoyenne/page 1.png",
+    hero: "/projects/Gestion_Plaintes_Citoyenne/page 1.png",
     images: [
       "/projects/Gestion_Plaintes_Citoyenne/page 1.png",
       "/projects/Gestion_Plaintes_Citoyenne/page 2.png",
