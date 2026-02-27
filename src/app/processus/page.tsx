@@ -5,7 +5,7 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Processus – Méthodologie professionnelle",
   description:
-    "Une méthodologie en 7 étapes : cadrage stratégique, architecture UX, design UI, développement, tests, mise en ligne et suivi. Transparence et résultats."
+    "Une méthodologie en 7 étapes : cadrage stratégique, architecture UX, design UI, développement, tests, mise en ligne et suivi. Transparence et résultats.",
 };
 
 const steps = [
@@ -19,23 +19,24 @@ const steps = [
       "Analyse de vos besoins",
       "Identification de votre cible",
       "Définition des fonctionnalités clés",
-      "Priorisation des objectifs"
+      "Priorisation des objectifs",
     ],
-    result: "un cahier des charges clair et une vision parfaitement alignée."
+    result: "un cahier des charges clair et une vision parfaitement alignée.",
   },
   {
     id: 2,
     title: "Architecture & Expérience Utilisateur",
-    objective: "créer un parcours fluide qui transforme vos visiteurs en clients.",
+    objective:
+      "créer un parcours fluide qui transforme vos visiteurs en clients.",
     content:
       "Je structure les pages et les parcours utilisateurs pour offrir une navigation intuitive et réduire toute friction.",
     items: [
       "Organisation intelligente des pages",
       "Hiérarchisation des contenus",
       "Parcours orientés conversion",
-      "Logique UX moderne"
+      "Logique UX moderne",
     ],
-    result: "une expérience simple, efficace et pensée pour l'action."
+    result: "une expérience simple, efficace et pensée pour l'action.",
   },
   {
     id: 3,
@@ -47,9 +48,9 @@ const steps = [
       "Design épuré et actuel",
       "Respect de votre charte graphique",
       "Interfaces adaptées mobile et desktop",
-      "Approche inspirée des standards startup / SaaS"
+      "Approche inspirée des standards startup / SaaS",
     ],
-    result: "un site premium qui renforce immédiatement votre crédibilité."
+    result: "un site premium qui renforce immédiatement votre crédibilité.",
   },
   {
     id: 4,
@@ -62,9 +63,9 @@ const steps = [
       "Code propre et structuré",
       "Optimisation des performances",
       "Animations légères et professionnelles",
-      "Mise en place des appels à l'action (CTA)"
+      "Mise en place des appels à l'action (CTA)",
     ],
-    result: "un site rapide, responsive et prêt pour la production."
+    result: "un site rapide, responsive et prêt pour la production.",
   },
   {
     id: 5,
@@ -77,9 +78,9 @@ const steps = [
       "Vérification des formulaires et intégrations",
       "Contrôle des performances",
       "Tests d'accessibilité",
-      "Correction des anomalies"
+      "Correction des anomalies",
     ],
-    result: "un site fiable et prêt à accueillir vos premiers utilisateurs."
+    result: "un site fiable et prêt à accueillir vos premiers utilisateurs.",
   },
   {
     id: 6,
@@ -91,9 +92,9 @@ const steps = [
       "Déploiement sur infrastructure moderne (Vercel)",
       "Configuration du nom de domaine",
       "Activation du HTTPS",
-      "Mise en place des outils de suivi (analytics, tracking)"
+      "Mise en place des outils de suivi (analytics, tracking)",
     ],
-    result: "votre site est en ligne, sécurisé et opérationnel."
+    result: "votre site est en ligne, sécurisé et opérationnel.",
   },
   {
     id: 7,
@@ -105,17 +106,17 @@ const steps = [
       "Corrections rapides si nécessaire",
       "Ajustements UX/UI",
       "Conseils d'amélioration",
-      "Possibilités d'évolution"
+      "Possibilités d'évolution",
     ],
-    result: "un site qui continue de performer dans le temps."
-  }
+    result: "un site qui continue de performer dans le temps.",
+  },
 ];
 
 const transparencyItems = [
   "Visibilité sur chaque étape",
   "Délais maîtrisés",
   "Communication fluide",
-  "Aucune mauvaise surprise"
+  "Aucune mauvaise surprise",
 ];
 
 export default function ProcessusPage() {
@@ -125,13 +126,17 @@ export default function ProcessusPage() {
         {/* Hero */}
         <header className="space-y-6 max-w-3xl">
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
-            Une méthodologie professionnelle pour sécuriser votre projet et garantir un résultat à la hauteur de vos ambitions.
+            Une méthodologie professionnelle pour sécuriser votre projet et
+            garantir un résultat à la hauteur de vos ambitions.
           </h1>
           <p className="text-lg text-white/80 leading-relaxed">
-            Créer un site performant ne relève pas du hasard. Chaque étape est pensée pour apporter de la clarté, limiter les risques et vous offrir une visibilité totale sur l&apos;avancement du projet.
+            Créer un site performant ne relève pas du hasard. Chaque étape est
+            pensée pour apporter de la clarté, limiter les risques et vous
+            offrir une visibilité totale sur l&apos;avancement du projet.
           </p>
           <p className="text-base text-white/90 font-medium border-l-4 border-accent pl-5">
-            Mon engagement : un accompagnement structuré, transparent et orienté résultats.
+            Mon engagement : un accompagnement structuré, transparent et orienté
+            résultats.
           </p>
         </header>
 
@@ -165,7 +170,10 @@ export default function ProcessusPage() {
 
         {/* Une collaboration basée sur la transparence */}
         <section className="space-y-6" aria-labelledby="transparence-title">
-          <h2 id="transparence-title" className="font-display text-2xl sm:text-3xl font-semibold text-white">
+          <h2
+            id="transparence-title"
+            className="font-display text-2xl sm:text-3xl font-semibold text-white"
+          >
             Une collaboration basée sur la transparence
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2 text-base text-white/85">
@@ -188,7 +196,8 @@ export default function ProcessusPage() {
               Prêt à concrétiser votre projet ?
             </p>
             <p className="text-base text-white/80">
-              Discutons de vos besoins et construisons une solution adaptée à vos objectifs.
+              Discutons de vos besoins et construisons une solution adaptée à
+              vos objectifs.
             </p>
           </div>
           <Link href="/contact" className="btn-primary shrink-0">

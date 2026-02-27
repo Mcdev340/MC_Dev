@@ -4,11 +4,13 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 import { ProjectImage } from "@/components/portfolio/ProjectImage";
 
 export const metadata: Metadata = {
-  title: "Développeur web & Data Analyst – Sites vitrines, apps web, automatisation",
+  title:
+    "Développeur web & Data Analyst – Sites vitrines, apps web, automatisation",
   description:
     "Moussa Kathieuness Corréa, développeur web & Data Analyst à Dakar (Sénégal). Création de sites vitrines, applications web, automatisation pour PME et entrepreneurs. Next.js, React, Django.",
   openGraph: {
-    title: "Moussa Kathieuness Corréa – Développeur web & Data Analyst | Dakar, Sénégal",
+    title:
+      "Moussa Kathieuness Corréa – Développeur web & Data Analyst | Dakar, Sénégal",
     description:
       "Sites vitrines, applications web, automatisation. Développeur web & Data Analyst à Dakar pour PME et startups.",
     url: "/",
@@ -23,12 +25,14 @@ export default function HomePage() {
         <div className="container-page grid gap-8 sm:gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center min-w-0">
           <div className="space-y-6 min-w-0">
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-              Des solutions web qui transforment vos idées en résultats concrets.
+              Des solutions web qui transforment vos idées en résultats
+              concrets.
             </h1>
             <p className="text-base sm:text-lg text-white/70 max-w-xl">
-              Passionné par le codage, l&apos;intelligence artificielle et l&apos;analyse de données,
-              je conçois des solutions web qui optimisent vos processus et soutiennent votre
-              croissance, avec une approche rigoureuse et orientée résultats.
+              Passionné par le codage, l&apos;intelligence artificielle et
+              l&apos;analyse de données, je conçois des solutions web qui
+              optimisent vos processus et soutiennent votre croissance, avec une
+              approche rigoureuse et orientée résultats.
             </p>
             <div className="flex flex-wrap items-center gap-3 gap-y-2">
               <Link href="/contact" className="btn-primary text-sm">
@@ -41,7 +45,9 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-white/60">
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent-soft">★</span>
-                <span>+10 projets académiques &amp; professionnels réalisés</span>
+                <span>
+                  +10 projets académiques &amp; professionnels réalisés
+                </span>
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-accent-soft">★</span>
@@ -66,7 +72,8 @@ export default function HomePage() {
             </h2>
             <div className="space-y-4 text-white/80">
               <p className="text-sm text-white/70">
-                Je conçois des interfaces modernes et performantes pour mettre en valeur votre activité en ligne.
+                Je conçois des interfaces modernes et performantes pour mettre
+                en valeur votre activité en ligne.
               </p>
               <ul className="space-y-2 text-sm">
                 <li>
@@ -74,7 +81,8 @@ export default function HomePage() {
                     🔹 Sites vitrines professionnels
                   </span>
                   <p className="text-white/70 mt-0.5">
-                    Présentez clairement votre activité, vos services et vos contacts dans une interface soignée.
+                    Présentez clairement votre activité, vos services et vos
+                    contacts dans une interface soignée.
                   </p>
                 </li>
                 <li>
@@ -82,7 +90,8 @@ export default function HomePage() {
                     🔹 Sites e-commerce
                   </span>
                   <p className="text-white/70 mt-0.5">
-                    Vendez vos produits en ligne avec un parcours simple, sécurisé et pensé pour la conversion.
+                    Vendez vos produits en ligne avec un parcours simple,
+                    sécurisé et pensé pour la conversion.
                   </p>
                 </li>
                 <li>
@@ -90,7 +99,8 @@ export default function HomePage() {
                     🔹 Applications web sur mesure
                   </span>
                   <p className="text-white/70 mt-0.5">
-                    Outils métiers adaptés à vos besoins : tableau de bord, gestion interne, portail client, etc.
+                    Outils métiers adaptés à vos besoins : tableau de bord,
+                    gestion interne, portail client, etc.
                   </p>
                 </li>
               </ul>
@@ -109,7 +119,8 @@ export default function HomePage() {
             <div className="card p-6 space-y-3">
               <h3 className="text-base font-semibold">Rigueur</h3>
               <p className="text-base text-white/70">
-                Code propre, respect des bonnes pratiques et livrables structurés.
+                Code propre, respect des bonnes pratiques et livrables
+                structurés.
               </p>
             </div>
             <div className="card p-6 space-y-3">
@@ -129,8 +140,8 @@ export default function HomePage() {
             <div className="card p-6 space-y-3">
               <h3 className="text-base font-semibold">Adaptabilité</h3>
               <p className="text-base text-white/70">
-                Je m&apos;adapte à votre contexte, vos contraintes et vos objectifs
-                business.
+                Je m&apos;adapte à votre contexte, vos contraintes et vos
+                objectifs business.
               </p>
             </div>
           </div>
@@ -183,7 +194,7 @@ export default function HomePage() {
                 "Figma",
                 "Canva",
                 "Python",
-                "Power BI"
+                "Power BI",
               ].map((tech) => (
                 <span
                   key={tech}
@@ -208,7 +219,10 @@ export default function HomePage() {
             créer de la valeur.
           </p>
           <div className="grid gap-6 md:grid-cols-2">
-            <Link href="/portfolio/bigitalis" className="card overflow-hidden group block">
+            <Link
+              href="/portfolio/bigitalis"
+              className="card overflow-hidden group block"
+            >
               <div className="relative h-40 w-full bg-gradient-to-br from-white/5 to-accent/20">
                 <ProjectImage
                   src="/projects/Bigitalis/page-1.png"
@@ -220,11 +234,14 @@ export default function HomePage() {
               </div>
               <div className="p-6 space-y-3">
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="font-semibold text-accent-soft">Bigitalis</span>
+                  <span className="font-semibold text-accent-soft">
+                    Bigitalis
+                  </span>
                   <span className="text-white/50">· Site vitrine</span>
                 </div>
                 <p className="text-sm text-white/70">
-                  Site vitrine moderne pour présenter les services de conseil et solutions digitales de Bigitalis.
+                  Site vitrine moderne pour présenter les services de conseil et
+                  solutions digitales de Bigitalis.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">
                   {["React", "Next.js", "Tailwind CSS"].map((t) => (
@@ -241,7 +258,10 @@ export default function HomePage() {
                 </p>
               </div>
             </Link>
-            <Link href="/portfolio/optima-ia" className="card overflow-hidden group block">
+            <Link
+              href="/portfolio/optima-ia"
+              className="card overflow-hidden group block"
+            >
               <div className="relative h-40 w-full bg-gradient-to-br from-white/5 to-accent/20">
                 <ProjectImage
                   src="/projects/optima-ia/page-1.png"
@@ -253,7 +273,9 @@ export default function HomePage() {
               </div>
               <div className="p-6 space-y-3">
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="font-semibold text-accent-soft">Optima IA</span>
+                  <span className="font-semibold text-accent-soft">
+                    Optima IA
+                  </span>
                   <span className="text-white/50">· Site vitrine</span>
                 </div>
                 <p className="text-sm text-white/70">
@@ -339,8 +361,9 @@ export default function HomePage() {
               Un processus simple, transparent et efficace
             </h2>
             <p className="text-base text-white/70">
-              De notre premier échange à la mise en ligne, chaque étape est structurée pour
-              garantir un projet fluide, sans surprise et parfaitement maîtrisé.
+              De notre premier échange à la mise en ligne, chaque étape est
+              structurée pour garantir un projet fluide, sans surprise et
+              parfaitement maîtrisé.
             </p>
             <div className="grid gap-2 text-sm text-white/75 md:grid-cols-2 md:gap-3 max-w-xl mx-auto text-left">
               <div className="flex items-start gap-2">
@@ -357,7 +380,9 @@ export default function HomePage() {
               </div>
               <div className="flex items-start gap-2">
                 <span className="mt-0.5 text-accent-soft">✔</span>
-                <p>Accompagnement jusqu’au lancement, puis pour les ajustements.</p>
+                <p>
+                  Accompagnement jusqu’au lancement, puis pour les ajustements.
+                </p>
               </div>
             </div>
             <p className="text-base font-medium text-white mt-4">
@@ -380,4 +405,3 @@ export default function HomePage() {
     </div>
   );
 }
-

@@ -6,7 +6,7 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "À propos – Technicien Supérieur en Analyse de Performance Digital",
   description:
-    "Moussa Kathieuness Corréa – Développeur web & Data Analyst à Dakar, Sénégal. Technicien Supérieur en Analyse de Performance Digital. React, Django, automatisation et solutions data pour entreprises."
+    "Moussa Kathieuness Corréa – Développeur web & Data Analyst à Dakar, Sénégal. Technicien Supérieur en Analyse de Performance Digital. React, Django, automatisation et solutions data pour entreprises.",
 };
 
 export default function AProposPage() {
@@ -32,22 +32,30 @@ export default function AProposPage() {
               Un freelance structuré, avec une approche orientée résultats.
             </h1>
             <p className="text-lg sm:text-xl text-white/90 font-medium leading-relaxed border-l-4 border-accent pl-5">
-              Je conçois des solutions digitales qui améliorent vos performances, automatisent vos processus et accélèrent votre croissance.
+              Je conçois des solutions digitales qui améliorent vos
+              performances, automatisent vos processus et accélèrent votre
+              croissance.
             </p>
             <p className="text-base text-white/80 leading-relaxed">
-              Chaque projet est pour moi un partenariat : je m&apos;implique pleinement pour concevoir des solutions digitales performantes, durables et créatrices de valeur pour votre entreprise.
+              Chaque projet est pour moi un partenariat : je m&apos;implique
+              pleinement pour concevoir des solutions digitales performantes,
+              durables et créatrices de valeur pour votre entreprise.
             </p>
             <p className="text-base text-white/70 leading-relaxed">
-              Technicien Supérieur en Analyse de Performance Digital, je suis passionné par le codage,
-              l&apos;intelligence artificielle et l&apos;analyse de données. Mon objectif : concevoir des solutions
-              innovantes, optimiser des algorithmes et interpréter vos données pour en tirer des insights
-              pertinents. Rigueur, créativité et recherche constante de solutions efficaces sont au cœur
-              de mon travail.
+              Technicien Supérieur en Analyse de Performance Digital, je suis
+              passionné par le codage, l&apos;intelligence artificielle et
+              l&apos;analyse de données. Mon objectif : concevoir des solutions
+              innovantes, optimiser des algorithmes et interpréter vos données
+              pour en tirer des insights pertinents. Rigueur, créativité et
+              recherche constante de solutions efficaces sont au cœur de mon
+              travail.
             </p>
             <p className="text-base text-white/70 leading-relaxed">
-              J&apos;intègre des solutions d&apos;automatisation modernes pour optimiser les processus et améliorer
-              l&apos;efficacité opérationnelle. Cette approche me permet d&apos;aborder vos projets comme une
-              mini-agence : méthodique, transparente et orientée livrables.
+              J&apos;intègre des solutions d&apos;automatisation modernes pour
+              optimiser les processus et améliorer l&apos;efficacité
+              opérationnelle. Cette approche me permet d&apos;aborder vos
+              projets comme une mini-agence : méthodique, transparente et
+              orientée livrables.
             </p>
           </div>
 
@@ -85,7 +93,9 @@ export default function AProposPage() {
           <ul className="grid gap-4 sm:grid-cols-2 text-base text-white/80 space-y-2 sm:space-y-0">
             <li className="flex items-start gap-3">
               <span className="text-accent-soft mt-0.5">✔</span>
-              <span>Double compétence : développement web + analyse de données</span>
+              <span>
+                Double compétence : développement web + analyse de données
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="text-accent-soft mt-0.5">✔</span>
@@ -113,32 +123,48 @@ export default function AProposPage() {
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
             <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">+10</p>
-              <p className="text-sm text-white/70 mt-1">projets académiques et professionnels réalisés</p>
+              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">
+                +10
+              </p>
+              <p className="text-sm text-white/70 mt-1">
+                projets académiques et professionnels réalisés
+              </p>
             </div>
             <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">3 ans</p>
-              <p className="text-sm text-white/70 mt-1">d'expérience professionnelle</p>
+              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">
+                3 ans
+              </p>
+              <p className="text-sm text-white/70 mt-1">
+                d'expérience professionnelle
+              </p>
             </div>
             <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">Full</p>
-              <p className="text-sm text-white/70 mt-1">stack & technologies modernes maîtrisées</p>
+              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">
+                Full
+              </p>
+              <p className="text-sm text-white/70 mt-1">
+                stack & technologies modernes maîtrisées
+              </p>
             </div>
             <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">100%</p>
-              <p className="text-sm text-white/70 mt-1">méthodologie claire et transparente</p>
+              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">
+                100%
+              </p>
+              <p className="text-sm text-white/70 mt-1">
+                méthodologie claire et transparente
+              </p>
             </div>
           </div>
         </section>
 
         {/* 4. Compétences */}
         <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">
-            Compétences
-          </h2>
+          <h2 className="font-display text-xl font-semibold">Compétences</h2>
           <div className="grid gap-6 md:grid-cols-2">
             <div className="card p-6 space-y-4">
-              <h3 className="text-base font-semibold text-accent-soft">Soft skills</h3>
+              <h3 className="text-base font-semibold text-accent-soft">
+                Soft skills
+              </h3>
               <ul className="space-y-2 text-base text-white/80">
                 <li>• Esprit d&apos;équipe</li>
                 <li>• Adaptabilité</li>
@@ -148,7 +174,9 @@ export default function AProposPage() {
               </ul>
             </div>
             <div className="card p-6 space-y-4">
-              <h3 className="text-base font-semibold text-accent-soft">Hard skills</h3>
+              <h3 className="text-base font-semibold text-accent-soft">
+                Hard skills
+              </h3>
               <ul className="space-y-2 text-base text-white/80">
                 <li>• BI Développeur</li>
                 <li>• Développeur FullStack (React, Django)</li>
@@ -170,56 +198,91 @@ export default function AProposPage() {
           <div className="space-y-6">
             <article className="card p-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-base">Développeur FullStack</span>
-                <span className="text-sm text-white/50">· Kanate · Stage 2025 · 3 mois</span>
+                <span className="font-semibold text-base">
+                  Développeur FullStack
+                </span>
+                <span className="text-sm text-white/50">
+                  · Kanate · Stage 2025 · 3 mois
+                </span>
               </div>
               <p className="text-base text-white/70">
-                Développement de solutions web en tant que développeur Backend. Participation au
-                développement d&apos;une plateforme éducative : intégration front-end et back-end avec
-                React et Django, conception d&apos;API avec Django REST Framework, conception d&apos;une
-                base de données robuste et professionnelle.
+                Développement de solutions web en tant que développeur Backend.
+                Participation au développement d&apos;une plateforme éducative :
+                intégration front-end et back-end avec React et Django,
+                conception d&apos;API avec Django REST Framework, conception
+                d&apos;une base de données robuste et professionnelle.
               </p>
               <div className="flex flex-wrap gap-2">
-                {["React", "Django", "Django REST Framework", "PostgreSQL"].map((t) => (
-                  <span key={t} className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70">
-                    {t}
-                  </span>
-                ))}
+                {["React", "Django", "Django REST Framework", "PostgreSQL"].map(
+                  (t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70"
+                    >
+                      {t}
+                    </span>
+                  ),
+                )}
               </div>
             </article>
             <article className="card p-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-base">Développeur FullStack</span>
-                <span className="text-sm text-white/50">· ATAABA · Stage en ligne · 2 mois</span>
+                <span className="font-semibold text-base">
+                  Développeur FullStack
+                </span>
+                <span className="text-sm text-white/50">
+                  · ATAABA · Stage en ligne · 2 mois
+                </span>
               </div>
               <p className="text-base text-white/70">
-                Développement d&apos;un logiciel comptable professionnel intégrant automatisation et
-                intelligence artificielle. Réalisations : développement du logiciel (Django + React),
-                automatisation comptable, authentification sécurisée, intégration front/back, UI/UX,
-                tableaux de bord et graphiques.
+                Développement d&apos;un logiciel comptable professionnel
+                intégrant automatisation et intelligence artificielle.
+                Réalisations : développement du logiciel (Django + React),
+                automatisation comptable, authentification sécurisée,
+                intégration front/back, UI/UX, tableaux de bord et graphiques.
               </p>
               <div className="flex flex-wrap gap-2">
-                {["Django", "React", "Automatisation", "IA", "UI/UX"].map((t) => (
-                  <span key={t} className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70">
-                    {t}
-                  </span>
-                ))}
+                {["Django", "React", "Automatisation", "IA", "UI/UX"].map(
+                  (t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70"
+                    >
+                      {t}
+                    </span>
+                  ),
+                )}
               </div>
             </article>
             <article className="card p-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-base">Développeur Freelance</span>
+                <span className="font-semibold text-base">
+                  Développeur Freelance
+                </span>
                 <span className="text-sm text-white/50">· ATAABA</span>
               </div>
               <p className="text-base text-white/70">
-              Freelance chez ATAABA, je conçois et développe des applications métiers sur mesure pour les entreprises. J’analyse les besoins des clients, conçois l’architecture technique, développe les fonctionnalités front-end et back-end, et mets en place des solutions d’automatisation et d’intelligence artificielle afin d’optimiser les processus internes. J’accorde une attention particulière à la sécurité, à la performance et à l’expérience utilisateur (UI/UX), avec la mise en place de tableaux de bord et d’outils de reporting adaptés.
+                Freelance chez ATAABA, je conçois et développe des applications
+                métiers sur mesure pour les entreprises. J’analyse les besoins
+                des clients, conçois l’architecture technique, développe les
+                fonctionnalités front-end et back-end, et mets en place des
+                solutions d’automatisation et d’intelligence artificielle afin
+                d’optimiser les processus internes. J’accorde une attention
+                particulière à la sécurité, à la performance et à l’expérience
+                utilisateur (UI/UX), avec la mise en place de tableaux de bord
+                et d’outils de reporting adaptés.
               </p>
               <div className="flex flex-wrap gap-2">
-                {["Django", "React", "Automatisation", "IA", "UI/UX"].map((t) => (
-                  <span key={t} className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70">
-                    {t}
-                  </span>
-                ))}
+                {["Django", "React", "Automatisation", "IA", "UI/UX"].map(
+                  (t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70"
+                    >
+                      {t}
+                    </span>
+                  ),
+                )}
               </div>
             </article>
           </div>
@@ -227,16 +290,20 @@ export default function AProposPage() {
 
         {/* 6. Formations */}
         <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">
-            Formations
-          </h2>
+          <h2 className="font-display text-xl font-semibold">Formations</h2>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="card p-5 space-y-2">
-              <h3 className="text-base font-semibold">Certification en Analyse de Performance Digital</h3>
-              <p className="text-sm text-white/60">2024–2025 · ISEPAT de Diamniadio</p>
+              <h3 className="text-base font-semibold">
+                Certification en Analyse de Performance Digital
+              </h3>
+              <p className="text-sm text-white/60">
+                2024–2025 · ISEPAT de Diamniadio
+              </p>
             </div>
             <div className="card p-5 space-y-2">
-              <h3 className="text-base font-semibold">Attestation en Intelligence Artificielle</h3>
+              <h3 className="text-base font-semibold">
+                Attestation en Intelligence Artificielle
+              </h3>
               <p className="text-sm text-white/60">Sonatel Academy</p>
             </div>
           </div>
@@ -250,58 +317,101 @@ export default function AProposPage() {
           <ul className="grid gap-4 sm:grid-cols-2 text-base text-white/80">
             <li className="card p-5 flex items-start gap-3">
               <span className="text-accent-soft font-bold">1.</span>
-              <span><strong className="text-white/90">Compréhension profonde de votre besoin</strong> — on clarifie objectifs, cible et livrables.</span>
+              <span>
+                <strong className="text-white/90">
+                  Compréhension profonde de votre besoin
+                </strong>{" "}
+                — on clarifie objectifs, cible et livrables.
+              </span>
             </li>
             <li className="card p-5 flex items-start gap-3">
               <span className="text-accent-soft font-bold">2.</span>
-              <span><strong className="text-white/90">Proposition de solutions adaptées</strong> — recommandations claires et chiffrées.</span>
+              <span>
+                <strong className="text-white/90">
+                  Proposition de solutions adaptées
+                </strong>{" "}
+                — recommandations claires et chiffrées.
+              </span>
             </li>
             <li className="card p-5 flex items-start gap-3">
               <span className="text-accent-soft font-bold">3.</span>
-              <span><strong className="text-white/90">Développement structuré et transparent</strong> — vous restez informé à chaque étape.</span>
+              <span>
+                <strong className="text-white/90">
+                  Développement structuré et transparent
+                </strong>{" "}
+                — vous restez informé à chaque étape.
+              </span>
             </li>
             <li className="card p-5 flex items-start gap-3">
               <span className="text-accent-soft font-bold">4.</span>
-              <span><strong className="text-white/90">Livraison dans les délais</strong> — engagement sur les dates convenues.</span>
+              <span>
+                <strong className="text-white/90">
+                  Livraison dans les délais
+                </strong>{" "}
+                — engagement sur les dates convenues.
+              </span>
             </li>
             <li className="card p-5 flex items-start gap-3 sm:col-span-2">
               <span className="text-accent-soft font-bold">5.</span>
-              <span><strong className="text-white/90">Accompagnement après mise en ligne</strong> — support pour les ajustements.</span>
+              <span>
+                <strong className="text-white/90">
+                  Accompagnement après mise en ligne
+                </strong>{" "}
+                — support pour les ajustements.
+              </span>
             </li>
           </ul>
         </section>
 
         {/* Témoignages */}
         <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">
-            Témoignages
-          </h2>
+          <h2 className="font-display text-xl font-semibold">Témoignages</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <blockquote className="card p-6 border-l-4 border-accent">
               <p className="text-base text-white/80 italic leading-relaxed">
-                &ldquo;Une collaboration professionnelle et sécurisante. Moussa livre des projets de qualité dans les délais convenus. Nous nous sentons en totale confiance pour lui confier nos développements. Un partenaire fiable sur lequel on peut compter.&rdquo;
+                &ldquo;Une collaboration professionnelle et sécurisante. Moussa
+                livre des projets de qualité dans les délais convenus. Nous nous
+                sentons en totale confiance pour lui confier nos développements.
+                Un partenaire fiable sur lequel on peut compter.&rdquo;
               </p>
               <footer className="mt-3 text-sm text-white/50">
                 — Babacar Sane, CEO{" "}
-                <a href="https://www.optimaia.sn/" target="_blank" rel="noopener noreferrer" className="text-accent-soft hover:text-accent transition underline">
+                <a
+                  href="https://www.optimaia.sn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent-soft hover:text-accent transition underline"
+                >
                   Optimaia
                 </a>
               </footer>
             </blockquote>
             <blockquote className="card p-6 border-l-4 border-accent">
               <p className="text-base text-white/80 italic leading-relaxed">
-                &ldquo;Rigueur, transparence et maîtrise technique : Moussa est quelqu'un de discipliné, passionné et qui inspire confiance dès les premiers échanges. Notre collaboration nous a rassurés sur la sécurité et la pérennité de nos solutions. Je le recommande sans réserve.&rdquo;
+                &ldquo;Rigueur, transparence et maîtrise technique : Moussa est
+                quelqu'un de discipliné, passionné et qui inspire confiance dès
+                les premiers échanges. Notre collaboration nous a rassurés sur
+                la sécurité et la pérennité de nos solutions. Je le recommande
+                sans réserve.&rdquo;
               </p>
               <footer className="mt-3 text-sm text-white/50">
                 — Issa Bathily, CEO{" "}
-                <a href="https://bigitalis.com/" target="_blank" rel="noopener noreferrer" className="text-accent-soft hover:text-accent transition underline">
+                <a
+                  href="https://bigitalis.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent-soft hover:text-accent transition underline"
+                >
                   Bigitalis
                 </a>
               </footer>
             </blockquote>
             <blockquote className="card p-6 border-l-4 border-accent">
               <p className="text-base text-white/80 italic leading-relaxed">
-                &ldquo;Moussa a effectué son stage au sein de notre entreprise avec sérieux. Il a participé aux activités de développement web de nos projets et a fait preuve d&apos;un bon esprit d&apos;équipe tout au long de son stage.&rdquo;
+                &ldquo;Moussa a effectué son stage au sein de notre entreprise
+                avec sérieux. Il a participé aux activités de développement web
+                de nos projets et a fait preuve d&apos;un bon esprit
+                d&apos;équipe tout au long de son stage.&rdquo;
               </p>
               <footer className="mt-3 text-sm text-white/50">
                 — Amadou Bamba CISS, Directeur Général d&apos;
@@ -323,7 +433,8 @@ export default function AProposPage() {
               Discutons de vos besoins. Obtenez un devis gratuitement.
             </p>
             <p className="text-sm text-white/60">
-              Basé à Dakar (Diamniadio), je travaille avec des clients au Sénégal et à l&apos;international.
+              Basé à Dakar (Diamniadio), je travaille avec des clients au
+              Sénégal et à l&apos;international.
             </p>
           </div>
           <Link href="/contact" className="btn-primary shrink-0">
