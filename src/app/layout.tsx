@@ -12,7 +12,7 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
-  variable: "--font-sans"
+  variable: "--font-sans",
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
@@ -61,7 +61,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  viewportFit: "cover"
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -72,7 +72,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AnalyticsScripts />
         <div className="min-h-screen flex flex-col bg-background text-foreground overflow-x-hidden w-full min-w-0">
           <Header />
-          <main className="flex-1 pt-14 sm:pt-16 pb-[env(safe-area-inset-bottom)]">{children}</main>
+          <main className="flex-1 pt-14 sm:pt-16 pb-[env(safe-area-inset-bottom)]">
+            {children}
+          </main>
           <Footer />
           <WhatsAppFloat />
         </div>
@@ -80,4 +82,3 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </html>
   );
 }
-

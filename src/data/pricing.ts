@@ -53,48 +53,48 @@ export const pricingItems: PricingItem[] = [
   // SERVICES À L'UNITÉ
   // -----------------------------
 
-  {
-    id: "logo-seul",
-    title: "Logo professionnel",
-    description:
-      "Création d'un logo unique et moderne adapté à votre activité.",
-    price: "À partir de 50 000 FCFA",
-    features: [
-      "2 propositions créatives",
-      "2 révisions incluses",
-      "Fichiers HD (PNG, JPG, PDF, SVG)",
-      "Version couleur et noir & blanc"
-    ],
-    emoji: "🖋"
-  },
+  // {
+  //   id: "logo-seul",
+  //   title: "Logo professionnel",
+  //   description:
+  //     "Création d'un logo unique et moderne adapté à votre activité.",
+  //   price: "À partir de 50 000 FCFA",
+  //   features: [
+  //     "2 propositions créatives",
+  //     "2 révisions incluses",
+  //     "Fichiers HD (PNG, JPG, PDF, SVG)",
+  //     "Version couleur et noir & blanc"
+  //   ],
+  //   emoji: "🖋"
+  // },
 
-  {
-    id: "affiche-seule",
-    title: "Affiche publicitaire",
-    description:
-      "Design d'affiche professionnelle pour vos campagnes et événements.",
-    price: "À partir de 20 000 FCFA",
-    features: [
-      "Design moderne et impactant",
-      "Format personnalisé",
-      "Fichier prêt pour impression",
-    ],
-    emoji: "📢"
-  },
+  // {
+  //   id: "affiche-seule",
+  //   title: "Affiche publicitaire",
+  //   description:
+  //     "Design d'affiche professionnelle pour vos campagnes et événements.",
+  //   price: "À partir de 20 000 FCFA",
+  //   features: [
+  //     "Design moderne et impactant",
+  //     "Format personnalisé",
+  //     "Fichier prêt pour impression",
+  //   ],
+  //   emoji: "📢"
+  // },
 
-  {
-    id: "carte-visite",
-    title: "Carte de visite",
-    description:
-      "Carte de visite élégante et professionnelle.",
-    price: "À partir de 20 000 FCFA",
-    features: [
-      "Design recto/verso",
-      "Format standard ou personnalisé",
-      "Fichier prêt pour impression"
-    ],
-    emoji: "💳"
-  },
+  // {
+  //   id: "carte-visite",
+  //   title: "Carte de visite",
+  //   description:
+  //     "Carte de visite élégante et professionnelle.",
+  //   price: "À partir de 20 000 FCFA",
+  //   features: [
+  //     "Design recto/verso",
+  //     "Format standard ou personnalisé",
+  //     "Fichier prêt pour impression"
+  //   ],
+  //   emoji: "💳"
+  // },
 
   // -----------------------------
   // PACKS COMBINÉS

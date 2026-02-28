@@ -23,59 +23,6 @@ body {
   color: var(--theme-fg);
 }
 
-/* Mode clair : surcharge des couleurs Tailwind */
-[data-theme="light"] .bg-background,
-[data-theme="light"] .bg-\[\#030612\] {
-  background-color: var(--theme-bg) !important;
-}
-[data-theme="light"] .text-white,
-[data-theme="light"] .text-foreground {
-  color: var(--theme-fg) !important;
-}
-[data-theme="light"] .text-white\/50 { color: var(--theme-fg-subtle) !important; }
-[data-theme="light"] .text-white\/60 { color: var(--theme-fg-muted) !important; }
-[data-theme="light"] .text-white\/70 { color: var(--theme-fg-muted) !important; }
-[data-theme="light"] .text-white\/80 { color: var(--theme-fg-muted) !important; }
-[data-theme="light"] .text-white\/90 { color: var(--theme-fg) !important; }
-[data-theme="light"] .bg-primary,
-[data-theme="light"] .card {
-  background-color: var(--theme-card) !important;
-  border-color: var(--theme-border) !important;
-}
-[data-theme="light"] .border-white\/5,
-[data-theme="light"] .border-white\/10 {
-  border-color: var(--theme-border) !important;
-}
-[data-theme="light"] .bg-white\/5,
-[data-theme="light"] .bg-white\/\[0\.02\] {
-  background-color: rgba(0, 0, 0, 0.03) !important;
-}
-[data-theme="light"] .btn-ghost {
-  border-color: var(--theme-border);
-  color: var(--theme-fg-muted);
-}
-[data-theme="light"] .btn-ghost:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-[data-theme="light"] .badge {
-  border-color: var(--theme-border);
-  background-color: rgba(0, 0, 0, 0.04);
-  color: var(--theme-fg-muted);
-}
-[data-theme="light"] header.border-white\/5,
-[data-theme="light"] footer .border-white\/5 {
-  border-color: var(--theme-border) !important;
-}
-[data-theme="light"] .bg-background\/95 {
-  background-color: rgba(241, 245, 249, 0.95) !important;
-}
-[data-theme="light"] .xl\:hidden.bg-background.border-white\/10,
-[data-theme="light"] .border-l.border-white\/10 {
-  background-color: var(--theme-bg);
-  border-color: var(--theme-border);
-}
-[data-theme="light"] .text-white\/40 { color: var(--theme-fg-subtle) !important; }
-
 .container-page {
   @apply w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 min-w-0;
 }
@@ -114,7 +61,9 @@ body {
 [data-theme="light"] .contact-direct-card:hover {
   border-color: rgba(0, 0, 0, 0.12);
 }
-[data-theme="light"] .contact-hero-desc { color: var(--theme-fg-muted); }
+[data-theme="light"] .contact-hero-desc {
+  color: var(--theme-fg-muted);
+}
 [data-theme="light"] .contact-badge {
   background: rgba(79, 70, 229, 0.1);
   border-color: rgba(99, 102, 241, 0.3);
@@ -155,7 +104,9 @@ body {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   position: sticky;
   top: 120px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 @media (max-width: 1023px) {
   .contact-form-card {
@@ -169,7 +120,9 @@ body {
   padding: 24px;
   border-radius: 14px;
   margin-top: 30px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .contact-direct-card:hover {
   border-color: rgba(255, 255, 255, 0.12);
@@ -224,7 +177,9 @@ body {
   color: white;
   font-size: 1rem;
   width: 100%;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .contact-input::placeholder {
   color: rgba(255, 255, 255, 0.4);
@@ -258,7 +213,9 @@ select.contact-input option {
   color: white;
   font-size: 1rem;
   width: 100%;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .contact-textarea::placeholder {
   color: rgba(255, 255, 255, 0.4);
@@ -279,7 +236,9 @@ select.contact-input option {
   cursor: pointer;
   background: linear-gradient(135deg, rgb(79, 70, 229), rgb(99, 102, 241));
   color: white;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .contact-submit:hover:not(:disabled) {
   transform: translateY(-2px);
@@ -289,4 +248,3 @@ select.contact-input option {
   opacity: 0.7;
   cursor: not-allowed;
 }
-

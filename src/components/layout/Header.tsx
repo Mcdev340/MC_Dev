@@ -10,7 +10,7 @@ const navItems = [
   { href: "/tarifs", label: "Tarifs" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/processus", label: "Processus" },
-  { href: "/faq", label: "FAQ" }
+  { href: "/faq", label: "FAQ" },
 ];
 
 export function Header() {
@@ -66,4 +66,3 @@ export function Header() {
     </header>
   );
 }
-
