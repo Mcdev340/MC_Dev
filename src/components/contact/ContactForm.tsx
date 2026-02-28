@@ -11,26 +11,26 @@ const projectTypeOptions = [
   { value: "automatisation", label: "Automatisation" },
   { value: "analyse-donnees", label: "Analyse de données" },
   { value: "identite-visuelle", label: "Identité visuelle" },
-  { value: "autre", label: "Autre" }
+  { value: "autre", label: "Autre" },
 ];
 
 const budgetOptions = [
   { value: "moins-300k", label: "Moins de 300 000 FCFA" },
   { value: "300k-600k", label: "300 000 – 600 000 FCFA" },
   { value: "600k-1M", label: "600 000 – 1 000 000 FCFA" },
-  { value: "plus-1M", label: "Plus de 1 000 000 FCFA" }
+  { value: "plus-1M", label: "Plus de 1 000 000 FCFA" },
 ];
 
 const delayOptions = [
   { value: "urgent", label: "Urgent" },
   { value: "1-2-mois", label: "1 à 2 mois" },
-  { value: "flexible", label: "Flexible" }
+  { value: "flexible", label: "Flexible" },
 ];
 
 export function ContactForm() {
   const [state, setState] = useState<FormState>("idle");
 
-  const endpoint = "https://formspree.io/f/mkovpnbz";
+  const endpoint = "https://formspree.io/f/mpqjeajy";
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,7 +43,7 @@ export function ContactForm() {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { Accept: "application/json" },
-        body: data
+        body: data,
       });
 
       if (res.ok) {
@@ -66,7 +66,10 @@ export function ContactForm() {
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <label htmlFor="contact-name" className="text-sm font-medium text-white/80">
+          <label
+            htmlFor="contact-name"
+            className="text-sm font-medium text-white/80"
+          >
             Nom / Prénom
           </label>
           <input
@@ -78,7 +81,10 @@ export function ContactForm() {
           />
         </div>
         <div className="space-y-2">
-          <label htmlFor="contact-email" className="text-sm font-medium text-white/80">
+          <label
+            htmlFor="contact-email"
+            className="text-sm font-medium text-white/80"
+          >
             Email professionnel
           </label>
           <input
@@ -92,7 +98,10 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-projectType" className="text-sm font-medium text-white/80">
+        <label
+          htmlFor="contact-projectType"
+          className="text-sm font-medium text-white/80"
+        >
           Type de projet
         </label>
         <select
@@ -114,7 +123,10 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-budget" className="text-sm font-medium text-white/80">
+        <label
+          htmlFor="contact-budget"
+          className="text-sm font-medium text-white/80"
+        >
           Budget estimatif
         </label>
         <select
@@ -138,7 +150,10 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-delay" className="text-sm font-medium text-white/80">
+        <label
+          htmlFor="contact-delay"
+          className="text-sm font-medium text-white/80"
+        >
           Délai souhaité
         </label>
         <select
@@ -159,7 +174,10 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-message" className="text-sm font-medium text-white/80">
+        <label
+          htmlFor="contact-message"
+          className="text-sm font-medium text-white/80"
+        >
           Décrivez votre besoin
         </label>
         <textarea
@@ -179,13 +197,14 @@ export function ContactForm() {
         {state === "submitting"
           ? "Envoi en cours..."
           : state === "success"
-          ? "Demande envoyée ✓"
-          : "Lancer mon projet"}
+            ? "Demande envoyée ✓"
+            : "Lancer mon projet"}
       </button>
 
       {state === "error" && (
         <p className="text-sm text-red-400">
-          Une erreur est survenue. Vous pouvez aussi m&apos;écrire directement par email.
+          Une erreur est survenue. Vous pouvez aussi m&apos;écrire directement
+          par email.
         </p>
       )}
     </form>
