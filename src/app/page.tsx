@@ -42,28 +42,6 @@ export default function HomePage() {
                 Voir mes réalisations
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-white/60">
-              <span className="inline-flex items-center gap-1">
-                <span className="text-accent-soft">★</span>
-                <span>
-                  +10 projets académiques &amp; professionnels réalisés
-                </span>
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="text-accent-soft">★</span>
-                <span>3 ans d'expérience professionnelle</span>
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="text-accent-soft">★</span>
-                <span>Réponse sous 24–48h</span>
-              </span>
-            </div>
-            <ul className="mt-4 grid gap-2 text-sm text-white/60 sm:text-base sm:grid-cols-2">
-              <li>• Méthodologie claire de A à Z</li>
-              <li>• Respect strict des délais</li>
-              <li>• Optimisé pour la pub & le SEO</li>
-              <li>• Suivi et support après livraison</li>
-            </ul>
           </div>
 
           <div className="card p-6 sm:p-8 space-y-5 min-w-0">
@@ -348,56 +326,6 @@ export default function HomePage() {
                 Un langage simple, des retours réguliers et une vision partagée
                 de l&apos;avancement du projet.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Processus résumé + CTA final */}
-      <section className="section">
-        <div className="container-page">
-          <div className="card p-8 md:p-10 space-y-6 text-center max-w-3xl mx-auto">
-            <h2 className="font-display text-2xl md:text-3xl font-semibold">
-              Un processus simple, transparent et efficace
-            </h2>
-            <p className="text-base text-white/70">
-              De notre premier échange à la mise en ligne, chaque étape est
-              structurée pour garantir un projet fluide, sans surprise et
-              parfaitement maîtrisé.
-            </p>
-            <div className="grid gap-2 text-sm text-white/75 md:grid-cols-2 md:gap-3 max-w-xl mx-auto text-left">
-              <div className="flex items-start gap-2">
-                <span className="mt-0.5 text-accent-soft">✔</span>
-                <p>Vision claire et partagée dès le départ.</p>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="mt-0.5 text-accent-soft">✔</span>
-                <p>Points d’échange réguliers pour valider chaque étape.</p>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="mt-0.5 text-accent-soft">✔</span>
-                <p>Planning réaliste, délais et livrables cadrés.</p>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="mt-0.5 text-accent-soft">✔</span>
-                <p>
-                  Accompagnement jusqu’au lancement, puis pour les ajustements.
-                </p>
-              </div>
-            </div>
-            <p className="text-base font-medium text-white mt-4">
-              Votre projet avance avec méthode, transparence et sérénité.
-            </p>
-            <div className="flex flex-col items-center gap-3 pt-2 md:flex-row md:justify-center">
-              <Link
-                href="/processus"
-                className="inline-block text-base font-medium text-accent-soft hover:underline"
-              >
-                Voir le détail du processus
-              </Link>
-              <Link href="/contact" className="btn-primary text-sm">
-                {CTA_PRIMARY_LABEL}
-              </Link>
             </div>
           </div>
         </div>

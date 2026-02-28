@@ -16,7 +16,7 @@ export default function AProposPage() {
         {/* 1. Hero À propos : texte + photo, hauteur égale (Flexbox, responsive) */}
         <header
           className="
-            flex flex-col gap-8 md:flex-row md:items-stretch md:gap-10 lg:gap-12
+            flex flex-col gap-8 md:flex-row md:items-center md:gap-10 lg:gap-12
             md:min-h-0
           "
           aria-label="Présentation"
@@ -41,7 +41,7 @@ export default function AProposPage() {
               pleinement pour concevoir des solutions digitales performantes,
               durables et créatrices de valeur pour votre entreprise.
             </p>
-            <p className="text-base text-white/70 leading-relaxed">
+            {/* <p className="text-base text-white/70 leading-relaxed">
               Technicien Supérieur en Analyse de Performance Digital, je suis
               passionné par le codage, l&apos;intelligence artificielle et
               l&apos;analyse de données. Mon objectif : concevoir des solutions
@@ -49,7 +49,7 @@ export default function AProposPage() {
               pour en tirer des insights pertinents. Rigueur, créativité et
               recherche constante de solutions efficaces sont au cœur de mon
               travail.
-            </p>
+            </p> */}
             <p className="text-base text-white/70 leading-relaxed">
               J&apos;intègre des solutions d&apos;automatisation modernes pour
               optimiser les processus et améliorer l&apos;efficacité
@@ -62,10 +62,10 @@ export default function AProposPage() {
           {/* Colonne photo (même hauteur que le texte sur desktop, carte moderne) */}
           <div
             className="
-              flex-shrink-0 w-full md:w-[22rem] lg:w-[26rem]
+              flex-shrink-0 w-full md:w-[20rem] lg:w-[24rem]
               overflow-hidden rounded-2xl
               border border-white/10 bg-primary shadow-card-photo
-              aspect-[4/5] md:aspect-auto md:h-full md:min-h-[320px]
+              aspect-[4/5] md:aspect-auto md:h-full md:min-h-[280px]
               flex flex-col
             "
           >
@@ -158,7 +158,7 @@ export default function AProposPage() {
         </section>
 
         {/* 4. Compétences */}
-        <section className="space-y-6">
+        {/* <section className="space-y-6">
           <h2 className="font-display text-xl font-semibold">Compétences</h2>
           <div className="grid gap-6 md:grid-cols-2">
             <div className="card p-6 space-y-4">
@@ -188,7 +188,7 @@ export default function AProposPage() {
               </ul>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* 5. Expériences professionnelles */}
         <section className="space-y-6">
@@ -289,7 +289,7 @@ export default function AProposPage() {
         </section>
 
         {/* 6. Formations */}
-        <section className="space-y-6">
+        {/* <section className="space-y-6">
           <h2 className="font-display text-xl font-semibold">Formations</h2>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="card p-5 space-y-2">
@@ -307,10 +307,10 @@ export default function AProposPage() {
               <p className="text-sm text-white/60">Sonatel Academy</p>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Ma méthode de travail (bénéfices client) */}
-        <section className="space-y-6">
+        {/* <section className="space-y-6">
           <h2 className="font-display text-xl font-semibold">
             Ma méthode de travail
           </h2>
@@ -361,7 +361,7 @@ export default function AProposPage() {
               </span>
             </li>
           </ul>
-        </section>
+        </section> */}
 
         {/* Témoignages */}
         <section className="space-y-6">

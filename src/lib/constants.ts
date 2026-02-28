@@ -1,6 +1,6 @@
 export const WHATSAPP_NUMBER = "221785874472";
 
-export const EMAIL = "correamoussa469@gmail.com";
+export const EMAIL = "mcdev469@gmail.com";
 
 export const CTA_PRIMARY_LABEL = "Lancer mon projet";
 

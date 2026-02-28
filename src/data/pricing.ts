@@ -42,7 +42,6 @@ export const pricingItems: PricingItem[] = [
     features: [
       "Design sur mesure",
       "Jusqu’à 10 pages",
-      "Blog intégré",
       "SEO optimisé",
       "Hébergement + nom de domaine 1 an inclus",
       "3 mois de support",
@@ -54,48 +53,48 @@ export const pricingItems: PricingItem[] = [
   // SERVICES À L'UNITÉ
   // -----------------------------
 
-  // {
-  //   id: "logo-seul",
-  //   title: "Logo professionnel",
-  //   description:
-  //     "Création d'un logo unique et moderne adapté à votre activité.",
-  //   price: "À partir de 15 000 FCFA",
-  //   features: [
-  //     "2 à 3 propositions créatives",
-  //     "2 révisions incluses",
-  //     "Fichiers HD (PNG, JPG, PDF, SVG)",
-  //     "Version couleur et noir & blanc"
-  //   ],
-  //   emoji: "🖋"
-  // },
+  {
+    id: "logo-seul",
+    title: "Logo professionnel",
+    description:
+      "Création d'un logo unique et moderne adapté à votre activité.",
+    price: "À partir de 50 000 FCFA",
+    features: [
+      "2 propositions créatives",
+      "2 révisions incluses",
+      "Fichiers HD (PNG, JPG, PDF, SVG)",
+      "Version couleur et noir & blanc"
+    ],
+    emoji: "🖋"
+  },
 
-  // {
-  //   id: "affiche-seule",
-  //   title: "Affiche publicitaire",
-  //   description:
-  //     "Design d'affiche professionnelle pour vos campagnes et événements.",
-  //   price: "À partir de 30 000 FCFA",
-  //   features: [
-  //     "Design moderne et impactant",
-  //     "Format personnalisé",
-  //     "Fichier prêt pour impression",
-  //   ],
-  //   emoji: "📢"
-  // },
+  {
+    id: "affiche-seule",
+    title: "Affiche publicitaire",
+    description:
+      "Design d'affiche professionnelle pour vos campagnes et événements.",
+    price: "À partir de 20 000 FCFA",
+    features: [
+      "Design moderne et impactant",
+      "Format personnalisé",
+      "Fichier prêt pour impression",
+    ],
+    emoji: "📢"
+  },
 
-  // {
-  //   id: "carte-visite",
-  //   title: "Carte de visite",
-  //   description:
-  //     "Carte de visite élégante et professionnelle.",
-  //   price: "À partir de 20 000 FCFA",
-  //   features: [
-  //     "Design recto/verso",
-  //     "Format standard ou personnalisé",
-  //     "Fichier prêt pour impression"
-  //   ],
-  //   emoji: "💳"
-  // },
+  {
+    id: "carte-visite",
+    title: "Carte de visite",
+    description:
+      "Carte de visite élégante et professionnelle.",
+    price: "À partir de 20 000 FCFA",
+    features: [
+      "Design recto/verso",
+      "Format standard ou personnalisé",
+      "Fichier prêt pour impression"
+    ],
+    emoji: "💳"
+  },
 
   // -----------------------------
   // PACKS COMBINÉS
@@ -148,6 +147,83 @@ export const pricingItems: PricingItem[] = [
   },
 
   // -----------------------------
+  // AUTOMATISATION
+  // -----------------------------
+
+  {
+    id: "automatisation",
+    title: "Automatisation & IA",
+    description:
+      "Optimisation de vos processus grâce à l’automatisation et aux assistants intelligents.",
+    price: "À partir de 500 000 FCFA",
+    features: [
+      "Automatisation (n8n)",
+      "Chatbot IA personnalisé",
+      "Réduction des tâches répétitives",
+      "Support 2 mois inclus",
+    ],
+    emoji: "🤖",
+  },
+
+
+  // -----------------------------
+  // APPLICATION WEB
+  // -----------------------------
+
+  {
+    id: "application-web",
+    title: "Application web sur mesure",
+    description:
+      "Développement d’outils métier personnalisés (SaaS, gestion interne).",
+    price: "À partir de 1 000 000 FCFA",
+    features: [
+      "Analyse complète des besoins",
+      "Architecture évolutive",
+      "UX/UI sur mesure",
+      "API & intégrations externes",
+      "Formation équipe incluse",
+    ],
+    emoji: "⚙️",
+  },
+
+  // -----------------------------
+  // DATA & PERFORMANCE
+  // -----------------------------
+
+  {
+    id: "data-bi",
+    title: "Data & Business Intelligence",
+    description: "Tableaux de bord décisionnels pour piloter votre croissance.",
+    price: "À partir de 450 000 FCFA",
+    features: [
+      "Collecte et nettoyage des données",
+      "Dashboard interactif (Power BI, etc.)",
+      "Indicateurs clés personnalisés",
+      "Rapports automatisés",
+    ],
+    emoji: "📊",
+  },
+
+  // -----------------------------
+  // MAINTENANCE
+  // -----------------------------
+
+  {
+    id: "maintenance",
+    title: "Maintenance & support annuel",
+    description:
+      "Sécurité, mises à jour et accompagnement continu pour votre plateforme.",
+    price: "À partir de 250 000 FCFA / an",
+    features: [
+      "Mises à jour techniques",
+      "Sauvegardes régulières",
+      "Surveillance sécurité",
+      "Support prioritaire",
+    ],
+    emoji: "🛠",
+  },
+
+  // -----------------------------
   // E-COMMERCE
   // -----------------------------
 
@@ -187,79 +263,4 @@ export const pricingItems: PricingItem[] = [
     emoji: "💎",
   },
 
-  // -----------------------------
-  // APPLICATION WEB
-  // -----------------------------
-
-  {
-    id: "application-web",
-    title: "Application web sur mesure",
-    description:
-      "Développement d’outils métier personnalisés (SaaS, gestion interne).",
-    price: "À partir de 1 000 000 FCFA",
-    features: [
-      "Analyse complète des besoins",
-      "Architecture évolutive",
-      "UX/UI sur mesure",
-      "API & intégrations externes",
-      "Formation équipe incluse",
-    ],
-    emoji: "⚙️",
-  },
-
-  // -----------------------------
-  // AUTOMATISATION
-  // -----------------------------
-
-  {
-    id: "automatisation",
-    title: "Automatisation & IA",
-    description:
-      "Optimisation de vos processus grâce à l’automatisation et aux assistants intelligents.",
-    price: "À partir de 500 000 FCFA",
-    features: [
-      "Automatisation (n8n)",
-      "Chatbot IA personnalisé",
-      "Réduction des tâches répétitives",
-      "Support 2 mois inclus",
-    ],
-    emoji: "🤖",
-  },
-
-  // -----------------------------
-  // DATA & PERFORMANCE
-  // -----------------------------
-
-  {
-    id: "data-bi",
-    title: "Data & Business Intelligence",
-    description: "Tableaux de bord décisionnels pour piloter votre croissance.",
-    price: "À partir de 450 000 FCFA",
-    features: [
-      "Collecte et nettoyage des données",
-      "Dashboard interactif (Power BI, etc.)",
-      "Indicateurs clés personnalisés",
-      "Rapports automatisés",
-    ],
-    emoji: "📊",
-  },
-
-  // -----------------------------
-  // MAINTENANCE
-  // -----------------------------
-
-  {
-    id: "maintenance",
-    title: "Maintenance & support annuel",
-    description:
-      "Sécurité, mises à jour et accompagnement continu pour votre plateforme.",
-    price: "À partir de 250 000 FCFA / an",
-    features: [
-      "Mises à jour techniques",
-      "Sauvegardes régulières",
-      "Surveillance sécurité",
-      "Support prioritaire",
-    ],
-    emoji: "🛠",
-  },
 ];
