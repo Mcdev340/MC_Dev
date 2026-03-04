@@ -77,11 +77,6 @@ export function Footer() {
                     Processus
                   </Link>
                 </li>
-                <li>
-                  <Link href="/faq" className="hover:text-white transition">
-                    FAQ
-                  </Link>
-                </li>
               </ul>
             </div>
 
