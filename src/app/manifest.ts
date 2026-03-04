@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
       "Développeur web & Data Analyst à Dakar. Sites vitrines, applications web, automatisation pour PME.",
     start_url: "/",
     display: "standalone",
-    background_color: "#050816",
+    background_color: "#161A2B",
     theme_color: "#4f46e5",
     lang: "fr",
     icons: [

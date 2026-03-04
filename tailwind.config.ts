@@ -9,15 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#050816",
+        background: "#161A2B",
         foreground: "#ffffff",
         primary: {
-          DEFAULT: "#0f172a", // bleu nuit
-          light: "#1e293b"
+          DEFAULT: "#1E293B",
+          light: "#1D2331"
         },
         accent: {
-          DEFAULT: "#4f46e5", // indigo
-          soft: "#6366f1"
+          DEFAULT: "#1E4ED8",
+          soft: "#60A5FA"
         }
       },
       fontFamily: {
@@ -25,7 +25,7 @@ const config: Config = {
         display: ["var(--font-sans)", "system-ui", "sans-serif"]
       },
       boxShadow: {
-        soft: "0 18px 45px rgba(15,23,42,0.35)",
+        soft: "0 18px 45px rgba(22,26,43,0.35)",
         "card-photo": "0 25px 50px -12px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05)"
       }
     }
