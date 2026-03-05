@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/logo1.png", sizes: "32x32", type: "image/png" },
-      { url: "/logo1.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon", sizes: "32x32", type: "image/png" },
+      { url: "/icon", sizes: "48x48", type: "image/png" },
     ],
     apple: "/logo1.png",
   },

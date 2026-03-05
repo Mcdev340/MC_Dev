@@ -8,10 +8,10 @@ const nextConfig = {
       { protocol: "https", hostname: "placehold.co", pathname: "/**" }
     ]
   },
-  // Évite le 404 sur /favicon.ico (le navigateur le demande par défaut)
+  // Favicon : redirige vers l’icône générée (logo agrandi dans l’onglet)
   async redirects() {
     return [
-      { source: "/favicon.ico", destination: "/logo1.png", permanent: false },
+      { source: "/favicon.ico", destination: "/icon", permanent: false },
     ];
   },
   // Génération statique des pages pour un chargement plus rapide

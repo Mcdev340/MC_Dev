@@ -100,20 +100,20 @@ export const pricingItems: PricingItem[] = [
   // PACKS COMBINÉS
   // -----------------------------
 
-  {
-    id: "branding-essentiel",
-    title: "Pack Branding Essentiel",
-    description:
-      "Les éléments indispensables pour lancer votre image professionnelle.",
-    price: "À partir de 150 000 FCFA",
-    features: [
-      "Logo professionnel",
-      "Carte de visite",
-      "2 affiches publicitaires + 1 offre gratuites",
-      "Fichiers HD prêts à imprimer",
-    ],
-    emoji: "✨",
-  },
+  // {
+  //   id: "branding-essentiel",
+  //   title: "Pack Branding Essentiel",
+  //   description:
+  //     "Les éléments indispensables pour lancer votre image professionnelle.",
+  //   price: "À partir de 150 000 FCFA",
+  //   features: [
+  //     "Logo professionnel",
+  //     "Carte de visite",
+  //     "2 affiches publicitaires + 1 offre gratuites",
+  //     "Fichiers HD prêts à imprimer",
+  //   ],
+  //   emoji: "✨",
+  // },
 
   {
     id: "branding-business",

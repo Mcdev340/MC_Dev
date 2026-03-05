@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -27,32 +28,52 @@ const delayOptions = [
   { value: "flexible", label: "Flexible" },
 ];
 
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
+const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
+
 export function ContactForm() {
   const [state, setState] = useState<FormState>("idle");
-
-  const endpoint = "https://formspree.io/f/mpqjeajy";
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setState("submitting");
 
     const form = event.currentTarget;
-    const data = new FormData(form);
+    const formData = new FormData(form);
+
+    const name = (formData.get("name") as string) ?? "";
+    const email = (formData.get("email") as string) ?? "";
+    const projectType = (formData.get("projectType") as string) ?? "";
+    const budget = (formData.get("budget") as string) ?? "";
+    const delay = (formData.get("delay") as string) ?? "";
+    const message = (formData.get("message") as string) ?? "";
+
+    // Noms de variables à utiliser dans ton template EmailJS (ex. {{from_name}}, {{reply_to}}, {{message}}, etc.)
+    const templateParams = {
+      from_name: name,
+      from_email: email,
+      reply_to: email, // souvent requis par EmailJS pour le "Reply-To"
+      project_type: projectType,
+      budget,
+      delay,
+      message,
+    };
 
     try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
-      });
-
-      if (res.ok) {
-        setState("success");
-        form.reset();
-      } else {
+      if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+        console.error(
+          "[Contact] EmailJS non configuré : vérifie NEXT_PUBLIC_EMAILJS_* dans .env.local"
+        );
         setState("error");
+        return;
       }
-    } catch {
+
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
+      setState("success");
+      form.reset();
+    } catch (err) {
+      console.error("[Contact] Erreur EmailJS:", err);
       setState("error");
     }
   }
