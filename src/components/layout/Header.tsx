@@ -18,7 +18,7 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/95 backdrop-blur-md safe-area-padding">
       <div className="container-page flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-4 min-w-0">
         <Link href="/" className="flex items-center gap-2 min-w-0 shrink-0">
-          <span className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-full">
+          <span className="relative h-12 w-12 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-full">
             <Image
               src="/logo1.png"
               alt="MC Dev — M, C, flèche et Dev"
