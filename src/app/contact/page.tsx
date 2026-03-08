@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
+
 import { WHATSAPP_NUMBER, EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -30,6 +31,9 @@ export default function ContactPage() {
         {/* Colonne gauche : texte + moyens de contact */}
         <div className="min-w-0 space-y-8">
           <header className="space-y-6">
+            <div className="mb-6 w-full max-w-[280px] opacity-90 sm:max-w-[320px]">
+
+            </div>
             <h1 className="font-display contact-hero-title text-white tracking-tight">
               Transformons votre idée en un projet concret et performant.
             </h1>

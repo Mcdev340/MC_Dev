@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 import { ProjectImage } from "@/components/portfolio/ProjectImage";
 
+
 export const metadata: Metadata = {
   title:
     "Développeur web & Data Analyst – Sites vitrines, apps web, automatisation",
@@ -41,6 +42,9 @@ export default function HomePage() {
               <Link href="/portfolio" className="btn-ghost text-sm">
                 Voir mes réalisations
               </Link>
+            </div>
+            <div className="pt-2 w-full max-w-sm opacity-90 md:max-w-[400px]">
+
             </div>
           </div>
 

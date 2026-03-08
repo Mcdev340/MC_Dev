@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 
+
 export const metadata: Metadata = {
   title: "Processus – Méthodologie professionnelle",
   description:
@@ -125,6 +126,9 @@ export default function ProcessusPage() {
       <div className="container-page space-y-16 md:space-y-20">
         {/* Hero */}
         <header className="space-y-6 max-w-3xl">
+          <div className="mb-2 w-full max-w-[360px] opacity-90">
+
+          </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
             Une méthodologie professionnelle pour sécuriser votre projet.
           </h1>

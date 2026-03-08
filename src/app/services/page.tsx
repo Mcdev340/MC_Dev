@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 
+
 export const metadata: Metadata = {
   title: "Services – Solutions digitales pour faire grandir votre entreprise",
   description:
@@ -115,6 +116,9 @@ export default function ServicesPage() {
       <div className="container-page space-y-16 md:space-y-20">
         {/* HERO */}
         <header className="space-y-6 max-w-3xl">
+          <div className="mb-4 w-full max-w-[360px] opacity-90">
+
+          </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
             Des solutions digitales conçues pour faire grandir votre entreprise.
           </h1>

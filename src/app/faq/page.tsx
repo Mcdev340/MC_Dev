@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+
 export const metadata: Metadata = {
   title: "FAQ – Questions fréquentes avant de travailler ensemble",
   description:
@@ -92,6 +93,9 @@ export default function FAQPage() {
       <div className="container-page space-y-16 md:space-y-20">
         {/* Introduction */}
         <header className="space-y-6 max-w-3xl">
+          <div className="mb-2 w-full max-w-[280px] opacity-90">
+
+          </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
             Questions fréquentes avant de travailler ensemble
           </h1>
