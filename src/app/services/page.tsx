@@ -4,9 +4,9 @@ import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 
 
 export const metadata: Metadata = {
-  title: "Services – Solutions digitales pour faire grandir votre entreprise",
+  title: "Services – Création de sites web & automatisation à Dakar",
   description:
-    "Services consultant en solutions digitales & performance à Dakar : sites vitrines, e-commerce, applications web, automatisation, chatbots et data. PME et entrepreneurs au Sénégal."
+    "Développeur web freelance à Dakar : création de sites vitrines et e-commerce avec Next.js, développement d’applications web sur mesure, automatisation des processus et data pour PME et entrepreneurs au Sénégal."
 };
 
 const servicesGrid = [
@@ -116,21 +116,20 @@ export default function ServicesPage() {
       <div className="container-page space-y-16 md:space-y-20">
         {/* HERO */}
         <header className="space-y-6 max-w-3xl">
-          <div className="mb-4 w-full max-w-[360px] opacity-90">
-
-          </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
-            Des solutions digitales conçues pour faire grandir votre entreprise.
+            Services : création de sites web, applications et automatisation à Dakar.
           </h1>
           <p className="text-lg sm:text-xl text-white/80 leading-relaxed">
-            Je vous accompagne de la conception à la mise en production pour créer des outils performants, automatiser vos processus et exploiter vos données afin de soutenir votre croissance.
+            Je conçois des sites vitrines professionnels, des boutiques en ligne et des applications web sur mesure,
+            puis j&apos;automatise vos processus et mets vos données au service de vos décisions pour faire grandir
+            votre entreprise au Sénégal.
           </p>
         </header>
 
         {/* Services en cartes (grid 2x2) */}
         <section className="space-y-10" aria-labelledby="services-title">
           <h2 id="services-title" className="sr-only">
-            Nos services
+            Services de création de sites web, automatisation et data
           </h2>
           <div className="grid gap-8 md:grid-cols-2">
             {servicesGrid.map((service) => (
@@ -182,7 +181,7 @@ export default function ServicesPage() {
         {/* Pourquoi travailler avec moi ? */}
         <section className="space-y-6" aria-labelledby="why-choose-title">
           <h2 id="why-choose-title" className="font-display text-2xl sm:text-3xl font-semibold text-white">
-            Pourquoi travailler avec moi ?
+            Pourquoi me confier la création de votre site web ?
           </h2>
           <div className="card p-6 sm:p-8 space-y-6">
             <ul className="grid gap-3 sm:grid-cols-2 text-base text-white/80">
@@ -219,10 +218,11 @@ export default function ServicesPage() {
         {/* Processus (lien vers la page dédiée) */}
         <section className="space-y-6" aria-labelledby="processus-title">
           <h2 id="processus-title" className="font-display text-2xl sm:text-3xl font-semibold text-white">
-            Processus
+            Processus de création de site web
           </h2>
           <p className="text-base text-white/70 leading-relaxed max-w-2xl">
-            Une méthode claire, du premier échange à la mise en ligne, pour que vous sachiez toujours où en est votre projet.
+            Une méthode claire, du premier échange à la mise en ligne, pour que vous sachiez toujours où en est votre projet
+            de site web ou d&apos;application.
           </p>
           <Link
             href="/processus"

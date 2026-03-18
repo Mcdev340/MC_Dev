@@ -4,9 +4,9 @@ import Link from "next/link";
 import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "À propos – Technicien Supérieur en Analyse de Performance Digital",
+  title: "À propos – Développeur web & Data Analyst freelance à Dakar",
   description:
-    "Moussa Kathieuness Corréa – Développeur web & Data Analyst à Dakar, Sénégal. Technicien Supérieur en Analyse de Performance Digital. React, Django, automatisation et solutions data pour entreprises.",
+    "Découvrez le parcours de Moussa Kathieuness Corréa, développeur web & Data Analyst freelance à Dakar. Création de sites vitrines Next.js, applications web sur mesure, automatisation et data pour PME au Sénégal.",
 };
 
 export default function AProposPage() {
@@ -29,17 +29,15 @@ export default function AProposPage() {
             "
           >
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
-              Un freelance structuré, avec une approche orientée résultats.
+              Développeur web &amp; Data Analyst freelance à Dakar, avec une approche orientée résultats.
             </h1>
             <p className="text-lg sm:text-xl text-white/90 font-medium leading-relaxed border-l-4 border-accent pl-5">
-              Je conçois des solutions digitales qui améliorent vos
-              performances, automatisent vos processus et accélèrent votre
-              croissance.
+              Je conçois des sites web, applications et tableaux de bord data qui améliorent vos performances,
+              automatisent vos processus et accélèrent votre croissance.
             </p>
             <p className="text-base text-white/80 leading-relaxed">
-              Chaque projet est pour moi un partenariat : je m&apos;implique
-              pleinement pour concevoir des solutions digitales performantes,
-              durables et créatrices de valeur pour votre entreprise.
+              Chaque projet web est pour moi un partenariat : je m&apos;implique pleinement pour concevoir des
+              solutions digitales performantes, durables et créatrices de valeur pour votre entreprise.
             </p>
             {/* <p className="text-base text-white/70 leading-relaxed">
               Technicien Supérieur en Analyse de Performance Digital, je suis

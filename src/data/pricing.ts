@@ -21,7 +21,7 @@ export const pricingItems: PricingItem[] = [
     title: "Site vitrine — Pack Essentiel",
     description:
       "Présence en ligne professionnelle pour démarrer et rassurer vos clients.",
-    price: "À partir de 150 000 FCFA",
+    price: "À partir de 100 000 FCFA",
     features: [
       "Design moderne et responsive",
       "Jusqu’à 5 pages",
@@ -38,7 +38,7 @@ export const pricingItems: PricingItem[] = [
     title: "Site vitrine — Pack Business",
     description:
       "Idéal pour entreprises ambitieuses souhaitant générer plus de prospects.",
-    price: "À partir de 250 000 FCFA",
+    price: "À partir de 150 000 FCFA",
     features: [
       "Design sur mesure",
       "Jusqu’à 10 pages",
@@ -119,12 +119,12 @@ export const pricingItems: PricingItem[] = [
     id: "branding-business",
     title: "Pack Branding Business",
     description: "Image de marque complète pour entreprises ambitieuses.",
-    price: "À partir de 250 000 FCFA",
+    price: "À partir de 150 000 FCFA",
     features: [
       "Logo premium",
       "Charte graphique simplifiée",
       "Cartes de visite",
-      "5 affiches publicitaires",
+      "2 affiches publicitaires",
       "Visuels réseaux sociaux",
     ],
     emoji: "🚀",
@@ -134,7 +134,7 @@ export const pricingItems: PricingItem[] = [
     id: "branding-premium",
     title: "Pack Branding Premium",
     description: "Identité visuelle stratégique et haut de gamme.",
-    price: "À partir de 800 000 FCFA",
+    price: "À partir de 250 000 FCFA",
     features: [
       "Logo stratégique + étude positionnement",
       "Charte graphique complète",
@@ -155,7 +155,7 @@ export const pricingItems: PricingItem[] = [
     title: "Automatisation & IA",
     description:
       "Optimisation de vos processus grâce à l’automatisation et aux assistants intelligents.",
-    price: "À partir de 500 000 FCFA",
+    price: "À partir de 200 000 FCFA",
     features: [
       "Automatisation (n8n)",
       "Chatbot IA personnalisé",
@@ -175,7 +175,7 @@ export const pricingItems: PricingItem[] = [
     title: "Application web sur mesure",
     description:
       "Développement d’outils métier personnalisés (SaaS, gestion interne).",
-    price: "À partir de 1 000 000 FCFA",
+    price: "À partir de 750 000 FCFA",
     features: [
       "Analyse complète des besoins",
       "Architecture évolutive",
@@ -194,7 +194,7 @@ export const pricingItems: PricingItem[] = [
     id: "data-bi",
     title: "Data & Business Intelligence",
     description: "Tableaux de bord décisionnels pour piloter votre croissance.",
-    price: "À partir de 450 000 FCFA",
+    price: "À partir de 200 000 FCFA",
     features: [
       "Collecte et nettoyage des données",
       "Dashboard interactif (Power BI, etc.)",
@@ -232,7 +232,7 @@ export const pricingItems: PricingItem[] = [
     title: "Boutique en ligne — Pack Professionnel",
     description:
       "Solution e-commerce complète pour vendre en ligne au Sénégal et à l’international.",
-    price: "À partir de 750 000 FCFA",
+    price: "À partir de 400 000 FCFA",
     features: [
       "Catalogue produits illimité",
       "Paiement en ligne (Wave, Orange Money, PayPal, etc.)",
@@ -250,7 +250,7 @@ export const pricingItems: PricingItem[] = [
     title: "Boutique en ligne — Pack Premium",
     description:
       "E-commerce haute performance avec stratégie de conversion intégrée.",
-    price: "À partir de 1 200 000 FCFA",
+    price: "À partir de 500 000 FCFA",
     features: [
       "Design UX sur mesure",
       "Tunnel de vente optimisé",

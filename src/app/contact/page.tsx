@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 
-import { WHATSAPP_NUMBER, EMAIL } from "@/lib/constants";
+import { WHATSAPP_NUMBER, EMAIL, LINKEDIN_URL, GITHUB_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contact – Transformons votre idée en projet",
@@ -95,6 +95,28 @@ export default function ContactPage() {
                 className="text-accent-soft underline-offset-2 hover:underline"
               >
                 Discuter sur WhatsApp
+              </a>
+            </p>
+            <p className="text-base text-white/90 mb-2">
+              💼 <strong>LinkedIn :</strong>{" "}
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-soft underline-offset-2 hover:underline"
+              >
+                Mon profil professionnel
+              </a>
+            </p>
+            <p className="text-base text-white/90 mb-2">
+              🐙 <strong>GitHub :</strong>{" "}
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-soft underline-offset-2 hover:underline"
+              >
+                Mes projets & code
               </a>
             </p>
             <p className="text-sm text-white/70 mt-3">

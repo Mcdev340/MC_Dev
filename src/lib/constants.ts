@@ -2,6 +2,10 @@ export const WHATSAPP_NUMBER = "221785874472";
 
 export const EMAIL = "mcdev469@gmail.com";
 
+export const LINKEDIN_URL = "https://www.linkedin.com/in/";
+
+export const GITHUB_URL = "https://github.com/";
+
 export const CTA_PRIMARY_LABEL = "Lancer mon projet";
 
 export const WHATSAPP_MESSAGES = {

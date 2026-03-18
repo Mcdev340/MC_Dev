@@ -5,15 +5,14 @@ import { ProjectImage } from "@/components/portfolio/ProjectImage";
 
 
 export const metadata: Metadata = {
-  title:
-    "Développeur web & Data Analyst – Sites vitrines, apps web, automatisation",
+  title: "Développeur web freelance à Dakar | MC Dev",
   description:
-    "Moussa Kathieuness Corréa, développeur web & Data Analyst à Dakar (Sénégal). Création de sites vitrines, applications web, automatisation pour PME et entrepreneurs. Next.js, React, Django.",
+    "Développeur web & Data Analyst freelance à Dakar (Sénégal). Création de sites vitrines Next.js, applications web sur mesure et automatisations pour PME et entrepreneurs.",
   openGraph: {
     title:
-      "Moussa Kathieuness Corréa – Développeur web & Data Analyst | Dakar, Sénégal",
+      "Développeur web & Data Analyst à Dakar | Sites vitrines & automatisation",
     description:
-      "Sites vitrines, applications web, automatisation. Développeur web & Data Analyst à Dakar pour PME et startups.",
+      "Sites vitrines modernes, applications web et automatisation des processus pour PME et startups au Sénégal.",
     url: "/",
   },
 };
@@ -26,14 +25,13 @@ export default function HomePage() {
         <div className="container-page grid gap-8 sm:gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center min-w-0">
           <div className="space-y-6 min-w-0">
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-              Des solutions web qui transforment vos idées en résultats
-              concrets.
+              Développeur web freelance à Dakar pour des sites qui génèrent des
+              résultats concrets.
             </h1>
             <p className="text-base sm:text-lg text-white/70 max-w-xl">
-              Passionné par le codage, l&apos;intelligence artificielle et
-              l&apos;analyse de données, je conçois des solutions web qui
-              optimisent vos processus et soutiennent votre croissance, avec une
-              approche rigoureuse et orientée résultats.
+              Je crée des sites vitrines et applications web performants avec
+              Next.js et React, optimisés pour le référencement naturel et
+              pensés pour les PME et entrepreneurs au Sénégal.
             </p>
             <div className="flex flex-wrap items-center gap-3 gap-y-2">
               <Link href="/contact" className="btn-primary text-sm">
@@ -95,7 +93,7 @@ export default function HomePage() {
       <section className="section border-b border-white/5">
         <div className="container-page space-y-6">
           <h2 className="font-display text-2xl font-semibold">
-            Ce que j&apos;apporte à votre projet
+            Ce que j&apos;apporte à votre projet web
           </h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div className="card p-6 space-y-3">
@@ -135,7 +133,7 @@ export default function HomePage() {
         <div className="container-page grid gap-10 md:grid-cols-2">
           <div className="space-y-6">
             <h2 className="font-display text-2xl font-semibold">
-              Une méthode structurée
+              Une méthode structurée pour votre site web
             </h2>
             <p className="text-base text-white/70">
               Processus clair : audit des besoins, architecture UX, design UI,
@@ -151,7 +149,7 @@ export default function HomePage() {
           </div>
           <div className="space-y-6">
             <h2 className="font-display text-2xl font-semibold">
-              Stack &amp; outils
+              Stack &amp; outils pour vos projets digitaux
             </h2>
             <p className="text-base text-white/70">
               Une stack moderne éprouvée, inspirée des meilleures pratiques des
@@ -194,7 +192,7 @@ export default function HomePage() {
       <section className="section border-b border-white/5">
         <div className="container-page space-y-6">
           <h2 className="font-display text-2xl font-semibold">
-            Quelques projets représentatifs
+            Quelques projets web représentatifs
           </h2>
           <p className="text-base text-white/70 max-w-2xl">
             Des solutions digitales conçues pour valoriser les entreprises et
@@ -208,7 +206,7 @@ export default function HomePage() {
               <div className="relative h-40 w-full bg-gradient-to-br from-white/5 to-accent/20">
                 <ProjectImage
                   src="/projects/Bigitalis/page-1.png"
-                  alt="Bigitalis - page d'accueil"
+                  alt="Site vitrine Bigitalis développé par MC Dev pour un cabinet de conseil"
                   className="object-cover rounded-2xl"
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
@@ -247,7 +245,7 @@ export default function HomePage() {
               <div className="relative h-40 w-full bg-gradient-to-br from-white/5 to-accent/20">
                 <ProjectImage
                   src="/projects/optima-ia/page-1.png"
-                  alt="Optima IA - page d'accueil"
+                  alt="Site vitrine Optima IA développé par MC Dev pour une startup en intelligence artificielle"
                   className="object-cover rounded-2xl"
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
@@ -292,7 +290,7 @@ export default function HomePage() {
       <section className="section border-b border-white/5">
         <div className="container-page space-y-6">
           <h2 className="font-display text-2xl font-semibold">
-            Pourquoi travailler ensemble ?
+            Pourquoi travailler ensemble sur votre projet digital ?
           </h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div className="card p-6 space-y-2">
