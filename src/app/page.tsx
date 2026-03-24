@@ -50,40 +50,92 @@ export default function HomePage() {
             <h2 className="text-sm font-semibold uppercase tracking-wide text-white/90">
               Ce que je propose
             </h2>
-            <div className="space-y-4 text-white/80">
-              <p className="text-sm text-white/70">
-                Je conçois des interfaces modernes et performantes pour mettre
-                en valeur votre activité en ligne.
-              </p>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <span className="font-medium text-white/90">
-                    🔹 Sites vitrines professionnels
-                  </span>
-                  <p className="text-white/70 mt-0.5">
-                    Présentez clairement votre activité, vos services et vos
-                    contacts dans une interface soignée.
-                  </p>
-                </li>
-                <li>
-                  <span className="font-medium text-white/90">
-                    🔹 Sites e-commerce
-                  </span>
-                  <p className="text-white/70 mt-0.5">
-                    Vendez vos produits en ligne avec un parcours simple,
-                    sécurisé et pensé pour la conversion.
-                  </p>
-                </li>
-                <li>
-                  <span className="font-medium text-white/90">
-                    🔹 Applications web sur mesure
-                  </span>
-                  <p className="text-white/70 mt-0.5">
-                    Outils métiers adaptés à vos besoins : tableau de bord,
-                    gestion interne, portail client, etc.
-                  </p>
-                </li>
-              </ul>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3 flex flex-col items-center gap-2">
+                <svg
+                  viewBox="0 0 48 48"
+                  className="w-12 h-12 text-accent-soft"
+                  fill="none"
+                  aria-hidden
+                >
+                  <rect x="6" y="8" width="36" height="24" rx="3" stroke="currentColor" strokeWidth="2" />
+                  <path d="M14 38h20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M20 32v6M28 32v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                <p className="text-xs text-center text-white/85 font-medium">Sites vitrines</p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3 flex flex-col items-center gap-2">
+                <svg
+                  viewBox="0 0 48 48"
+                  className="w-12 h-12 text-accent-soft"
+                  fill="none"
+                  aria-hidden
+                >
+                  <path d="M10 16h28l-2.5 12h-23z" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="19" cy="36" r="2.5" fill="currentColor" />
+                  <circle cx="31" cy="36" r="2.5" fill="currentColor" />
+                  <path d="M14 12h4l2 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                <p className="text-xs text-center text-white/85 font-medium">E-commerce</p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3 flex flex-col items-center gap-2">
+                <svg
+                  viewBox="0 0 48 48"
+                  className="w-12 h-12 text-accent-soft"
+                  fill="none"
+                  aria-hidden
+                >
+                  <rect x="7" y="10" width="34" height="28" rx="4" stroke="currentColor" strokeWidth="2" />
+                  <path d="M16 22h16M16 28h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <circle cx="33" cy="20" r="3" fill="currentColor" />
+                </svg>
+                <p className="text-xs text-center text-white/85 font-medium">Applications web</p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3 flex flex-col items-center gap-2">
+                <svg
+                  viewBox="0 0 48 48"
+                  className="w-12 h-12 text-accent-soft"
+                  fill="none"
+                  aria-hidden
+                >
+                  <path d="M10 34V20M20 34V14M30 34V24M38 34V10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M8 38h34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                <p className="text-xs text-center text-white/85 font-medium">Analyse de données</p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3 flex flex-col items-center gap-2">
+                <svg
+                  viewBox="0 0 48 48"
+                  className="w-12 h-12 text-accent-soft"
+                  fill="none"
+                  aria-hidden
+                >
+                  <circle cx="16" cy="18" r="6" stroke="currentColor" strokeWidth="2" />
+                  <path d="M24 24l9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <rect x="10" y="30" width="14" height="8" rx="2" stroke="currentColor" strokeWidth="2" />
+                </svg>
+                <p className="text-xs text-center text-white/85 font-medium">Design &amp; branding</p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-3 flex flex-col items-center gap-2">
+                <svg
+                  viewBox="0 0 48 48"
+                  className="w-12 h-12 text-accent-soft"
+                  fill="none"
+                  aria-hidden
+                >
+                  <rect x="6" y="12" width="10" height="8" rx="2" stroke="currentColor" strokeWidth="2" />
+                  <rect x="19" y="12" width="10" height="8" rx="2" stroke="currentColor" strokeWidth="2" />
+                  <rect x="32" y="12" width="10" height="8" rx="2" stroke="currentColor" strokeWidth="2" />
+                  <path d="M11 20v8h26v-8M24 28v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <rect x="18" y="36" width="12" height="4" rx="2" stroke="currentColor" strokeWidth="2" />
+                </svg>
+                <p className="text-xs text-center text-white/85 font-medium">Automatisations</p>
+              </div>
             </div>
           </div>
         </div>
@@ -136,45 +188,37 @@ export default function HomePage() {
               Une méthode structurée pour votre site web
             </h2>
             <p className="text-base text-white/70">
-              Processus clair : audit des besoins, architecture UX, design UI,
-              développement, tests, mise en ligne et support. Chaque étape est
-              cadrée pour que vous sachiez toujours où en est votre projet.
+              Un processus simple, transparent et orienté résultats : vous savez
+              exactement ce qui est fait, pourquoi, et à quelle étape se trouve
+              votre projet.
             </p>
             <ul className="space-y-2 text-base text-white/80">
-              <li>• Analyse — Clarification des objectifs et de la cible</li>
-              <li>• Stratégie — Priorisation des pages et des actions clés</li>
-              <li>• Conception — Maquettes et UX adaptées à votre audience</li>
-              <li>• Développement &amp; tests — Site fiable et performant</li>
+              <li>• Analyse du besoin — Clarification des objectifs et de la cible</li>
+              <li>• Proposition de solution — Recommandations adaptées à votre activité</li>
+              <li>• Design et maquettes — Validation de l&apos;interface avant production</li>
+              <li>• Développement — Intégration propre, rapide et responsive</li>
+              <li>• Tests et mise en ligne — Vérifications avant publication</li>
+              <li>• Suivi et maintenance — Ajustements, évolutions et accompagnement</li>
             </ul>
           </div>
           <div className="space-y-6">
             <h2 className="font-display text-2xl font-semibold">
-              Stack &amp; outils pour vos projets digitaux
+              Technologies et outils utilisés pour développer des solutions
+              fiables et performantes
             </h2>
             <p className="text-base text-white/70">
-              Une stack moderne éprouvée, inspirée des meilleures pratiques des
-              agences digitales et startups tech.
+              Une sélection d&apos;outils modernes et éprouvés pour garantir
+              performance, sécurité et évolutivité, sans complexité inutile.
             </p>
             <div className="flex flex-wrap gap-2">
               {[
-                "HTML",
-                "CSS",
-                "JavaScript",
-                "React",
                 "Next.js",
-                "Django",
-                "Tailwind CSS",
                 "TypeScript",
+                "React",
                 "PostgreSQL",
-                "API REST",
                 "n8n (automatisation)",
                 "BI & Data",
-                "Excel / SQL",
-                "IA",
                 "Figma",
-                "Canva",
-                "Python",
-                "Power BI",
               ].map((tech) => (
                 <span
                   key={tech}

@@ -6,6 +6,8 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/";
 
 export const GITHUB_URL = "https://github.com/";
 
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61577506979882";
+
 export const CTA_PRIMARY_LABEL = "Lancer mon projet";
 
 export const WHATSAPP_MESSAGES = {
