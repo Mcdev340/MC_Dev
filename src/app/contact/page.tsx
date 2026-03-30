@@ -117,7 +117,7 @@ export default function ContactPage() {
             <p className="text-base text-white/90 mb-2">
               📘 <strong>Facebook :</strong>{" "}
               <a
-                href={FACEBOOK_URL}
+                href={"https://www.facebook.com/profile.php?id=61577506979882"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent-soft underline-offset-2 hover:underline"

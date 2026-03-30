@@ -50,6 +50,11 @@ const servicesGrid = [
         title: "Chatbots nouvelle génération",
         description:
           "Offrez une assistance instantanée à vos clients et améliorez leur expérience 24/7."
+      },
+      {
+        title: "Agent IA pour répondre sur WhatsApp",
+        description:
+          "Un assistant conversationnel connecté à WhatsApp pour qualifier les demandes, répondre aux questions fréquentes et orienter vos prospects — même en dehors de vos horaires."
       }
     ]
   },
