@@ -2,51 +2,48 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { CTA_PRIMARY_LABEL } from "@/lib/constants";
+import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
+import type { NavItem } from "./navigation";
 
-type NavItem = { href: string; label: string };
+const DESKTOP_BREAKPOINT_PX = 1024;
 
 export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
   const [open, setOpen] = useState(false);
 
   // Verrouiller le scroll du body quand le menu est ouvert
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-      document.body.style.touchAction = "none";
-    } else {
-      document.body.style.overflow = "";
-      document.body.style.touchAction = "";
-    }
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
-      document.body.style.touchAction = "";
     };
   }, [open]);
 
-  // Fermer au resize si on passe en desktop (xl et plus)
+  // Fermer au resize si on passe en desktop (lg et plus)
   useEffect(() => {
     const handler = () => {
-      if (window.innerWidth >= 1280) setOpen(false);
+      if (window.innerWidth >= DESKTOP_BREAKPOINT_PX) setOpen(false);
     };
     window.addEventListener("resize", handler);
     return () => window.removeEventListener("resize", handler);
   }, []);
 
+  const close = () => setOpen(false);
+
   return (
     <>
-      {/* Bouton hamburger animé (mobile + tablette + écrans moyens, caché seulement en xl+) */}
+      {/* Bouton hamburger (caché à partir de lg) */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="xl:hidden relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white transition active:scale-95"
+        className="lg:hidden relative flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition active:scale-95"
         aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+        aria-expanded={open}
         aria-controls="mobile-menu-panel"
       >
         <span className="relative flex h-4 w-6 flex-col items-center justify-center">
           <span
             className={`absolute h-0.5 w-6 rounded-full bg-current transition-transform duration-300 ease-out ${
-              open ? "rotate-45 translate-y-1.5" : "-translate-y-1.5"
+              open ? "rotate-45 translate-y-0" : "-translate-y-1.5"
             }`}
           />
           <span
@@ -56,70 +53,73 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
           />
           <span
             className={`absolute h-0.5 w-6 rounded-full bg-current transition-transform duration-300 ease-out ${
-              open ? "-rotate-45 -translate-y-1.5" : "translate-y-1.5"
+              open ? "-rotate-45 translate-y-0" : "translate-y-1.5"
             }`}
           />
         </span>
       </button>
 
-      {/* Backdrop + panneau slide-in */}
       <div
         id="mobile-menu-panel"
-        className={`fixed inset-0 z-[100] xl:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
+        className={`fixed inset-0 z-[100] lg:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
       >
-        {/* Backdrop cliquable */}
+        {/* Fond cliquable */}
         <div
-          onClick={() => setOpen(false)}
-          className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${
+          onClick={close}
+          className={`absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity duration-300 ${
             open ? "opacity-100" : "opacity-0"
           }`}
           aria-hidden
         />
 
-        {/* Panneau principal */}
+        {/* Panneau */}
         <div
-          className={`fixed top-0 right-0 h-screen w-[85%] max-w-sm bg-background border-l border-white/10 shadow-2xl flex flex-col transform transition-transform duration-500 ease-out ${
+          className={`fixed top-0 right-0 h-[100dvh] w-[85%] max-w-sm bg-white border-l border-slate-200 shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${
             open ? "translate-x-0" : "translate-x-full"
           }`}
-          onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 pt-[env(safe-area-inset-top)]">
-            <span className="text-sm font-medium text-white/70">Menu</span>
+          <div className="flex items-center justify-between px-5 py-3 border-b border-slate-200 pt-[max(0.75rem,env(safe-area-inset-top))]">
+            <span className="font-display text-base font-bold text-accent">MC Dev</span>
             <button
               type="button"
-              onClick={() => setOpen(false)}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/80 hover:bg-white/10 transition"
+              onClick={close}
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition"
               aria-label="Fermer le menu"
             >
-              <span className="text-lg leading-none">×</span>
+              <span className="text-2xl leading-none">×</span>
             </button>
           </div>
 
-          <nav className="flex-1 overflow-y-auto px-6 py-8 flex flex-col gap-6 text-lg text-white">
+          <nav aria-label="Menu mobile" className="flex-1 overflow-y-auto px-5 py-6 flex flex-col">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setOpen(false)}
-                className="font-medium tracking-tight hover:text-accent-soft transition-colors"
+                onClick={close}
+                className="py-3 text-lg font-medium text-slate-900 border-b border-slate-100 hover:text-accent transition-colors"
               >
                 {item.label}
               </Link>
             ))}
 
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-              }}
-              className="mt-4 bg-accent hover:bg-accent-soft text-white font-semibold py-3.5 px-4 rounded-xl text-base shadow-soft transition-colors"
-            >
-              {CTA_PRIMARY_LABEL}
-            </button>
+            <div className="mt-6 flex flex-col gap-3">
+              <Link href="/contact" onClick={close} className="btn-primary">
+                Contact
+              </Link>
+              <a
+                href={whatsappLink(WHATSAPP_MESSAGES.home)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={close}
+                className="btn-whatsapp"
+              >
+                {CTA.whatsapp}
+              </a>
+            </div>
           </nav>
 
-          <div className="px-6 py-4 text-xs text-white/40 border-t border-white/10 pb-[env(safe-area-inset-bottom)]">
-            © Moussa Kathieuness Corréa
+          <div className="px-5 py-4 text-xs text-slate-400 border-t border-slate-200 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            © MC Dev · Dakar, Sénégal
           </div>
         </div>
       </div>

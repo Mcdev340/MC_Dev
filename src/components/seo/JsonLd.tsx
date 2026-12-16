@@ -6,9 +6,9 @@ export function JsonLd() {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: "Moussa Kathieuness Corréa",
-    jobTitle: "Développeur web & Data Analyst",
+    jobTitle: "Développeur web et mobile, spécialiste IA et automatisation",
     description:
-      "Développeur web & Data Analyst à Dakar, Sénégal. Spécialisé en sites vitrines Next.js, applications web React/Django, automatisation pour PME et entrepreneurs.",
+      "Fondateur de MC Dev à Dakar : sites web, applications mobiles, automatisation et intelligence artificielle pour les entreprises du Sénégal.",
     url: SITE_URL,
     image: `${SITE_URL}/logo1.png`,
     address: {
@@ -24,7 +24,6 @@ export function JsonLd() {
       "React",
       "Django",
       "Automatisation",
-      "Data",
       "Solutions digitales",
       "Sites vitrines",
       "E-commerce",
@@ -38,7 +37,7 @@ export function JsonLd() {
     url: SITE_URL,
     name: "MC Dev – Moussa Kathieuness Corréa",
     description:
-      "Développeur web & Data Analyst à Dakar. Sites vitrines, applications web, automatisation.",
+      "Sites web, applications mobiles, automatisation et IA à Dakar.",
     inLanguage: "fr-FR",
     publisher: { "@id": `${SITE_URL}/#person` },
   };

@@ -7,11 +7,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "MC Dev – Moussa Kathieuness Corréa",
     short_name: "MC Dev",
     description:
-      "Développeur web & Data Analyst à Dakar. Sites vitrines, applications web, automatisation pour PME.",
+      "Sites web, applications mobiles, automatisation et IA pour les entreprises du Sénégal.",
     start_url: "/",
     display: "standalone",
-    background_color: "#161A2B",
-    theme_color: "#4f46e5",
+    background_color: "#FAFAF7",
+    theme_color: "#1E3A8A",
     lang: "fr",
     icons: [
       {

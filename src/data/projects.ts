@@ -16,6 +16,10 @@ export type ProjectData = {
   solution: string;
   results: string[];
   featured: boolean;
+  /** Badge honnête affiché sur la fiche. */
+  badge: "Projet client" | "Projet pilote" | "Projet personnel";
+  /** Lien vers le site en ligne, s'il est vérifiable. */
+  liveUrl?: string;
   category:
     | "Sites web professionnels"
     | "Applications métier"
@@ -64,6 +68,8 @@ const projects: ProjectData[] = [
       "Base solide pour lancer des campagnes de prospection et de trafic ciblé",
     ],
     featured: true,
+    badge: "Projet client",
+    liveUrl: "https://bigitalis.com/",
     category: "Sites web professionnels",
   },
   {
@@ -93,6 +99,8 @@ const projects: ProjectData[] = [
       "Base solide pour lancer des campagnes marketing et LinkedIn",
     ],
     featured: true,
+    badge: "Projet client",
+    liveUrl: "https://www.optimaia.sn/",
     category: "Sites web professionnels",
   },
   {
@@ -124,6 +132,7 @@ const projects: ProjectData[] = [
       "Base solide pour les campagnes de prospection et de notoriété",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Sites web professionnels",
   },
   {
@@ -153,6 +162,7 @@ const projects: ProjectData[] = [
       "Base solide pour scaler l’activité sans multiplier les outils",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Solutions pour entreprises",
   },
   {
@@ -185,6 +195,7 @@ const projects: ProjectData[] = [
       "Pilotage plus réactif des retards et incidents",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Solutions pour entreprises",
   },
   {
@@ -216,6 +227,7 @@ const projects: ProjectData[] = [
       "Image professionnelle renforcée auprès des clients",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Solutions pour entreprises",
   },
   {
@@ -248,6 +260,7 @@ const projects: ProjectData[] = [
       "Équipe commerciale recentrée sur la vente et l’accompagnement client",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Automatisation & IA",
   },
   {
@@ -281,6 +294,7 @@ const projects: ProjectData[] = [
       "Délais de validation plus courts et plus prévisibles pour les collaborateurs",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Automatisation & IA",
   },
   {
@@ -310,6 +324,7 @@ const projects: ProjectData[] = [
       "Meilleure priorisation des investissements et de la prévention pour les gestionnaires",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Tableaux de bord & Data",
   },
   {
@@ -339,6 +354,7 @@ const projects: ProjectData[] = [
       "Meilleure priorisation des plans d’action (recrutement, formation, reconnaissance)",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Tableaux de bord & Data",
   },
   {
@@ -370,6 +386,7 @@ const projects: ProjectData[] = [
       "Réduction du temps passé à produire les reporting et base pour la qualité des soins",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Tableaux de bord & Data",
   },
   {
@@ -403,6 +420,7 @@ const projects: ProjectData[] = [
       "Gain de temps sur la gestion des échanges et des livraisons",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "E-commerce",
   },
   {
@@ -434,6 +452,7 @@ const projects: ProjectData[] = [
       "Vision plus claire des performances par vendeur et par produit",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "E-commerce",
   },
   {
@@ -464,6 +483,7 @@ const projects: ProjectData[] = [
       "Base de données exploitable pour analyser les produits et styles qui fonctionnent le mieux",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "E-commerce",
   },
   {
@@ -498,6 +518,7 @@ const projects: ProjectData[] = [
       "Back-office administrateur simulé permettant de visualiser les statistiques globales, de suivre la modération et les aspects sécurité de la plateforme",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Applications métier",
   },
   {
@@ -535,6 +556,7 @@ const projects: ProjectData[] = [
       "Plus de transparence et de redevabilité vis-à-vis des citoyens",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Applications métier",
   },
   {
@@ -571,6 +593,7 @@ const projects: ProjectData[] = [
       "Pour la plateforme : base technique solide et évolutive (React/TS, Supabase, composants UI, hooks personnalisés) prête à accueillir de nouveaux cas d’usage",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Applications métier",
   },
   {
@@ -598,6 +621,7 @@ const projects: ProjectData[] = [
       "Base graphique claire pour les futures campagnes marketing",
     ],
     featured: false,
+    badge: "Projet personnel",
     category: "Affiche & Branding",
   },
 ];
@@ -635,4 +659,24 @@ export function slugToCategory(slug: string): ProjectData["category"] | null {
     map[categoryToSlug(cat)] = cat;
   });
   return map[slug] ?? null;
+}
+
+/** Catégories qui ne correspondent plus aux services proposés. */
+const HIDDEN_CATEGORIES: ProjectData["category"][] = [
+  "Tableaux de bord & Data",
+  "Affiche & Branding",
+];
+
+export const visibleCategories = categories.filter(
+  (c) => !HIDDEN_CATEGORIES.includes(c),
+);
+
+/** Projets affichés sur le site : clients avec lien en ligne d'abord. */
+export function getVisibleProjects(): ProjectData[] {
+  const rank = (p: ProjectData) =>
+    (p.badge === "Projet client" ? 0 : p.badge === "Projet pilote" ? 1 : 2) * 2 +
+    (p.liveUrl ? 0 : 1);
+  return projects
+    .filter((p) => !HIDDEN_CATEGORIES.includes(p.category))
+    .sort((a, b) => rank(a) - rank(b));
 }

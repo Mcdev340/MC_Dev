@@ -2,74 +2,113 @@
 
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { EMAIL, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
+import { services } from "@/data/services";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-const projectTypeOptions = [
-  { value: "site-vitrine", label: "Site vitrine" },
-  { value: "site-ecommerce", label: "Site e-commerce" },
-  { value: "application-web", label: "Application web" },
-  { value: "automatisation", label: "Automatisation" },
-  { value: "analyse-donnees", label: "Analyse de données" },
-  { value: "identite-visuelle", label: "Identité visuelle" },
-  { value: "autre", label: "Autre" },
+const serviceOptions = [
+  ...services.map((s) => s.shortName),
+  "Je ne sais pas encore",
 ];
 
 const budgetOptions = [
-  { value: "moins-300k", label: "Moins de 300 000 FCFA" },
-  { value: "300k-600k", label: "300 000 – 600 000 FCFA" },
-  { value: "600k-1M", label: "600 000 – 1 000 000 FCFA" },
-  { value: "plus-1M", label: "Plus de 1 000 000 FCFA" },
+  "Moins de 250 000 FCFA",
+  "250 000 à 500 000 FCFA",
+  "500 000 à 1 000 000 FCFA",
+  "Plus de 1 000 000 FCFA",
+  "À définir",
 ];
 
-const delayOptions = [
-  { value: "urgent", label: "Urgent" },
-  { value: "1-2-mois", label: "1 à 2 mois" },
-  { value: "flexible", label: "Flexible" },
-];
+const delayOptions = ["Urgent", "Dans le mois", "Dans 2 à 3 mois", "Pas pressé"];
 
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
 
+const LABEL_CLASS = "text-sm font-medium text-slate-700";
+
+function readField(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function firstNameOf(fullName: string): string {
+  return fullName.split(/\s+/)[0] ?? "";
+}
+
+type SelectFieldProps = {
+  id: string;
+  name: string;
+  label: string;
+  options: string[];
+  required?: boolean;
+};
+
+function SelectField({ id, name, label, options, required }: SelectFieldProps) {
+  return (
+    <div className="space-y-2">
+      <label htmlFor={id} className={LABEL_CLASS}>
+        {label}
+        {required && " *"}
+      </label>
+      <select
+        id={id}
+        name={name}
+        required={required}
+        defaultValue=""
+        className="contact-input appearance-none cursor-pointer"
+      >
+        <option value="" disabled>
+          Choisir…
+        </option>
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 export function ContactForm() {
   const [state, setState] = useState<FormState>("idle");
+  const [firstName, setFirstName] = useState("");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setState("submitting");
-
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    const name = (formData.get("name") as string) ?? "";
-    const email = (formData.get("email") as string) ?? "";
-    const projectType = (formData.get("projectType") as string) ?? "";
-    const budget = (formData.get("budget") as string) ?? "";
-    const delay = (formData.get("delay") as string) ?? "";
-    const message = (formData.get("message") as string) ?? "";
+    const name = readField(formData, "name");
+    const email = readField(formData, "email");
 
-    // Noms de variables à utiliser dans ton template EmailJS (ex. {{from_name}}, {{reply_to}}, {{message}}, etc.)
     const templateParams = {
       from_name: name,
+      company: readField(formData, "company"),
+      whatsapp: readField(formData, "whatsapp"),
       from_email: email,
-      reply_to: email, // souvent requis par EmailJS pour le "Reply-To"
-      project_type: projectType,
-      budget,
-      delay,
-      message,
+      reply_to: email,
+      project_type: readField(formData, "service"),
+      budget: readField(formData, "budget"),
+      delay: readField(formData, "delay"),
+      message: readField(formData, "message"),
+      consent: formData.get("consent") ? "Oui" : "Non",
     };
 
-    try {
-      if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-        console.error(
-          "[Contact] EmailJS non configuré : vérifie NEXT_PUBLIC_EMAILJS_* dans .env.local"
-        );
-        setState("error");
-        return;
-      }
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      console.error(
+        "[Contact] EmailJS non configuré : vérifie NEXT_PUBLIC_EMAILJS_* dans .env.local",
+      );
+      setState("error");
+      return;
+    }
 
+    setState("submitting");
+    try {
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
+      setFirstName(firstNameOf(name));
       setState("success");
       form.reset();
     } catch (err) {
@@ -78,154 +117,116 @@ export function ContactForm() {
     }
   }
 
+  if (state === "success") {
+    return (
+      <div className="rounded-2xl bg-success/10 border border-success/30 p-6 text-center space-y-3" role="status">
+        <p className="font-display text-xl font-bold text-slate-900">
+          Merci {firstName} !
+        </p>
+        <p className="text-slate-700">
+          Votre demande est bien reçue. Je vous réponds sous 24 h sur WhatsApp.
+        </p>
+        <button
+          type="button"
+          onClick={() => setState("idle")}
+          className="text-sm font-semibold text-accent hover:underline"
+        >
+          Envoyer une autre demande
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-5"
-      aria-live="polite"
-      data-tracking="contact-form"
-    >
+    <form onSubmit={handleSubmit} className="space-y-5" data-tracking="contact-form">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <label
-            htmlFor="contact-name"
-            className="text-sm font-medium text-white/80"
-          >
-            Nom / Prénom
+          <label htmlFor="contact-name" className={LABEL_CLASS}>
+            Nom et prénom *
+          </label>
+          <input id="contact-name" name="name" type="text" required autoComplete="name" className="contact-input" />
+        </div>
+        <div className="space-y-2">
+          <label htmlFor="contact-company" className={LABEL_CLASS}>
+            Entreprise ou activité *
+          </label>
+          <input id="contact-company" name="company" type="text" required autoComplete="organization" className="contact-input" />
+        </div>
+        <div className="space-y-2">
+          <label htmlFor="contact-whatsapp" className={LABEL_CLASS}>
+            Numéro WhatsApp *
           </label>
           <input
-            id="contact-name"
-            name="name"
-            type="text"
+            id="contact-whatsapp"
+            name="whatsapp"
+            type="tel"
             required
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="77 123 45 67"
+            pattern="[0-9+ ]{8,}"
+            title="Au moins 8 chiffres"
             className="contact-input"
           />
         </div>
         <div className="space-y-2">
-          <label
-            htmlFor="contact-email"
-            className="text-sm font-medium text-white/80"
-          >
-            Email professionnel
+          <label htmlFor="contact-email" className={LABEL_CLASS}>
+            E-mail (facultatif)
           </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            className="contact-input"
-          />
+          <input id="contact-email" name="email" type="email" autoComplete="email" className="contact-input" />
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label
-          htmlFor="contact-projectType"
-          className="text-sm font-medium text-white/80"
-        >
-          Type de projet
-        </label>
-        <select
-          id="contact-projectType"
-          name="projectType"
-          required
-          className="contact-input appearance-none cursor-pointer"
-          defaultValue=""
-        >
-          <option value="" disabled>
-            Sélectionner une option
-          </option>
-          {projectTypeOptions.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
+      <SelectField id="contact-service" name="service" label="Service souhaité" options={serviceOptions} required />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <SelectField id="contact-budget" name="budget" label="Budget estimé" options={budgetOptions} />
+        <SelectField id="contact-delay" name="delay" label="Délai souhaité" options={delayOptions} />
       </div>
 
       <div className="space-y-2">
-        <label
-          htmlFor="contact-budget"
-          className="text-sm font-medium text-white/80"
-        >
-          Budget estimatif
-        </label>
-        <select
-          id="contact-budget"
-          name="budget"
-          className="contact-input appearance-none cursor-pointer"
-          defaultValue=""
-        >
-          <option value="" disabled>
-            Sélectionner une fourchette
-          </option>
-          {budgetOptions.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-        <p className="text-xs text-white/50">
-          👉 Pour vous orienter vers la solution la plus adaptée.
-        </p>
-      </div>
-
-      <div className="space-y-2">
-        <label
-          htmlFor="contact-delay"
-          className="text-sm font-medium text-white/80"
-        >
-          Délai souhaité
-        </label>
-        <select
-          id="contact-delay"
-          name="delay"
-          className="contact-input appearance-none cursor-pointer"
-          defaultValue=""
-        >
-          <option value="" disabled>
-            Sélectionner
-          </option>
-          {delayOptions.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="space-y-2">
-        <label
-          htmlFor="contact-message"
-          className="text-sm font-medium text-white/80"
-        >
-          Décrivez votre besoin
+        <label htmlFor="contact-message" className={LABEL_CLASS}>
+          Votre message *
         </label>
         <textarea
           id="contact-message"
           name="message"
           required
-          placeholder="Objectifs, fonctionnalités attendues, contraintes… Plus votre message est précis, plus mon retour le sera."
+          placeholder="Parlez-moi de votre activité et de ce que vous voulez améliorer."
           className="contact-textarea"
         />
       </div>
 
-      <button
-        type="submit"
-        className="contact-submit"
-        disabled={state === "submitting"}
-      >
-        {state === "submitting"
-          ? "Envoi en cours..."
-          : state === "success"
-            ? "Demande envoyée ✓"
-            : "Lancer mon projet"}
+      <label className="flex items-start gap-3 text-sm text-slate-700 cursor-pointer">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 accent-accent"
+        />
+        J&apos;accepte que MC Dev utilise ces informations pour me recontacter. *
+      </label>
+
+      <button type="submit" className="contact-submit" disabled={state === "submitting"}>
+        {state === "submitting" ? "Envoi en cours…" : "Envoyer ma demande"}
       </button>
 
       {state === "error" && (
-        <p className="text-sm text-red-400">
-          Une erreur est survenue. Vous pouvez aussi m&apos;écrire directement
-          par email.
+        <p className="text-sm text-red-600" role="alert">
+          L&apos;envoi n&apos;a pas fonctionné. Écrivez-moi directement{" "}
+          <a
+            href={whatsappLink(WHATSAPP_MESSAGES.contact)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline"
+          >
+            sur WhatsApp
+          </a>{" "}
+          ou à{" "}
+          <a href={`mailto:${EMAIL}`} className="font-semibold underline">
+            {EMAIL}
+          </a>
+          .
         </p>
       )}
     </form>

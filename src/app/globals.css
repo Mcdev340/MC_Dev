@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --theme-bg: #161A2B;
-  --theme-fg: #ffffff;
+  color-scheme: light;
+  --theme-bg: #fafaf7;
+  --theme-fg: #0f172a;
 }
 
 html {
-  @apply overflow-x-hidden;
+  @apply overflow-x-hidden scroll-smooth;
 }
 
 /* Safe area pour encoche / barre de statut (mobile) */
@@ -30,63 +30,94 @@ body {
 }
 
 .section {
-  @apply py-10 sm:py-12 md:py-16;
+  @apply py-12 sm:py-16 md:py-20;
+}
+
+.section-title {
+  @apply font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900;
+}
+
+.section-lead {
+  @apply text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl;
 }
 
 .card {
-  @apply bg-primary shadow-soft rounded-2xl border border-white/5;
+  @apply bg-primary shadow-soft rounded-2xl border border-slate-200;
+}
+
+/* Carte qui se soulève légèrement au survol */
+.card-hover {
+  @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lift;
 }
 
 .badge {
-  @apply inline-flex items-center rounded-full border border-white/10 px-4 py-2 text-sm font-medium uppercase tracking-wide;
+  @apply inline-flex items-center rounded-full border border-slate-200 px-4 py-2 text-sm font-medium uppercase tracking-wide;
 }
 
+/* Bouton principal : orange, réservé aux actions */
 .btn-primary {
-  @apply inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base font-semibold text-white shadow-soft transition hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft focus-visible:ring-offset-2 focus-visible:ring-offset-background min-h-[44px] sm:min-h-0;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-soft transition hover:bg-cta-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 min-h-[44px];
 }
 
+/* Bouton secondaire : contour bleu nuit */
 .btn-ghost {
-  @apply inline-flex items-center justify-center rounded-full border border-white/10 px-4 py-2.5 sm:px-5 sm:py-2.5 text-sm sm:text-base font-medium text-white/80 transition hover:bg-white/5 min-h-[44px] sm:min-h-0;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-accent/20 px-6 py-3 text-sm sm:text-base font-semibold text-accent transition hover:border-accent hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 min-h-[44px];
 }
 
-/* Section Contact premium (2 colonnes, style SaaS) */
-/* Contact form en mode clair */
-[data-theme="light"] .contact-form-card {
-  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
-  border-color: var(--theme-border);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+/* Variante sur fond bleu nuit */
+.btn-ghost-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/40 px-6 py-3 text-sm sm:text-base font-semibold text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white min-h-[44px];
 }
-[data-theme="light"] .contact-direct-card {
-  background: rgba(0, 0, 0, 0.03);
-  border-color: var(--theme-border);
+
+/* Bouton WhatsApp */
+.btn-whatsapp {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-soft transition hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 min-h-[44px];
 }
-[data-theme="light"] .contact-direct-card:hover {
-  border-color: rgba(0, 0, 0, 0.12);
+
+/* Dégradé bleu nuit du haut de la page principale */
+.hero-gradient {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 45%, #3b82f6 100%);
 }
-[data-theme="light"] .contact-hero-desc {
-  color: var(--theme-fg-muted);
+
+/* Apparition douce au défilement (voir components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
 }
-[data-theme="light"] .contact-badge {
-  background: rgba(30, 78, 216, 0.08);
-  border-color: rgba(30, 78, 216, 0.4);
-  color: #1E4ED8;
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
-[data-theme="light"] .contact-input,
-[data-theme="light"] .contact-textarea {
-  border-color: var(--theme-border);
-  background: #fff;
-  color: #0f172a;
+
+/* Respecte le réglage « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-hover,
+  .card-hover:hover {
+    transform: none;
+  }
+  .animate-wa-pulse {
+    animation: none;
+  }
 }
-[data-theme="light"] .contact-input::placeholder,
-[data-theme="light"] .contact-textarea::placeholder {
-  color: var(--theme-fg-subtle);
-}
+
+/* ---------- Page Contact ---------- */
 
 .contact-premium {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 0.9fr 1.1fr;
   align-items: start;
-  gap: 60px;
+  gap: 56px;
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
@@ -94,89 +125,30 @@ body {
 @media (max-width: 1023px) {
   .contact-premium {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 40px;
   }
 }
 
 .contact-form-card {
-  background: linear-gradient(180deg, #161A2B, #1C273E);
+  background: #ffffff;
   padding: 40px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-  position: sticky;
-  top: 120px;
-  transition:
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
 }
-@media (max-width: 1023px) {
+@media (max-width: 639px) {
   .contact-form-card {
-    position: static;
+    padding: 24px;
   }
-}
-
-.contact-direct-card {
-  background: rgba(28, 39, 62, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 24px;
-  border-radius: 14px;
-  margin-top: 30px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.contact-direct-card:hover {
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.contact-hero-title {
-  font-size: 42px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-@media (max-width: 767px) {
-  .contact-hero-title {
-    font-size: 2rem;
-  }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  .contact-hero-title {
-    font-size: 2.5rem;
-  }
-}
-
-.contact-hero-desc {
-  max-width: 520px;
-  color: #b6c2d9;
-}
-
-.contact-list-item {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.contact-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background: rgba(30, 78, 216, 0.18);
-  border: 1px solid rgba(30, 78, 216, 0.45);
-  color: rgb(219, 234, 254);
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 
 .contact-input {
   height: 52px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
   padding: 0 14px;
-  color: white;
+  color: #0f172a;
   font-size: 1rem;
   width: 100%;
   transition:
@@ -184,17 +156,17 @@ body {
     box-shadow 0.2s ease;
 }
 .contact-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #94a3b8;
 }
 .contact-input:focus {
   outline: none;
-  border-color: rgb(30, 78, 216);
-  box-shadow: 0 0 0 3px rgba(30, 78, 216, 0.2);
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
 }
 
 select.contact-input {
   padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='rgba(255,255,255,0.5)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='rgba(15,23,42,0.5)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 18px;
@@ -207,12 +179,12 @@ select.contact-input option {
 
 .contact-textarea {
   min-height: 140px;
-  resize: none;
+  resize: vertical;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
   padding: 14px;
-  color: white;
+  color: #0f172a;
   font-size: 1rem;
   width: 100%;
   transition:
@@ -220,12 +192,12 @@ select.contact-input option {
     box-shadow 0.2s ease;
 }
 .contact-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: #94a3b8;
 }
 .contact-textarea:focus {
   outline: none;
-  border-color: rgb(30, 78, 216);
-  box-shadow: 0 0 0 3px rgba(30, 78, 216, 0.2);
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
 }
 
 .contact-submit {
@@ -236,15 +208,17 @@ select.contact-input option {
   width: 100%;
   border: none;
   cursor: pointer;
-  background: linear-gradient(135deg, rgb(30, 78, 216), rgb(96, 165, 250));
+  background: #f97316;
   color: white;
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 .contact-submit:hover:not(:disabled) {
+  background: #ea580c;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(30, 78, 216, 0.45);
+  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
 }
 .contact-submit:disabled {
   opacity: 0.7;

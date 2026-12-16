@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { CTA_PRIMARY_LABEL } from "@/lib/constants";
 import Link from "next/link";
-import { getProjectsSortedByFeatured, slugToCategory } from "@/data/projects";
+import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
+import { getVisibleProjects, slugToCategory } from "@/data/projects";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { CtaBanner } from "@/components/ui/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Portfolio – Solutions digitales & réalisations",
+  title: "Réalisations – Sites, applications et automatisations",
   description:
-    "Optima IA et autres réalisations : sites vitrines, applications web et mobiles. Moussa Kathieuness Corréa, développeur web & Data Analyst à Dakar."
+    "Sites web, applications et automatisations réalisés par MC Dev à Dakar. Chaque projet indique s'il s'agit d'un projet client, pilote ou personnel.",
 };
 
 type Props = { searchParams: Promise<{ domaine?: string }> };
@@ -15,39 +17,40 @@ type Props = { searchParams: Promise<{ domaine?: string }> };
 export default async function PortfolioPage({ searchParams }: Props) {
   const { domaine } = await searchParams;
   const initialCategory = domaine ? slugToCategory(domaine) : null;
-  const sortedProjects = getProjectsSortedByFeatured();
 
   return (
-    <div className="pt-6 md:pt-8 pb-12 md:pb-16">
-      <div className="container-page max-w-6xl mx-auto space-y-12 md:space-y-16">
-        {/* Hero */}
-        <header className="space-y-6 max-w-3xl">
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
-            Portfolio
-          </h1>
-          <p className="text-lg text-white/80 leading-relaxed">
-            Des solutions digitales conçues pour créer de la valeur, améliorer la
-            performance et accompagner la croissance des entreprises.
-          </p>
-        </header>
+    <>
+      <PageHeader
+        eyebrow="Réalisations"
+        title="Des projets concrets, que vous pouvez vérifier."
+        lead="Chaque réalisation indique honnêtement s'il s'agit d'un projet client, d'un projet pilote ou d'un projet personnel. Les projets en ligne sont présentés en premier."
+      />
 
-        <PortfolioGrid projects={sortedProjects} initialFilter={initialCategory ?? undefined} />
-
-        {/* CTA */}
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8 space-y-4">
-          <h2 className="font-display text-xl md:text-2xl font-semibold text-white">
-            Vous avez un projet similaire ?
-          </h2>
-          <p className="text-base text-white/70 leading-relaxed max-w-2xl">
-            Que vous souhaitiez créer une plateforme digitale, développer un
-            logiciel métier, automatiser vos processus ou lancer votre site
-            professionnel — discutons-en.
-          </p>
-          <Link href="/contact" className="btn-primary inline-flex text-sm mt-4">
-            {CTA_PRIMARY_LABEL}
-          </Link>
+      <section className="section">
+        <div className="container-page">
+          <PortfolioGrid
+            projects={getVisibleProjects()}
+            initialFilter={initialCategory ?? undefined}
+          />
         </div>
-      </div>
-    </div>
+      </section>
+
+      <CtaBanner
+        title="Vous avez un projet similaire ?"
+        text="Parlez-moi de votre activité : je vous propose une solution adaptée et un devis clair."
+      >
+        <Link href="/contact" className="btn-primary">
+          {CTA.discuss}
+        </Link>
+        <a
+          href={whatsappLink(WHATSAPP_MESSAGES.home)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost-light"
+        >
+          {CTA.whatsapp}
+        </a>
+      </CtaBanner>
+    </>
   );
 }

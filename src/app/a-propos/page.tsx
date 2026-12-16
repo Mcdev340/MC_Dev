@@ -1,445 +1,306 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CTA_PRIMARY_LABEL } from "@/lib/constants";
+import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
+import { Icon, type IconName } from "@/components/ui/Icon";
+import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/ui/CountUp";
+import { CtaBanner } from "@/components/ui/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "À propos – Développeur web & Data Analyst freelance à Dakar",
+  title: "À propos – Moussa Kathieuness Corréa, fondateur de MC Dev",
   description:
-    "Découvrez le parcours de Moussa Kathieuness Corréa, développeur web & Data Analyst freelance à Dakar. Création de sites vitrines Next.js, applications web sur mesure, automatisation et data pour PME au Sénégal.",
+    "Développeur web et mobile, spécialiste IA et automatisation à Dakar. Mon principe : partir de votre problème concret, pas de la technologie.",
 };
+
+const timeline = [
+  {
+    period: "Aujourd'hui",
+    title: "Développeur freelance · ATAABA",
+    text: "Conception d'applications métiers sur mesure pour des entreprises : analyse des besoins, développement front-end et back-end, automatisation, intelligence artificielle et tableaux de bord.",
+  },
+  {
+    period: "2025 · 3 mois",
+    title: "Stage développeur full-stack · Kanate",
+    text: "Participation au développement d'une plateforme éducative avec React et Django : intégration front-end et back-end, conception d'API et de la base de données.",
+  },
+  {
+    period: "Stage en ligne · 2 mois",
+    title: "Stage développeur full-stack · ATAABA",
+    text: "Développement d'un logiciel comptable avec automatisation et IA : authentification sécurisée, tableaux de bord et graphiques.",
+  },
+];
+
+const trainings = [
+  {
+    title: "Certification en Analyse de Performance Digitale",
+    school: "ISEPAT de Diamniadio",
+    period: "2024 – 2025",
+  },
+  {
+    title: "Attestation en Intelligence Artificielle",
+    school: "Sonatel Academy",
+    period: "",
+  },
+];
+
+const skillGroups: { icon: IconName; title: string; skills: string[] }[] = [
+  {
+    icon: "monitor",
+    title: "Web",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Django", "Django REST Framework"],
+  },
+  {
+    icon: "smartphone",
+    title: "Mobile",
+    skills: ["Applications installables (PWA)", "Paiement Wave et Orange Money"],
+  },
+  {
+    icon: "bot",
+    title: "IA et automatisation",
+    skills: ["Agents IA", "Chatbots WhatsApp", "n8n"],
+  },
+  {
+    icon: "wrench",
+    title: "Outils",
+    skills: ["Python", "PostgreSQL", "Git", "Vercel"],
+  },
+];
+
+const technologyCount = skillGroups
+  .flatMap((group) => group.skills)
+  .filter((skill) => !skill.startsWith("Paiement")).length;
+
+const keyFigures = [
+  { value: 10, prefix: "+", label: "projets réalisés" },
+  { value: 3, suffix: " ans", label: "d'expérience" },
+  { value: technologyCount, label: "technologies maîtrisées" },
+];
+
+const values: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: "eye",
+    title: "Clarté",
+    text: "Un devis lisible, des étapes connues d'avance.",
+  },
+  {
+    icon: "check-circle",
+    title: "Fiabilité",
+    text: "Je livre ce que je promets, et je reste joignable.",
+  },
+  {
+    icon: "shield",
+    title: "Transparence",
+    text: "Votre site et vos données vous appartiennent.",
+  },
+];
 
 export default function AProposPage() {
   return (
-    <div className="pt-6 md:pt-8 pb-12 md:pb-16">
-      <div className="container-page space-y-12">
-        {/* 1. Hero À propos : texte + photo, hauteur égale (Flexbox, responsive) */}
-        <header
-          className="
-            flex flex-col gap-8 md:flex-row md:items-center md:gap-10 lg:gap-12
-            md:min-h-0
-          "
-          aria-label="Présentation"
-        >
-          {/* Colonne texte (plus large sur desktop) */}
-          <div
-            className="
-              min-w-0 flex-1 flex flex-col gap-6 md:gap-8
-              order-2 md:order-1
-            "
-          >
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
-              Développeur web &amp; Data Analyst freelance à Dakar, avec une approche orientée résultats.
+    <>
+      {/* 1. En-tête */}
+      <header className="border-b border-slate-200 bg-white">
+        <div className="container-page grid gap-10 md:grid-cols-[1.3fr_1fr] items-center py-12 sm:py-16 md:py-20">
+          <div className="space-y-6 order-2 md:order-1">
+            <p className="text-sm font-semibold uppercase tracking-wider text-cta-dark">À propos</p>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-slate-900">
+              Moussa Kathieuness Corréa
             </h1>
-            <p className="text-lg sm:text-xl text-white/90 font-medium leading-relaxed border-l-4 border-accent pl-5">
-              Je conçois des sites web, applications et tableaux de bord data qui améliorent vos performances,
-              automatisent vos processus et accélèrent votre croissance.
+            <p className="text-lg sm:text-xl text-slate-600 leading-relaxed">
+              Développeur web et mobile, spécialiste IA et automatisation à Dakar.
             </p>
-            <p className="text-base text-white/80 leading-relaxed">
-              Chaque projet web est pour moi un partenariat : je m&apos;implique pleinement pour concevoir des
-              solutions digitales performantes, durables et créatrices de valeur pour votre entreprise.
-            </p>
-            {/* <p className="text-base text-white/70 leading-relaxed">
-              Technicien Supérieur en Analyse de Performance Digital, je suis
-              passionné par le codage, l&apos;intelligence artificielle et
-              l&apos;analyse de données. Mon objectif : concevoir des solutions
-              innovantes, optimiser des algorithmes et interpréter vos données
-              pour en tirer des insights pertinents. Rigueur, créativité et
-              recherche constante de solutions efficaces sont au cœur de mon
-              travail.
-            </p> */}
-            <p className="text-base text-white/70 leading-relaxed">
-              J&apos;intègre des solutions d&apos;automatisation modernes pour
-              optimiser les processus et améliorer l&apos;efficacité
-              opérationnelle. Cette approche me permet d&apos;aborder vos
-              projets comme une mini-agence : méthodique, transparente et
-              orientée livrables.
-            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link href="/contact" className="btn-primary">
+                {CTA.discuss}
+              </Link>
+              <a
+                href={whatsappLink(WHATSAPP_MESSAGES.home)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+              >
+                {CTA.whatsapp}
+              </a>
+            </div>
           </div>
-
-          {/* Colonne photo (même hauteur que le texte sur desktop, carte moderne) */}
-          <div
-            className="
-              flex-shrink-0 w-full md:w-[20rem] lg:w-[24rem]
-              overflow-hidden rounded-2xl
-              border border-white/10 bg-primary shadow-card-photo
-              aspect-[4/5] md:aspect-auto md:h-full md:min-h-[280px]
-              flex flex-col
-            "
-          >
-            <div className="relative w-full flex-1 min-h-[200px] md:min-h-0 flex items-stretch">
+          <div className="order-1 md:order-2 mx-auto w-full max-w-xs md:max-w-sm">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-card-photo">
               <Image
                 src="/profile.png"
-                alt="Moussa Kathieuness Corréa, développeur web et Data Analyst"
-                width={416}
-                height={520}
-                className="w-full h-full object-cover object-top"
-                sizes="(max-width: 768px) 100vw, 26rem"
+                alt="Moussa Kathieuness Corréa"
+                fill
                 priority
-                placeholder="blur"
-                blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDE2IiBoZWlnaHQ9IjUyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDE2IiBoZWlnaHQ9IjUyMCIgZmlsbD0iIzEwMTcyYSIvPjwvc3ZnPg=="
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 320px, 384px"
               />
             </div>
           </div>
-        </header>
-
-        {/* 2. Ce qui me distingue */}
-        <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">
-            Ce qui me distingue
-          </h2>
-          <ul className="grid gap-4 sm:grid-cols-2 text-base text-white/80 space-y-2 sm:space-y-0">
-            <li className="flex items-start gap-3">
-              <span className="text-accent-soft mt-0.5">✔</span>
-              <span>
-                Double compétence : développement web + analyse de données
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-accent-soft mt-0.5">✔</span>
-              <span>Approche orientée résultats, pas seulement technique</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-accent-soft mt-0.5">✔</span>
-              <span>Vision business de chaque projet</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-accent-soft mt-0.5">✔</span>
-              <span>Solutions évolutives et technologies modernes</span>
-            </li>
-            <li className="flex items-start gap-3 sm:col-span-2">
-              <span className="text-accent-soft mt-0.5">✔</span>
-              <span>Communication claire et respect des délais</span>
-            </li>
-          </ul>
-        </section>
-
-        {/* 3. Chiffres */}
-        <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">
-            En quelques chiffres
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
-            <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">
-                +10
-              </p>
-              <p className="text-sm text-white/70 mt-1">
-                projets académiques et professionnels réalisés
-              </p>
-            </div>
-            <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">
-                3 ans
-              </p>
-              <p className="text-sm text-white/70 mt-1">
-                d'expérience professionnelle
-              </p>
-            </div>
-            <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">
-                Full
-              </p>
-              <p className="text-sm text-white/70 mt-1">
-                stack & technologies modernes maîtrisées
-              </p>
-            </div>
-            <div className="card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-bold text-accent-soft">
-                100%
-              </p>
-              <p className="text-sm text-white/70 mt-1">
-                méthodologie claire et transparente
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Compétences */}
-        {/* <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">Compétences</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="card p-6 space-y-4">
-              <h3 className="text-base font-semibold text-accent-soft">
-                Soft skills
-              </h3>
-              <ul className="space-y-2 text-base text-white/80">
-                <li>• Esprit d&apos;équipe</li>
-                <li>• Adaptabilité</li>
-                <li>• Rigueur</li>
-                <li>• Créativité</li>
-                <li>• Recherche de solutions efficaces</li>
-              </ul>
-            </div>
-            <div className="card p-6 space-y-4">
-              <h3 className="text-base font-semibold text-accent-soft">
-                Hard skills
-              </h3>
-              <ul className="space-y-2 text-base text-white/80">
-                <li>• BI Développeur</li>
-                <li>• Développeur FullStack (React, Django)</li>
-                <li>• Assistant Data Scientist</li>
-                <li>• Bonne maîtrise de PostgreSQL</li>
-                <li>• Développeur Python / API REST</li>
-                <li>• Data Analyst (Excel, SQL)</li>
-                <li>• Automatisation et optimisation des processus avec n8n</li>
-              </ul>
-            </div>
-          </div>
-        </section> */}
-
-        {/* 5. Expériences professionnelles */}
-        <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">
-            Expériences professionnelles
-          </h2>
-          <div className="space-y-6">
-            <article className="card p-6 space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-base">
-                  Développeur FullStack
-                </span>
-                <span className="text-sm text-white/50">
-                  · Kanate · Stage 2025 · 3 mois
-                </span>
-              </div>
-              <p className="text-base text-white/70">
-                Développement de solutions web en tant que développeur Backend.
-                Participation au développement d&apos;une plateforme éducative :
-                intégration front-end et back-end avec React et Django,
-                conception d&apos;API avec Django REST Framework, conception
-                d&apos;une base de données robuste et professionnelle.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {["React", "Django", "Django REST Framework", "PostgreSQL"].map(
-                  (t) => (
-                    <span
-                      key={t}
-                      className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70"
-                    >
-                      {t}
-                    </span>
-                  ),
-                )}
-              </div>
-            </article>
-            <article className="card p-6 space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-base">
-                  Développeur FullStack
-                </span>
-                <span className="text-sm text-white/50">
-                  · ATAABA · Stage en ligne · 2 mois
-                </span>
-              </div>
-              <p className="text-base text-white/70">
-                Développement d&apos;un logiciel comptable professionnel
-                intégrant automatisation et intelligence artificielle.
-                Réalisations : développement du logiciel (Django + React),
-                automatisation comptable, authentification sécurisée,
-                intégration front/back, UI/UX, tableaux de bord et graphiques.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {["Django", "React", "Automatisation", "IA", "UI/UX"].map(
-                  (t) => (
-                    <span
-                      key={t}
-                      className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70"
-                    >
-                      {t}
-                    </span>
-                  ),
-                )}
-              </div>
-            </article>
-            <article className="card p-6 space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-base">
-                  Développeur Freelance
-                </span>
-                <span className="text-sm text-white/50">· ATAABA</span>
-              </div>
-              <p className="text-base text-white/70">
-                Freelance chez ATAABA, je conçois et développe des applications
-                métiers sur mesure pour les entreprises. J’analyse les besoins
-                des clients, conçois l’architecture technique, développe les
-                fonctionnalités front-end et back-end, et mets en place des
-                solutions d’automatisation et d’intelligence artificielle afin
-                d’optimiser les processus internes. J’accorde une attention
-                particulière à la sécurité, à la performance et à l’expérience
-                utilisateur (UI/UX), avec la mise en place de tableaux de bord
-                et d’outils de reporting adaptés.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {["Django", "React", "Automatisation", "IA", "UI/UX"].map(
-                  (t) => (
-                    <span
-                      key={t}
-                      className="rounded-full bg-white/5 px-3 py-1 text-sm text-white/70"
-                    >
-                      {t}
-                    </span>
-                  ),
-                )}
-              </div>
-            </article>
-          </div>
-        </section>
-
-        {/* 6. Formations */}
-        {/* <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">Formations</h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="card p-5 space-y-2">
-              <h3 className="text-base font-semibold">
-                Certification en Analyse de Performance Digital
-              </h3>
-              <p className="text-sm text-white/60">
-                2024–2025 · ISEPAT de Diamniadio
-              </p>
-            </div>
-            <div className="card p-5 space-y-2">
-              <h3 className="text-base font-semibold">
-                Attestation en Intelligence Artificielle
-              </h3>
-              <p className="text-sm text-white/60">Sonatel Academy</p>
-            </div>
-          </div>
-        </section> */}
-
-        {/* Ma méthode de travail (bénéfices client) */}
-        {/* <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">
-            Ma méthode de travail
-          </h2>
-          <ul className="grid gap-4 sm:grid-cols-2 text-base text-white/80">
-            <li className="card p-5 flex items-start gap-3">
-              <span className="text-accent-soft font-bold">1.</span>
-              <span>
-                <strong className="text-white/90">
-                  Compréhension profonde de votre besoin
-                </strong>{" "}
-                — on clarifie objectifs, cible et livrables.
-              </span>
-            </li>
-            <li className="card p-5 flex items-start gap-3">
-              <span className="text-accent-soft font-bold">2.</span>
-              <span>
-                <strong className="text-white/90">
-                  Proposition de solutions adaptées
-                </strong>{" "}
-                — recommandations claires et chiffrées.
-              </span>
-            </li>
-            <li className="card p-5 flex items-start gap-3">
-              <span className="text-accent-soft font-bold">3.</span>
-              <span>
-                <strong className="text-white/90">
-                  Développement structuré et transparent
-                </strong>{" "}
-                — vous restez informé à chaque étape.
-              </span>
-            </li>
-            <li className="card p-5 flex items-start gap-3">
-              <span className="text-accent-soft font-bold">4.</span>
-              <span>
-                <strong className="text-white/90">
-                  Livraison dans les délais
-                </strong>{" "}
-                — engagement sur les dates convenues.
-              </span>
-            </li>
-            <li className="card p-5 flex items-start gap-3 sm:col-span-2">
-              <span className="text-accent-soft font-bold">5.</span>
-              <span>
-                <strong className="text-white/90">
-                  Accompagnement après mise en ligne
-                </strong>{" "}
-                — support pour les ajustements.
-              </span>
-            </li>
-          </ul>
-        </section> */}
-
-        {/* Témoignages */}
-        <section className="space-y-6">
-          <h2 className="font-display text-xl font-semibold">Témoignages</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <blockquote className="card p-6 border-l-4 border-accent">
-              <p className="text-base text-white/80 italic leading-relaxed">
-                &ldquo;Une collaboration professionnelle et sécurisante. Moussa
-                livre des projets de qualité dans les délais convenus. Nous nous
-                sentons en totale confiance pour lui confier nos développements.
-                Un partenaire fiable sur lequel on peut compter.&rdquo;
-              </p>
-              <footer className="mt-3 text-sm text-white/50">
-                — Babacar Sane, CEO{" "}
-                <a
-                  href="https://www.optimaia.sn/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent-soft hover:text-accent transition underline"
-                >
-                  Optimaia
-                </a>
-              </footer>
-            </blockquote>
-            <blockquote className="card p-6 border-l-4 border-accent">
-              <p className="text-base text-white/80 italic leading-relaxed">
-                &ldquo;Rigueur, transparence et maîtrise technique : Moussa est
-                quelqu'un de discipliné, passionné et qui inspire confiance dès
-                les premiers échanges. Notre collaboration nous a rassurés sur
-                la sécurité et la pérennité de nos solutions. Je le recommande
-                sans réserve.&rdquo;
-              </p>
-              <footer className="mt-3 text-sm text-white/50">
-                — Issa Bathily, CEO{" "}
-                <a
-                  href="https://bigitalis.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent-soft hover:text-accent transition underline"
-                >
-                  Bigitalis
-                </a>
-              </footer>
-            </blockquote>
-            <blockquote className="card p-6 border-l-4 border-accent">
-              <p className="text-base text-white/80 italic leading-relaxed">
-                &ldquo;Moussa a effectué son stage au sein de notre entreprise
-                avec sérieux. Il a participé aux activités de développement web
-                de nos projets et a fait preuve d&apos;un bon esprit
-                d&apos;équipe tout au long de son stage.&rdquo;
-              </p>
-              <footer className="mt-3 text-sm text-white/50">
-                — Amadou Bamba CISS, Directeur Général d&apos;
-                {/* <a href="https://vc4a.com/ventures/ataaba-entreprise/?lang=fr" target="_blank" rel="noopener noreferrer" className="text-accent-soft hover:text-accent transition underline">
-                  ATAABA Entreprise
-                </a> */}
-              </footer>
-            </blockquote>
-          </div>
-        </section>
-
-        {/* CTA puissant */}
-        <div className="border-2 border-accent/30 rounded-2xl p-8 bg-white/[0.02] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <p className="text-xl font-semibold text-white">
-              Parlons de votre projet
-            </p>
-            <p className="text-base text-white/80">
-              Discutons de vos besoins. Obtenez un devis gratuitement.
-            </p>
-            <p className="text-sm text-white/60">
-              Basé à Dakar (Diamniadio), je travaille avec des clients au
-              Sénégal et à l&apos;international.
-            </p>
-          </div>
-          <Link href="/contact" className="btn-primary shrink-0">
-            {CTA_PRIMARY_LABEL}
-          </Link>
         </div>
-      </div>
-    </div>
+      </header>
+
+      {/* 2. Mon histoire */}
+      <section className="section">
+        <div className="container-page max-w-3xl space-y-6">
+          <Reveal>
+            <h2 className="section-title">Mon histoire</h2>
+          </Reveal>
+          <Reveal className="space-y-5 text-lg text-slate-700 leading-relaxed">
+            <p>
+              Je m&apos;appelle Moussa, je suis technicien supérieur en analyse de
+              performance digitale et je vis à Dakar. Passionné par le code,
+              l&apos;intelligence artificielle et les données, je n&apos;ai
+              qu&apos;une idée : mettre la technologie au service des
+              entreprises d&apos;ici.
+            </p>
+            <p>
+              Aujourd&apos;hui, je conçois des sites, des applications mobiles,
+              des automatisations et des outils d&apos;intelligence
+              artificielle pour les PME, les commerçants et les entrepreneurs.
+              Mon principe : partir de votre problème concret, pas de la
+              technologie.
+            </p>
+            <p>
+              Je travaille avec un petit nombre de clients à la fois. C&apos;est
+              ce qui me permet de livrer dans les délais et de rester
+              disponible après la mise en ligne.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 3. Chiffres clés */}
+      <section className="pb-12 sm:pb-16 md:pb-20" aria-label="Chiffres clés">
+        <div className="container-page max-w-4xl">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {keyFigures.map((figure, i) => (
+              <Reveal key={figure.label} delay={i * 100}>
+                <div className="card p-6 text-center">
+                  <p className="font-display text-4xl font-extrabold text-accent">
+                    <CountUp end={figure.value} prefix={figure.prefix} suffix={figure.suffix} />
+                  </p>
+                  <p className="mt-1 text-slate-600">{figure.label}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Parcours + 5. Formations */}
+      <section className="section bg-white border-y border-slate-200">
+        <div className="container-page grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+          <div className="space-y-8">
+            <Reveal>
+              <h2 className="section-title">Parcours</h2>
+            </Reveal>
+            <ol className="relative space-y-8 border-l-2 border-slate-200 pl-8">
+              {timeline.map((item) => (
+                <li key={item.title} className="relative">
+                  <span className="absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-cta ring-4 ring-white" aria-hidden />
+                  <Reveal className="space-y-2">
+                    <p className="text-sm font-semibold text-cta-dark">{item.period}</p>
+                    <h3 className="font-display text-lg font-bold text-slate-900">{item.title}</h3>
+                    <p className="text-slate-600 leading-relaxed">{item.text}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="space-y-8">
+            <Reveal>
+              <h2 className="section-title">Formations</h2>
+            </Reveal>
+            <ul className="space-y-4">
+              {trainings.map((training) => (
+                <li key={training.title}>
+                  <Reveal>
+                    <div className="flex gap-4 rounded-2xl border border-slate-200 bg-background p-5">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                        <Icon name="graduation" />
+                      </span>
+                      <div>
+                        <h3 className="font-semibold text-slate-900">{training.title}</h3>
+                        <p className="text-sm text-slate-500">
+                          {training.school}
+                          {training.period && ` · ${training.period}`}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Compétences */}
+      <section className="section">
+        <div className="container-page space-y-10">
+          <Reveal>
+            <h2 className="section-title">Compétences</h2>
+          </Reveal>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {skillGroups.map((group, i) => (
+              <Reveal key={group.title} delay={i * 80} className="h-full">
+                <div className="card card-hover h-full p-6 space-y-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-white">
+                    <Icon name={group.icon} />
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-slate-900">{group.title}</h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <li key={skill} className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Mes valeurs */}
+      <section className="section bg-white border-y border-slate-200">
+        <div className="container-page space-y-10">
+          <Reveal>
+            <h2 className="section-title">Mes valeurs</h2>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-3">
+            {values.map((value, i) => (
+              <Reveal key={value.title} delay={i * 100} className="h-full">
+                <div className="h-full rounded-2xl border border-slate-200 bg-background p-6 sm:p-8 space-y-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/25 text-accent">
+                    <Icon name={value.icon} />
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-slate-900">{value.title}</h3>
+                  <p className="text-slate-600 leading-relaxed">{value.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner
+        title="Parlons de votre projet"
+        text="Je vous réponds sous 24 h avec une proposition claire, sans engagement."
+      >
+        <Link href="/contact" className="btn-primary">
+          {CTA.discuss}
+        </Link>
+        <a
+          href={whatsappLink(WHATSAPP_MESSAGES.home)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost-light"
+        >
+          {CTA.whatsapp}
+        </a>
+      </CtaBanner>
+    </>
   );
 }

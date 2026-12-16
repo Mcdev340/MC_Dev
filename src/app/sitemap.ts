@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllProjectSlugs } from "@/data/projects";
+import { getVisibleProjects } from "@/data/projects";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
 
@@ -12,10 +12,12 @@ const staticPages = [
   "/processus",
   "/faq",
   "/contact",
+  "/mentions-legales",
+  "/politique-de-confidentialite",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectSlugs = getAllProjectSlugs();
+  const projectSlugs = getVisibleProjects().map((p) => p.slug);
   const projectUrls = projectSlugs.map((slug) => ({
     url: `${SITE_URL}/portfolio/${slug}`,
     lastModified: new Date(),

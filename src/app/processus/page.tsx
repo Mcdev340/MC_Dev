@@ -1,205 +1,110 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CTA_PRIMARY_LABEL } from "@/lib/constants";
-
+import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
+import { processCommitments, processSteps } from "@/data/process";
+import { Icon } from "@/components/ui/Icon";
+import { Reveal } from "@/components/ui/Reveal";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { CtaBanner } from "@/components/ui/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Processus – Méthodologie professionnelle",
+  title: "Processus – Comment nous allons travailler ensemble",
   description:
-    "Une méthodologie en 7 étapes : cadrage stratégique, architecture UX, design UI, développement, tests, mise en ligne et suivi. Transparence et résultats.",
+    "7 étapes claires, de l'échange découverte au suivi : vous validez chaque étape, un point chaque semaine sur WhatsApp, 30 jours de corrections offertes.",
 };
-
-const steps = [
-  {
-    id: 1,
-    title: "Cadrage stratégique",
-    objective: "comprendre avant de construire.",
-    content:
-      "Nous analysons ensemble votre activité, vos objectifs, votre positionnement et les attentes de vos utilisateurs afin de définir le rôle exact de votre site dans votre stratégie.",
-    // items: [
-    //   "Analyse de vos besoins",
-    //   "Identification de votre cible",
-    //   "Définition des fonctionnalités clés",
-    //   "Priorisation des objectifs",
-    // ],
-    result: "un cahier des charges clair et une vision parfaitement alignée.",
-  },
-  {
-    id: 2,
-    title: "Architecture & Expérience Utilisateur",
-    objective:
-      "créer un parcours fluide qui transforme vos visiteurs en clients.",
-    content:
-      "Je structure les pages et les parcours utilisateurs pour offrir une navigation intuitive et réduire toute friction.",
-    // items: [
-    //   "Organisation intelligente des pages",
-    //   "Hiérarchisation des contenus",
-    //   "Parcours orientés conversion",
-    //   "Logique UX moderne",
-    // ],
-    result: "une expérience simple, efficace et pensée pour l'action.",
-  },
-  {
-    id: 3,
-    title: "Design d'Interface (UI)",
-    objective: "valoriser votre image avec un rendu professionnel.",
-    content:
-      "Votre identité visuelle est traduite dans une interface élégante, moderne et cohérente avec votre positionnement.",
-    // items: [
-    //   "Design épuré et actuel",
-    //   "Respect de votre charte graphique",
-    //   "Interfaces adaptées mobile et desktop",
-    //   "Approche inspirée des standards startup / SaaS",
-    // ],
-    result: "un site premium qui renforce immédiatement votre crédibilité.",
-  },
-  {
-    id: 4,
-    title: "Développement",
-    objective: "transformer le design en un site rapide, fiable et évolutif.",
-    content:
-      "Le développement est réalisé avec des technologies modernes garantissant performance et maintenabilité.",
-    // items: [
-    //   "Intégration avec Next.js et Tailwind",
-    //   "Code propre et structuré",
-    //   "Optimisation des performances",
-    //   "Animations légères et professionnelles",
-    //   "Mise en place des appels à l'action (CTA)",
-    // ],
-    result: "un site rapide, responsive et prêt pour la production.",
-  },
-  {
-    id: 5,
-    title: "Tests & Validation",
-    objective: "éliminer les risques avant le lancement.",
-    content:
-      "Chaque fonctionnalité est testée pour garantir une expérience sans faille.",
-    // items: [
-    //   "Tests multi-écrans (mobile, tablette, desktop)",
-    //   "Vérification des formulaires et intégrations",
-    //   "Contrôle des performances",
-    //   "Tests d'accessibilité",
-    //   "Correction des anomalies",
-    // ],
-    result: "un site fiable et prêt à accueillir vos premiers utilisateurs.",
-  },
-  {
-    id: 6,
-    title: "Mise en ligne sécurisée",
-    objective: "lancer votre site dans les meilleures conditions.",
-    content:
-      "Je prends en charge le déploiement technique ainsi que les configurations essentielles pour assurer sécurité et stabilité.",
-    // items: [
-    //   "Déploiement sur infrastructure moderne (Vercel)",
-    //   "Configuration du nom de domaine",
-    //   "Activation du HTTPS",
-    //   "Mise en place des outils de suivi (analytics, tracking)",
-    // ],
-    result: "votre site est en ligne, sécurisé et opérationnel.",
-  },
-  {
-    id: 7,
-    title: "Suivi & Optimisation",
-    objective: "accompagner votre croissance après le lancement.",
-    content:
-      "Le lancement n'est que le début. Je reste disponible pour ajuster, améliorer et faire évoluer votre site selon vos retours et vos besoins.",
-    // items: [
-    //   "Corrections rapides si nécessaire",
-    //   "Ajustements UX/UI",
-    //   "Conseils d'amélioration",
-    //   "Possibilités d'évolution",
-    // ],
-    result: "un site qui continue de performer dans le temps.",
-  },
-];
-
-const transparencyItems = [
-  "Visibilité sur chaque étape",
-  "Délais maîtrisés",
-  "Communication fluide",
-  "Aucune mauvaise surprise",
-];
 
 export default function ProcessusPage() {
   return (
-    <div className="pt-6 md:pt-8 pb-12 md:pb-16">
-      <div className="container-page space-y-16 md:space-y-20">
-        {/* Hero */}
-        <header className="space-y-6 max-w-3xl">
-          <div className="mb-2 w-full max-w-[360px] opacity-90">
+    <>
+      <PageHeader
+        eyebrow="Processus"
+        title="Vous savez toujours où on en est."
+        lead="Un projet bien mené, c'est un projet où vous savez toujours où on en est. Voici exactement comment nous allons travailler ensemble."
+      />
 
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-white tracking-tight">
-            Une méthodologie professionnelle pour sécuriser votre projet.
-          </h1>
-          <p className="text-lg text-white/80 leading-relaxed">
-            Créer un site performant ne relève pas du hasard. Chaque étape est
-            pensée pour apporter de la clarté, limiter les risques et vous
-            offrir une visibilité totale sur l&apos;avancement du projet.
-          </p>
-          <p className="text-base text-white/90 font-medium border-l-4 border-accent pl-5">
-            Mon engagement : un accompagnement structuré, transparent et orienté
-            résultats.
-          </p>
-        </header>
+      <section className="section" aria-labelledby="etapes-title">
+        <h2 id="etapes-title" className="sr-only">
+          Les 7 étapes
+        </h2>
+        <div className="container-page max-w-5xl">
+          <ol className="relative space-y-6 before:absolute before:left-5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200 sm:before:left-6">
+            {processSteps.map((step) => (
+              <li key={step.id} className="relative pl-14 sm:pl-20">
+                <span className="absolute left-0 top-5 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-cta font-display text-lg font-bold text-white ring-4 ring-background">
+                  {step.id}
+                </span>
+                <Reveal>
+                  <article className="card p-6 sm:p-7 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-display text-xl font-bold text-slate-900">
+                        {step.title}
+                      </h3>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/5 px-3 py-1 text-sm font-medium text-accent">
+                        <Icon name="clock" className="h-4 w-4" />
+                        {step.duration}
+                      </span>
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">{step.what}</p>
+                    <dl className="grid gap-4 sm:grid-cols-2 border-t border-slate-100 pt-4">
+                      <div>
+                        <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                          Ce que vous fournissez
+                        </dt>
+                        <dd className="mt-1 text-slate-700">{step.clientProvides}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                          Ce que je livre
+                        </dt>
+                        <dd className="mt-1 font-medium text-slate-900">{step.iDeliver}</dd>
+                      </div>
+                    </dl>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        {/* 7 étapes */}
-        <ol className="grid gap-10 md:gap-12 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {steps.map((step) => (
-            <li key={step.id} className="card p-6 sm:p-8 space-y-5">
-              <p className="text-sm font-semibold text-accent-soft uppercase tracking-wide">
-                Étape {step.id.toString().padStart(2, "0")} — {step.title}
-              </p>
-              <p className="text-base font-medium text-white/90">
-                <strong>Objectif :</strong> {step.objective}
-              </p>
-              <p className="text-base text-white/70 leading-relaxed">
-                {step.content}
-              </p>
-              <p className="text-base text-accent-soft font-medium">
-                <strong>Résultat :</strong> {step.result}
-              </p>
-            </li>
-          ))}
-        </ol>
-
-        {/* Une collaboration basée sur la transparence */}
-        <section className="space-y-6" aria-labelledby="transparence-title">
-          <h2
-            id="transparence-title"
-            className="font-display text-2xl sm:text-3xl font-semibold text-white"
-          >
-            Une collaboration basée sur la transparence
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 text-base text-white/85">
-            {transparencyItems.map((item) => (
-              <li key={item} className="flex items-center gap-3">
-                <span className="text-accent-soft">✔️</span>
-                <span>{item}</span>
+      <section className="section bg-white border-y border-slate-200" aria-labelledby="engagements-title">
+        <div className="container-page max-w-5xl space-y-8">
+          <Reveal>
+            <h2 id="engagements-title" className="section-title">
+              Mes engagements
+            </h2>
+          </Reveal>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {processCommitments.map((item, i) => (
+              <li key={item}>
+                <Reveal delay={i * 80} className="h-full">
+                  <div className="h-full flex gap-3 rounded-2xl border border-slate-200 bg-background p-5 text-slate-800 font-medium leading-relaxed">
+                    <Icon name="shield" className="h-6 w-6 shrink-0 text-success" />
+                    {item}
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>
-        </section>
-
-        {/* CTA */}
-        <div
-          className="border-2 border-accent/30 rounded-2xl p-8 bg-white/[0.02] flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-          aria-label="Appel à l'action"
-        >
-          <div className="space-y-2">
-            <p className="text-xl font-semibold text-white">
-              Prêt à concrétiser votre projet ?
-            </p>
-            <p className="text-base text-white/80">
-              Discutons de vos besoins et construisons une solution adaptée à
-              vos objectifs.
-            </p>
-          </div>
-          <Link href="/contact" className="btn-primary shrink-0">
-            {CTA_PRIMARY_LABEL}
-          </Link>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <CtaBanner
+        title="On commence par l'échange découverte ?"
+        text="30 minutes pour comprendre votre activité et vos objectifs. C'est gratuit et sans engagement."
+      >
+        <Link href="/contact" className="btn-primary">
+          {CTA.discuss}
+        </Link>
+        <a
+          href={whatsappLink(WHATSAPP_MESSAGES.home)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost-light"
+        >
+          {CTA.whatsapp}
+        </a>
+      </CtaBanner>
+    </>
   );
 }
