@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { NAV_ITEMS } from "./navigation";
 import { MobileMenu } from "./MobileMenu";
+import { Wordmark } from "./Wordmark";
 
 export function Header() {
   return (
@@ -26,14 +27,7 @@ export function Header() {
               sizes="48px"
             />
           </span>
-          <span className="flex flex-col leading-tight min-w-0">
-            <span className="font-display text-base font-bold text-accent truncate">
-              MC Dev
-            </span>
-            <span className="text-xs text-slate-500 hidden sm:block truncate">
-              Web, mobile &amp; IA à Dakar
-            </span>
-          </span>
+          <Wordmark withTagline />
         </Link>
 
         <nav

@@ -11,6 +11,7 @@ import {
 import { Icon } from "@/components/ui/Icon";
 import { services } from "@/data/services";
 import { NAV_ITEMS } from "./navigation";
+import { Wordmark } from "./Wordmark";
 
 const LINK_CLASS = "hover:text-accent transition";
 
@@ -34,7 +35,7 @@ export function Footer() {
                   sizes="48px"
                 />
               </span>
-              <span className="font-display text-lg font-bold text-accent">MC Dev</span>
+              <Wordmark withTagline size="lg" />
             </Link>
             <p>
               Des outils numériques simples qui font gagner du temps et des

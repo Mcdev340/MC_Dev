@@ -26,9 +26,6 @@ const filterClass = (active: boolean) =>
 export function PortfolioGrid({ projects, initialFilter }: PortfolioGridProps) {
   const [filter, setFilter] = useState<Filter>(initialFilter ?? "Tous");
 
-  const usedCategories = visibleCategories.filter((cat) =>
-    projects.some((p) => p.category === cat),
-  );
   const filtered =
     filter === "Tous" ? projects : projects.filter((p) => p.category === filter);
 
@@ -40,7 +37,7 @@ export function PortfolioGrid({ projects, initialFilter }: PortfolioGridProps) {
         role="group"
         aria-label="Filtrer les réalisations"
       >
-        {(["Tous", ...usedCategories] as Filter[]).map((cat) => (
+        {(["Tous", ...visibleCategories] as Filter[]).map((cat) => (
           <button
             key={cat}
             type="button"

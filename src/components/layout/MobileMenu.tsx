@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
 import type { NavItem } from "./navigation";
+import { Wordmark } from "./Wordmark";
 
 const DESKTOP_BREAKPOINT_PX = 1024;
 
@@ -79,7 +80,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
           }`}
         >
           <div className="flex items-center justify-between px-5 py-3 border-b border-slate-200 pt-[max(0.75rem,env(safe-area-inset-top))]">
-            <span className="font-display text-base font-bold text-accent">MC Dev</span>
+            <Wordmark />
             <button
               type="button"
               onClick={close}
