@@ -43,10 +43,41 @@ const config: Config = {
         "wa-pulse": {
           "0%, 80%, 100%": { boxShadow: "0 0 0 0 rgba(37,211,102,0.5)" },
           "90%": { boxShadow: "0 0 0 14px rgba(37,211,102,0)" }
+        },
+        /* Apparition en montant (textes et boutons du haut de page) */
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "none" }
+        },
+        /* Arrivée de la photo par la droite */
+        "slide-in-right": {
+          "0%": { opacity: "0", transform: "translateX(48px) scale(0.96)" },
+          "100%": { opacity: "1", transform: "none" }
+        },
+        /* Apparition des petites cartes autour de la photo */
+        "pop-in": {
+          "0%": { opacity: "0", transform: "scale(0.8)" },
+          "70%": { opacity: "1", transform: "scale(1.04)" },
+          "100%": { opacity: "1", transform: "none" }
+        },
+        /* Flottement léger et continu */
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" }
+        },
+        /* Halo lumineux qui respire derrière la photo */
+        glow: {
+          "0%, 100%": { opacity: "0.45", transform: "scale(1)" },
+          "50%": { opacity: "0.8", transform: "scale(1.08)" }
         }
       },
       animation: {
-        "wa-pulse": "wa-pulse 4s ease-out infinite"
+        "wa-pulse": "wa-pulse 4s ease-out infinite",
+        "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "slide-in-right": "slide-in-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "pop-in": "pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both",
+        float: "float 5s ease-in-out infinite",
+        glow: "glow 6s ease-in-out infinite"
       }
     }
   },

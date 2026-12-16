@@ -26,7 +26,12 @@ export type IconName =
   | "trending-up"
   | "external"
   | "linkedin"
-  | "facebook";
+  | "facebook"
+  | "home"
+  | "user"
+  | "help-circle"
+  | "panel-left"
+  | "panel-left-open";
 
 const PATHS: Record<IconName, ReactNode> = {
   monitor: (
@@ -143,6 +148,36 @@ const PATHS: Record<IconName, ReactNode> = {
     </>
   ),
   facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+  home: (
+    <>
+      <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="M9 22V12h6v10" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
+  "help-circle": (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" />
+    </>
+  ),
+  "panel-left": (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M9 3v18M16 15l-3-3 3-3" />
+    </>
+  ),
+  "panel-left-open": (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M9 3v18M13 9l3 3-3 3" />
+    </>
+  ),
 };
 
 type IconProps = {

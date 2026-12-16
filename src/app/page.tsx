@@ -47,25 +47,31 @@ export default function HomePage() {
     <>
       {/* 1. Haut de page */}
       <section className="hero-gradient text-white overflow-hidden">
-        <div className="container-page grid gap-10 lg:grid-cols-[1.25fr_1fr] items-center py-14 sm:py-20 lg:py-24">
+        {/* Texte à gauche (prend toute la place restante), photo à largeur fixe
+            à droite : plus de grand vide entre les deux sur ordinateur. */}
+        <div className="container-page grid gap-10 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_440px] items-center py-14 sm:py-20 lg:py-24">
           <div className="space-y-6 min-w-0">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-blue-50 ring-1 ring-white/20">
-              <span className="h-2 w-2 rounded-full bg-gold" aria-hidden />
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-blue-50 ring-1 ring-white/20 motion-safe:animate-fade-up">
+              <span className="relative flex h-2 w-2" aria-hidden>
+                <span className="absolute inline-flex h-full w-full rounded-full bg-gold opacity-75 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+              </span>
               Sites web · Applications mobiles · IA
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">
-              Votre business mérite d&apos;être vu, trouvé et choisi.
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight motion-safe:animate-fade-up motion-safe:[animation-delay:120ms]">
+              Votre business mérite d&apos;être{" "}
+              <span className="text-gold">vu, trouvé et choisi.</span>
             </h1>
-            <p className="text-lg sm:text-xl text-blue-100 leading-relaxed max-w-2xl">
+            <p className="text-lg sm:text-xl text-blue-100 leading-relaxed max-w-2xl motion-safe:animate-fade-up motion-safe:[animation-delay:240ms]">
               Sites web, applications mobiles, automatisation et intelligence
               artificielle : j&apos;aide les entreprises, commerçants et
               entrepreneurs du Sénégal à gagner du temps et des clients grâce
               au numérique.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Link href="/contact" className="btn-primary">
+            <div className="flex flex-col sm:flex-row gap-3 pt-2 motion-safe:animate-fade-up motion-safe:[animation-delay:360ms]">
+              <Link href="/contact" className="btn-primary group">
                 {CTA.discuss}
-                <Icon name="arrow-right" className="h-5 w-5" />
+                <Icon name="arrow-right" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link href="/portfolio" className="btn-ghost-light">
                 {CTA.work}
@@ -73,28 +79,37 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/20 shadow-2xl">
+          <div className="relative mx-auto w-full max-w-sm lg:max-w-none motion-safe:animate-slide-in-right motion-safe:[animation-delay:200ms]">
+            {/* Halo lumineux derrière la photo */}
+            <div
+              className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-tr from-gold/40 via-blue-300/30 to-transparent blur-3xl motion-safe:animate-glow"
+              aria-hidden
+            />
+            <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/20 shadow-2xl">
               <Image
                 src="/profile.png"
                 alt="Moussa Kathieuness Corréa, fondateur de MC Dev"
                 fill
                 priority
-                className="object-cover object-top"
-                sizes="(max-width: 1024px) 384px, 40vw"
+                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                sizes="(max-width: 1024px) 384px, 440px"
               />
             </div>
-            <div className="absolute -left-3 sm:-left-6 bottom-8 rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-lift">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <Icon name="clock" className="h-5 w-5 text-success" />
-                Réponse sous 24 h
-              </p>
+            <div className="absolute -left-3 sm:-left-6 bottom-8 motion-safe:animate-pop-in motion-safe:[animation-delay:800ms]">
+              <div className="rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-lift motion-safe:animate-float">
+                <p className="flex items-center gap-2 text-sm font-semibold">
+                  <Icon name="clock" className="h-5 w-5 text-success" />
+                  Réponse sous 24 h
+                </p>
+              </div>
             </div>
-            <div className="absolute -right-2 sm:-right-4 top-8 rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-lift">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <Icon name="shield" className="h-5 w-5 text-accent" />
-                Tout vous appartient
-              </p>
+            <div className="absolute -right-2 sm:-right-4 top-8 motion-safe:animate-pop-in motion-safe:[animation-delay:1000ms]">
+              <div className="rounded-2xl bg-white px-4 py-3 text-slate-900 shadow-lift motion-safe:animate-float motion-safe:[animation-delay:-2.5s]">
+                <p className="flex items-center gap-2 text-sm font-semibold">
+                  <Icon name="shield" className="h-5 w-5 text-accent" />
+                  Tout vous appartient
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -103,8 +118,12 @@ export default function HomePage() {
       {/* 2. Bandeau de confiance */}
       <section aria-label="Engagements" className="border-b border-slate-200 bg-white">
         <ul className="container-page grid grid-cols-2 lg:grid-cols-4 gap-4 py-6">
-          {trustItems.map((item) => (
-            <li key={item.label} className="flex items-center gap-3 text-sm sm:text-base font-medium text-slate-800">
+          {trustItems.map((item, i) => (
+            <li
+              key={item.label}
+              className="flex items-center gap-3 text-sm sm:text-base font-medium text-slate-800 motion-safe:animate-fade-up"
+              style={{ animationDelay: `${500 + i * 100}ms` }}
+            >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/20 text-accent">
                 <Icon name={item.icon} className="h-5 w-5" />
               </span>
