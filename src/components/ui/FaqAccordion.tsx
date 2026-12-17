@@ -6,7 +6,7 @@ import type { FaqItem } from "@/data/faq";
  */
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   return (
-    <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+    <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-surface">
       {items.map((item) => (
         <details key={item.id} className="group p-5 sm:p-6">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">

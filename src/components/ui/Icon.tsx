@@ -31,7 +31,10 @@ export type IconName =
   | "user"
   | "help-circle"
   | "panel-left"
-  | "panel-left-open";
+  | "panel-left-open"
+  | "sun"
+  | "moon"
+  | "globe";
 
 const PATHS: Record<IconName, ReactNode> = {
   monitor: (
@@ -176,6 +179,19 @@ const PATHS: Record<IconName, ReactNode> = {
     <>
       <rect x="3" y="3" width="18" height="18" rx="2" />
       <path d="M9 3v18M13 9l3 3-3 3" />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </>
+  ),
+  moon: <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />,
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
     </>
   ),
 };

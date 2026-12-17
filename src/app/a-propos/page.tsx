@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
-import { processSteps } from "@/data/process";
+import { getCta, getWhatsappMessages, whatsappLink } from "@/lib/constants";
+import { getProcessSteps } from "@/data/process";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { getT } from "@/lib/i18n-server";
+import type { Lang, Translator } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "À propos – Moussa Kathieuness Corréa, fondateur de MC Dev",
-  description:
-    "Développeur web et mobile, spécialiste IA et automatisation à Dakar. Mon principe : partir de votre problème concret, pas de la technologie.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return {
+    title: t(
+      "À propos – Moussa Kathieuness Corréa, fondateur de MC Dev",
+      "About – Moussa Kathieuness Corréa, founder of MC Dev",
+    ),
+    description: t(
+      "Développeur web et mobile, spécialiste IA et automatisation à Dakar. Mon principe : partir de votre problème concret, pas de la technologie.",
+      "Web and mobile developer, AI and automation specialist in Dakar. My principle: start from your real problem, not from the technology.",
+    ),
+  };
+}
 
 type TimelineItem = {
   period: string;
@@ -23,41 +33,6 @@ type TimelineItem = {
   current?: boolean;
 };
 
-const timeline: TimelineItem[] = [
-  {
-    period: "Aujourd'hui",
-    role: "Développeur freelance",
-    company: "ATAABA",
-    current: true,
-    text: "Conception d'applications métiers sur mesure pour des entreprises : analyse des besoins, développement front-end et back-end, automatisation, intelligence artificielle et tableaux de bord.",
-  },
-  {
-    period: "2025 · 3 mois",
-    role: "Stage développeur full-stack",
-    company: "Kanate",
-    text: "Participation au développement d'une plateforme éducative avec React et Django : intégration front-end et back-end, conception d'API et de la base de données.",
-  },
-  {
-    period: "Stage en ligne · 2 mois",
-    role: "Stage développeur full-stack",
-    company: "ATAABA",
-    text: "Développement d'un logiciel comptable avec automatisation et IA : authentification sécurisée, tableaux de bord et graphiques.",
-  },
-];
-
-const trainings = [
-  {
-    title: "Certification en Analyse de Performance Digitale",
-    school: "ISEPAT de Diamniadio",
-    period: "2024 – 2025",
-  },
-  {
-    title: "Attestation en Intelligence Artificielle",
-    school: "Sonatel Academy",
-    period: "",
-  },
-];
-
 type SkillGroup = {
   icon: IconName;
   title: string;
@@ -66,67 +41,133 @@ type SkillGroup = {
   href?: string;
 };
 
-const skillGroups: SkillGroup[] = [
-  {
-    icon: "monitor",
-    title: "Web",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Django", "Django REST Framework"],
-    href: "/services#web",
-  },
-  {
-    icon: "smartphone",
-    title: "Mobile",
-    skills: ["Applications installables (PWA)", "Paiement Wave et Orange Money"],
-    href: "/services#mobile",
-  },
-  {
-    icon: "bot",
-    title: "IA et automatisation",
-    skills: ["Agents IA", "Chatbots WhatsApp", "n8n"],
-    href: "/services#ia",
-  },
-  {
-    icon: "wrench",
-    title: "Outils",
-    skills: ["Python", "PostgreSQL", "Git", "Vercel"],
-  },
-];
+/** Tous les contenus de la page, dans la langue demandée. */
+function getContent(lang: Lang, t: Translator) {
+  const timeline: TimelineItem[] = [
+    {
+      period: t("Aujourd'hui", "Today"),
+      role: t("Développeur freelance", "Freelance developer"),
+      company: "ATAABA",
+      current: true,
+      text: t(
+        "Conception d'applications métiers sur mesure pour des entreprises : analyse des besoins, développement front-end et back-end, automatisation, intelligence artificielle et tableaux de bord.",
+        "Building custom business applications for companies: needs analysis, front-end and back-end development, automation, artificial intelligence and dashboards.",
+      ),
+    },
+    {
+      period: t("2025 · 3 mois", "2025 · 3 months"),
+      role: t("Stage développeur full-stack", "Full-stack developer internship"),
+      company: "Kanate",
+      text: t(
+        "Participation au développement d'une plateforme éducative avec React et Django : intégration front-end et back-end, conception d'API et de la base de données.",
+        "Helped build an educational platform with React and Django: front-end and back-end integration, API and database design.",
+      ),
+    },
+    {
+      period: t("Stage en ligne · 2 mois", "Remote internship · 2 months"),
+      role: t("Stage développeur full-stack", "Full-stack developer internship"),
+      company: "ATAABA",
+      text: t(
+        "Développement d'un logiciel comptable avec automatisation et IA : authentification sécurisée, tableaux de bord et graphiques.",
+        "Built accounting software with automation and AI: secure authentication, dashboards and charts.",
+      ),
+    },
+  ];
 
-const technologyCount = skillGroups
-  .flatMap((group) => group.skills)
-  .filter((skill) => !skill.startsWith("Paiement")).length;
+  const trainings = [
+    {
+      title: t(
+        "Certification en Analyse de Performance Digitale",
+        "Certificate in Digital Performance Analysis",
+      ),
+      school: "ISEPAT de Diamniadio",
+      period: "2024 – 2025",
+    },
+    {
+      title: t("Attestation en Intelligence Artificielle", "Certificate in Artificial Intelligence"),
+      school: "Sonatel Academy",
+      period: "",
+    },
+  ];
 
-const keyFigures = [
-  { value: 10, prefix: "+", label: "projets réalisés" },
-  { value: 3, suffix: " ans", label: "d'expérience" },
-  { value: technologyCount, label: "technologies maîtrisées" },
-];
+  const paymentSkill = t("Paiement Wave et Orange Money", "Wave and Orange Money payments");
 
-const values: { icon: IconName; title: string; text: string; practice: string }[] = [
-  {
-    icon: "eye",
-    title: "Clarté",
-    text: "Un devis lisible, des étapes connues d'avance.",
-    practice: `Devis détaillé et gratuit sous 48 h, puis ${processSteps.length} étapes que vous validez une à une.`,
-  },
-  {
-    icon: "check-circle",
-    title: "Fiabilité",
-    text: "Je livre ce que je promets, et je reste joignable.",
-    practice:
-      "Un point d'avancement chaque semaine sur WhatsApp, et 30 jours de corrections gratuites après la mise en ligne.",
-  },
-  {
-    icon: "shield",
-    title: "Transparence",
-    text: "Votre site et vos données vous appartiennent.",
-    practice: "À la livraison, tout vous est remis : accès, code et nom de domaine.",
-  },
-];
+  const skillGroups: SkillGroup[] = [
+    {
+      icon: "monitor",
+      title: "Web",
+      skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Django", "Django REST Framework"],
+      href: "/services#web",
+    },
+    {
+      icon: "smartphone",
+      title: "Mobile",
+      skills: [t("Applications installables (PWA)", "Installable apps (PWA)"), paymentSkill],
+      href: "/services#mobile",
+    },
+    {
+      icon: "bot",
+      title: t("IA et automatisation", "AI and automation"),
+      skills: [t("Agents IA", "AI agents"), t("Chatbots WhatsApp", "WhatsApp chatbots"), "n8n"],
+      href: "/services#ia",
+    },
+    {
+      icon: "wrench",
+      title: t("Outils", "Tools"),
+      skills: ["Python", "PostgreSQL", "Git", "Vercel"],
+    },
+  ];
+
+  const technologyCount = skillGroups
+    .flatMap((group) => group.skills)
+    .filter((skill) => skill !== paymentSkill).length;
+
+  const keyFigures = [
+    { value: 10, prefix: "+", label: t("projets réalisés", "projects delivered") },
+    { value: 3, suffix: t(" ans", " years"), label: t("d'expérience", "of experience") },
+    { value: technologyCount, label: t("technologies maîtrisées", "technologies mastered") },
+  ];
+
+  const stepCount = getProcessSteps(lang).length;
+
+  const values: { icon: IconName; title: string; text: string; practice: string }[] = [
+    {
+      icon: "eye",
+      title: t("Clarté", "Clarity"),
+      text: t("Un devis lisible, des étapes connues d'avance.", "A readable quote, with steps known in advance."),
+      practice: t(
+        `Devis détaillé et gratuit sous 48 h, puis ${stepCount} étapes que vous validez une à une.`,
+        `A detailed, free quote within 48 h, then ${stepCount} steps you approve one by one.`,
+      ),
+    },
+    {
+      icon: "check-circle",
+      title: t("Fiabilité", "Reliability"),
+      text: t("Je livre ce que je promets, et je reste joignable.", "I deliver what I promise, and I stay reachable."),
+      practice: t(
+        "Un point d'avancement chaque semaine sur WhatsApp, et 30 jours de corrections gratuites après la mise en ligne.",
+        "A progress update every week on WhatsApp, and 30 days of free fixes after launch.",
+      ),
+    },
+    {
+      icon: "shield",
+      title: t("Transparence", "Transparency"),
+      text: t("Votre site et vos données vous appartiennent.", "Your website and your data belong to you."),
+      practice: t(
+        "À la livraison, tout vous est remis : accès, code et nom de domaine.",
+        "On delivery, everything is handed over to you: access, code and domain name.",
+      ),
+    },
+  ];
+
+  return { timeline, trainings, skillGroups, technologyCount, keyFigures, values };
+}
+
+type Content = ReturnType<typeof getContent>;
 
 /* ------------------------------------------------------------------ */
 
-function HeroPhoto() {
+function HeroPhoto({ t }: { t: Translator }) {
   return (
     <div className="relative order-1 mx-auto w-full max-w-[15rem] sm:max-w-xs md:order-2 md:max-w-sm">
       <div aria-hidden className="absolute -inset-3 rotate-3 rounded-[2rem] bg-white/10 ring-1 ring-white/25" />
@@ -140,18 +181,19 @@ function HeroPhoto() {
           sizes="(max-width: 768px) 320px, 384px"
         />
       </div>
-      <p className="absolute -left-3 bottom-6 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-slate-900 shadow-lift">
+      <p className="absolute -left-3 bottom-6 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-sm font-semibold text-slate-900 shadow-lift">
         <Icon name="map-pin" className="h-4 w-4 text-cta" />
-        Dakar, Sénégal
+        {t("Dakar, Sénégal", "Dakar, Senegal")}
       </p>
-      <p className="absolute -right-3 top-6 rounded-full bg-gold px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-slate-900 shadow-lift">
-        Web · Mobile · IA
+      <p className="absolute -right-3 top-6 rounded-full bg-gold px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-[#0f172a] shadow-lift">
+        {t("Web · Mobile · IA", "Web · Mobile · AI")}
       </p>
     </div>
   );
 }
 
-function AboutHero() {
+function AboutHero({ lang, t }: { lang: Lang; t: Translator }) {
+  const CTA = getCta(lang);
   return (
     <section className="hero-gradient relative overflow-hidden text-white">
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl motion-safe:animate-glow" aria-hidden />
@@ -161,23 +203,29 @@ function AboutHero() {
         <div className="order-2 space-y-6 text-center md:order-1 md:text-left">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-blue-50 ring-1 ring-white/20">
             <Icon name="user" className="h-4 w-4 text-gold" />
-            À propos
+            {t("À propos", "About")}
           </p>
           <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
             Moussa Kathieuness Corréa
           </h1>
           <p className="text-lg font-semibold text-gold sm:text-xl">
-            Développeur web et mobile, spécialiste IA et automatisation à Dakar.
+            {t(
+              "Développeur web et mobile, spécialiste IA et automatisation à Dakar.",
+              "Web and mobile developer, AI and automation specialist in Dakar.",
+            )}
           </p>
           <p className="mx-auto max-w-xl text-lg leading-relaxed text-blue-100 md:mx-0">
-            Mon principe : partir de votre problème concret, pas de la technologie.
+            {t(
+              "Mon principe : partir de votre problème concret, pas de la technologie.",
+              "My principle: start from your real problem, not from the technology.",
+            )}
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
             <Link href="/contact" className="btn-primary">
               {CTA.discuss}
             </Link>
             <a
-              href={whatsappLink(WHATSAPP_MESSAGES.home)}
+              href={whatsappLink(getWhatsappMessages(lang).home)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost-light"
@@ -187,18 +235,18 @@ function AboutHero() {
             </a>
           </div>
         </div>
-        <HeroPhoto />
+        <HeroPhoto t={t} />
       </div>
     </section>
   );
 }
 
 /** Bande de chiffres qui chevauche le bas du hero. */
-function KeyFigures() {
+function KeyFigures({ keyFigures, t }: { keyFigures: Content["keyFigures"]; t: Translator }) {
   return (
-    <section aria-label="Chiffres clés" className="relative z-10 -mt-14">
+    <section aria-label={t("Chiffres clés", "Key figures")} className="relative z-10 -mt-14">
       <div className="container-page">
-        <dl className="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-slate-200 rounded-2xl bg-white shadow-soft ring-1 ring-slate-200">
+        <dl className="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-slate-200 rounded-2xl bg-surface shadow-soft ring-1 ring-slate-200">
           {keyFigures.map((figure) => (
             <div key={figure.label} className="flex flex-col-reverse items-center justify-end px-2 py-5 text-center sm:py-7">
               <dt className="mt-1 text-xs text-slate-600 sm:text-base">{figure.label}</dt>
@@ -213,32 +261,38 @@ function KeyFigures() {
   );
 }
 
-function Story() {
+function Story({ t }: { t: Translator }) {
   return (
     <section className="section">
       <div className="container-page">
         <div className="mx-auto max-w-3xl space-y-8">
           <Reveal className="space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-wide text-cta-dark">Mon histoire</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-cta-dark dark:text-cta">{t("Mon histoire", "My story")}</p>
             <h2 className="section-title">
-              Mettre la technologie au service des entreprises d&apos;ici.
+              {t(
+                "Mettre la technologie au service des entreprises d'ici.",
+                "Putting technology to work for local businesses.",
+              )}
             </h2>
           </Reveal>
           <Reveal className="space-y-5 text-lg leading-relaxed text-slate-700">
             <p className="font-medium text-slate-900 sm:text-xl">
-              Je m&apos;appelle Moussa, je suis technicien supérieur en analyse de performance
-              digitale et je vis à Dakar. Passionné par le code, l&apos;intelligence artificielle
-              et les données, je n&apos;ai qu&apos;une idée : mettre la technologie au service des
-              entreprises d&apos;ici.
+              {t(
+                "Je m'appelle Moussa, je suis technicien supérieur en analyse de performance digitale et je vis à Dakar. Passionné par le code, l'intelligence artificielle et les données, je n'ai qu'une idée : mettre la technologie au service des entreprises d'ici.",
+                "My name is Moussa. I'm a digital performance analysis technician and I live in Dakar. Passionate about code, artificial intelligence and data, I have one goal: putting technology to work for local businesses.",
+              )}
             </p>
             <p>
-              Aujourd&apos;hui, je conçois des sites, des applications mobiles, des automatisations
-              et des outils d&apos;intelligence artificielle pour les PME, les commerçants et les
-              entrepreneurs.
+              {t(
+                "Aujourd'hui, je conçois des sites, des applications mobiles, des automatisations et des outils d'intelligence artificielle pour les PME, les commerçants et les entrepreneurs.",
+                "Today, I build websites, mobile apps, automations and artificial intelligence tools for small businesses, shop owners and entrepreneurs.",
+              )}
             </p>
-            <p className="rounded-r-2xl border-l-4 border-gold bg-white p-5 shadow-soft">
-              Je travaille avec un petit nombre de clients à la fois. C&apos;est ce qui me permet
-              de livrer dans les délais et de rester disponible après la mise en ligne.
+            <p className="rounded-r-2xl border-l-4 border-gold bg-surface p-5 shadow-soft">
+              {t(
+                "Je travaille avec un petit nombre de clients à la fois. C'est ce qui me permet de livrer dans les délais et de rester disponible après la mise en ligne.",
+                "I work with a small number of clients at a time. That's what lets me deliver on time and stay available after launch.",
+              )}
             </p>
           </Reveal>
         </div>
@@ -247,15 +301,18 @@ function Story() {
   );
 }
 
-function Values() {
+function Values({ values, t }: { values: Content["values"]; t: Translator }) {
   return (
-    <section className="section border-y border-slate-200 bg-white">
+    <section className="section border-y border-slate-200 bg-surface">
       <div className="container-page space-y-10">
         <Reveal className="space-y-3 text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-cta-dark">Mes valeurs</p>
-          <h2 className="section-title">Ma façon de travailler</h2>
+          <p className="text-sm font-semibold uppercase tracking-wide text-cta-dark dark:text-cta">{t("Mes valeurs", "My values")}</p>
+          <h2 className="section-title">{t("Ma façon de travailler", "How I work")}</h2>
           <p className="section-lead mx-auto">
-            Trois engagements, et ce qu&apos;ils veulent dire concrètement pour vous.
+            {t(
+              "Trois engagements, et ce qu'ils veulent dire concrètement pour vous.",
+              "Three commitments, and what they mean for you in practice.",
+            )}
           </p>
         </Reveal>
         <ul className="grid gap-6 md:grid-cols-3">
@@ -269,8 +326,8 @@ function Values() {
                   <h3 className="font-display text-xl font-bold text-slate-900">{value.title}</h3>
                   <p className="font-medium leading-relaxed text-slate-700">{value.text}</p>
                   <div className="mt-auto border-t border-slate-200 pt-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
-                      En pratique
+                    <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                      {t("En pratique", "In practice")}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-600">{value.practice}</p>
                   </div>
@@ -284,10 +341,10 @@ function Values() {
   );
 }
 
-function SkillCard({ group }: { group: SkillGroup }) {
+function SkillCard({ group, t }: { group: SkillGroup; t: Translator }) {
   return (
     <div className="card card-hover flex h-full flex-col gap-4 p-6">
-      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-white">
+      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-white dark:bg-blue-600">
         <Icon name={group.icon} />
       </span>
       <h3 className="font-display text-lg font-bold text-slate-900">{group.title}</h3>
@@ -303,7 +360,7 @@ function SkillCard({ group }: { group: SkillGroup }) {
           href={group.href}
           className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-accent transition-all hover:gap-2"
         >
-          Voir le service
+          {t("Voir le service", "See the service")}
           <Icon name="arrow-right" className="h-4 w-4" />
         </Link>
       )}
@@ -311,21 +368,32 @@ function SkillCard({ group }: { group: SkillGroup }) {
   );
 }
 
-function Skills() {
+function Skills({
+  skillGroups,
+  technologyCount,
+  t,
+}: {
+  skillGroups: SkillGroup[];
+  technologyCount: number;
+  t: Translator;
+}) {
   return (
     <section className="section">
       <div className="container-page space-y-10">
         <Reveal className="space-y-3">
-          <h2 className="section-title">Compétences</h2>
+          <h2 className="section-title">{t("Compétences", "Skills")}</h2>
           <p className="section-lead">
-            Les {technologyCount} technologies que j&apos;utilise au quotidien pour vos projets.
+            {t(
+              `Les ${technologyCount} technologies que j'utilise au quotidien pour vos projets.`,
+              `The ${technologyCount} technologies I use every day on your projects.`,
+            )}
           </p>
         </Reveal>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group, i) => (
             <li key={group.title}>
               <Reveal delay={i * 80} className="h-full">
-                <SkillCard group={group} />
+                <SkillCard group={group} t={t} />
               </Reveal>
             </li>
           ))}
@@ -335,20 +403,20 @@ function Skills() {
   );
 }
 
-function TimelineCard({ item }: { item: TimelineItem }) {
+function TimelineCard({ item, t }: { item: TimelineItem; t: Translator }) {
   const tone = item.current
     ? "border-accent/25 bg-accent/5"
     : "border-slate-200 bg-background";
   return (
     <article className={`flex h-full flex-col gap-3 rounded-2xl border p-6 ${tone}`}>
       <div className="flex items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-cta-dark">
+        <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-cta-dark dark:text-cta">
           <Icon name="clock" className="h-4 w-4" />
           {item.period}
         </p>
         {item.current && (
-          <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-            En cours
+          <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+            {t("En cours", "Current")}
           </span>
         )}
       </div>
@@ -361,19 +429,27 @@ function TimelineCard({ item }: { item: TimelineItem }) {
   );
 }
 
-function Journey() {
+function Journey({
+  timeline,
+  trainings,
+  t,
+}: {
+  timeline: TimelineItem[];
+  trainings: Content["trainings"];
+  t: Translator;
+}) {
   return (
-    <section className="section border-y border-slate-200 bg-white">
+    <section className="section border-y border-slate-200 bg-surface">
       <div className="container-page space-y-12">
         <Reveal>
-          <h2 className="section-title">Parcours et formations</h2>
+          <h2 className="section-title">{t("Parcours et formations", "Experience and education")}</h2>
         </Reveal>
 
         <ol className="grid gap-6 lg:grid-cols-3">
           {timeline.map((item, i) => (
             <li key={`${item.period}-${item.company}`}>
               <Reveal delay={i * 100} className="h-full">
-                <TimelineCard item={item} />
+                <TimelineCard item={item} t={t} />
               </Reveal>
             </li>
           ))}
@@ -382,7 +458,7 @@ function Journey() {
         <div className="space-y-5">
           <h3 className="flex items-center gap-2 font-display text-xl font-bold text-slate-900">
             <Icon name="graduation" className="h-6 w-6 text-accent" />
-            Formations
+            {t("Formations", "Education")}
           </h3>
           <ul className="grid gap-4 sm:grid-cols-2">
             {trainings.map((training) => (
@@ -412,25 +488,32 @@ function Journey() {
 
 /* ------------------------------------------------------------------ */
 
-export default function AProposPage() {
+export default async function AProposPage() {
+  const { lang, t } = await getT();
+  const CTA = getCta(lang);
+  const content = getContent(lang, t);
+
   return (
     <>
-      <AboutHero />
-      <KeyFigures />
-      <Story />
-      <Values />
-      <Skills />
-      <Journey />
+      <AboutHero lang={lang} t={t} />
+      <KeyFigures keyFigures={content.keyFigures} t={t} />
+      <Story t={t} />
+      <Values values={content.values} t={t} />
+      <Skills skillGroups={content.skillGroups} technologyCount={content.technologyCount} t={t} />
+      <Journey timeline={content.timeline} trainings={content.trainings} t={t} />
 
       <CtaBanner
-        title="Parlons de votre projet"
-        text="Je vous réponds sous 24 h avec une proposition claire, sans engagement."
+        title={t("Parlons de votre projet", "Let's talk about your project")}
+        text={t(
+          "Je vous réponds sous 24 h avec une proposition claire, sans engagement.",
+          "I'll reply within 24 h with a clear proposal, with no commitment.",
+        )}
       >
         <Link href="/contact" className="btn-primary">
           {CTA.discuss}
         </Link>
         <a
-          href={whatsappLink(WHATSAPP_MESSAGES.home)}
+          href={whatsappLink(getWhatsappMessages(lang).home)}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-ghost-light"

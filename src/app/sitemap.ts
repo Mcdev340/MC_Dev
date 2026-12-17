@@ -17,7 +17,7 @@ const staticPages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectSlugs = getVisibleProjects().map((p) => p.slug);
+  const projectSlugs = getVisibleProjects("fr").map((p) => p.slug);
   const projectUrls = projectSlugs.map((slug) => ({
     url: `${SITE_URL}/portfolio/${slug}`,
     lastModified: new Date(),

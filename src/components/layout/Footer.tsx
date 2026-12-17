@@ -1,31 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  EMAIL,
-  FACEBOOK_URL,
-  LINKEDIN_URL,
-  LOCATION,
-} from "@/lib/constants";
+import { EMAIL, FACEBOOK_URL, LINKEDIN_URL, getLocation } from "@/lib/constants";
 import { Icon } from "@/components/ui/Icon";
-import { services } from "@/data/services";
-import { NAV_ITEMS } from "./navigation";
+import { getServices } from "@/data/services";
+import { getT } from "@/lib/i18n-server";
+import { getNavItems } from "./navigation";
 import { Wordmark } from "./Wordmark";
 
 const LINK_CLASS = "hover:text-accent transition";
 
 /** Pages présentes dans le menu principal mais pas dans le menu du footer. */
 const FOOTER_HIDDEN_HREFS = new Set(["/tarifs", "/faq"]);
-const FOOTER_NAV_ITEMS = NAV_ITEMS.filter((item) => !FOOTER_HIDDEN_HREFS.has(item.href));
 
-export function Footer() {
+export async function Footer() {
+  const { lang, t } = await getT();
+  const footerNavItems = getNavItems(lang).filter((item) => !FOOTER_HIDDEN_HREFS.has(item.href));
+  const services = getServices(lang);
+
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="border-t border-slate-200 bg-surface">
       <div className="container-page py-12 space-y-10 text-[15px] text-slate-600">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Présentation */}
           <div className="space-y-4 max-w-sm">
-            <Link href="/" className="flex items-center gap-2" aria-label="MC Dev – page principale">
-              <span className="relative h-12 w-12 block overflow-hidden rounded-full">
+            <Link href="/" className="flex items-center gap-2" aria-label={t("MC Dev – page principale", "MC Dev – home page")}>
+              <span className="relative h-12 w-12 block overflow-hidden rounded-full dark:bg-white">
                 <Image
                   src="/logo1.png"
                   alt="MC Dev"
@@ -37,15 +36,17 @@ export function Footer() {
                   sizes="48px"
                 />
               </span>
-              <Wordmark withTagline size="lg" />
+              <Wordmark withTagline size="lg" lang={lang} />
             </Link>
             <p>
-              Des outils numériques simples qui font gagner du temps et des
-              clients, avec un interlocuteur qui reste là après la livraison.
+              {t(
+                "Des outils numériques simples qui font gagner du temps et des clients, avec un interlocuteur qui reste là après la livraison.",
+                "Simple digital tools that save you time and win you customers, with one point of contact who stays around after delivery.",
+              )}
             </p>
             <p className="flex items-center gap-2 text-slate-500">
               <Icon name="map-pin" className="h-4 w-4" />
-              {LOCATION}
+              {getLocation(lang)}
             </p>
           </div>
 
@@ -55,7 +56,7 @@ export function Footer() {
               Menu
             </p>
             <ul className="space-y-2">
-              {FOOTER_NAV_ITEMS.map((item) => (
+              {footerNavItems.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={LINK_CLASS}>
                     {item.label}
@@ -84,7 +85,7 @@ export function Footer() {
           {/* Contact */}
           <div className="space-y-3">
             <p className="text-sm font-semibold uppercase tracking-wide text-slate-900">
-              Me joindre
+              {t("Me joindre", "Get in touch")}
             </p>
             <ul className="space-y-3">
               <li>
@@ -121,14 +122,15 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
           <p suppressHydrationWarning>
-            © {new Date().getFullYear()} MC Dev – Moussa Kathieuness Corréa. Tous droits réservés.
+            © {new Date().getFullYear()} MC Dev – Moussa Kathieuness Corréa.{" "}
+            {t("Tous droits réservés.", "All rights reserved.")}
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/mentions-legales" className={LINK_CLASS}>
-              Mentions légales
+              {t("Mentions légales", "Legal notice")}
             </Link>
             <Link href="/politique-de-confidentialite" className={LINK_CLASS}>
-              Politique de confidentialité
+              {t("Politique de confidentialité", "Privacy policy")}
             </Link>
           </div>
         </div>

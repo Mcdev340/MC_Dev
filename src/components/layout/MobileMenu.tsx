@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import type { NavItem } from "./navigation";
 import { Wordmark } from "./Wordmark";
+import { useLang } from "@/components/i18n/LangProvider";
 
 const DESKTOP_BREAKPOINT_PX = 1024;
 
@@ -70,6 +71,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
   // Le portail a besoin de document.body : uniquement côté navigateur.
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname() ?? "/";
+  const { lang, t } = useLang();
 
   useEffect(() => setMounted(true), []);
 
@@ -104,7 +106,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
 
   // Le menu du site n'a pas de lien « Accueil » (le logo y ramène) :
   // on l'ajoute ici en tête, comme dans un vrai menu latéral.
-  const links = [{ href: "/", label: "Accueil" }, ...navItems];
+  const links = [{ href: "/", label: t("Accueil", "Home") }, ...navItems];
 
   return (
     <>
@@ -115,8 +117,8 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="lg:hidden fixed left-0 top-[50dvh] -translate-y-1/2 z-40 flex h-11 w-7 items-center justify-center rounded-r-xl border border-l-0 border-accent/15 bg-blue-50 text-accent shadow-sm hover:bg-blue-100 hover:w-8 transition-all"
-        aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+        className="lg:hidden fixed left-0 top-[50dvh] -translate-y-1/2 z-40 flex h-11 w-7 items-center justify-center rounded-r-xl border border-l-0 border-accent/15 bg-blue-50 text-accent shadow-sm hover:bg-blue-100 dark:bg-slate-100 dark:hover:bg-slate-200 hover:w-8 transition-all"
+        aria-label={open ? t("Fermer le menu", "Close menu") : t("Ouvrir le menu", "Open menu")}
         aria-expanded={open}
         aria-controls="mobile-menu-panel"
       >
@@ -139,7 +141,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
             {/* Fond cliquable */}
             <div
               onClick={close}
-              className={`absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300 ${
+              className={`absolute inset-0 bg-[#0f172a]/60 backdrop-blur-sm transition-opacity duration-300 ${
                 open ? "opacity-100" : "opacity-0"
               }`}
               aria-hidden
@@ -153,20 +155,20 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
             >
               {/* Haut : logo + bouton pour replier */}
               <div className="flex items-center justify-between px-5 pb-3 pt-[max(1rem,env(safe-area-inset-top))]">
-                <Link href="/" onClick={close} aria-label="MC Dev – page principale">
-                  <Wordmark tone="light" withTagline />
+                <Link href="/" onClick={close} aria-label={t("MC Dev – page principale", "MC Dev – home page")}>
+                  <Wordmark tone="light" withTagline lang={lang} />
                 </Link>
                 <button
                   type="button"
                   onClick={close}
                   className="flex h-10 w-10 items-center justify-center rounded-lg text-blue-100/80 hover:bg-white/10 hover:text-white transition"
-                  aria-label="Fermer le menu"
+                  aria-label={t("Fermer le menu", "Close menu")}
                 >
                   <Icon name="panel-left" className="h-5 w-5" />
                 </button>
               </div>
     
-              <nav aria-label="Menu mobile" className="flex-1 overflow-y-auto px-3 pb-4">
+              <nav aria-label={t("Menu mobile", "Mobile menu")} className="flex-1 overflow-y-auto px-3 pb-4">
                 <SectionTitle>Navigation</SectionTitle>
                 <div className="flex flex-col gap-1">
                   {links.map((item) => (
@@ -180,6 +182,17 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
                     />
                   ))}
                 </div>
+
+                {/* Bouton Contact juste sous les liens (caché dans l'en-tête sur téléphone) */}
+                <Link
+                  href="/contact"
+                  onClick={close}
+                  aria-current={isActive(pathname, "/contact") ? "page" : undefined}
+                  className="btn-primary mt-4 w-full shadow-lg shadow-cta/25"
+                >
+                  <Icon name="mail" className="h-5 w-5" />
+                  Contact
+                </Link>
               </nav>
             </aside>
           </div>,

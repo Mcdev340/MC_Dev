@@ -1,6 +1,13 @@
 import type { Config } from "tailwindcss";
 
+/** Couleur lue dans une variable CSS (« R G B »), qui change en mode sombre. */
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
+const SLATE_SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
+
 const config: Config = {
+  /* Mode sombre : classe « dark » posée sur <html> (voir lib/theme.ts) */
+  darkMode: "class",
   content: [
     "./src/app/**/*.{ts,tsx}",
     "./src/components/**/*.{ts,tsx}",
@@ -9,15 +16,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#FAFAF7",
-        foreground: "#0F172A",
+        background: v("c-bg"),
+        foreground: v("c-fg"),
+        /* Fond des cartes et bandeaux (blanc en clair, bleu ardoise en sombre) */
+        surface: v("c-surface"),
         primary: {
-          DEFAULT: "#ffffff",
-          light: "#f8fafc"
+          DEFAULT: v("c-surface"),
+          light: v("slate-50")
         },
-        /* Bleu nuit : confiance (titres, liens, icônes) */
+        /* Gris : l'échelle s'inverse en mode sombre (textes clairs, bordures foncées) */
+        slate: Object.fromEntries(SLATE_SHADES.map((shade) => [shade, v(`slate-${shade}`)])),
+        /* Bleu nuit : confiance (titres, liens, icônes) ; bleu clair en mode sombre */
         accent: {
-          DEFAULT: "#1E3A8A",
+          DEFAULT: v("c-accent"),
           soft: "#3B82F6"
         },
         /* Orange soleil : réservé aux boutons d'action */

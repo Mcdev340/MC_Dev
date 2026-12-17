@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { faqAnswerText, faqItems, type FaqItem } from "@/data/faq";
-import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
+import { faqAnswerText, getFaqItems, type FaqItem } from "@/data/faq";
+import { getCta, getWhatsappMessages, whatsappLink } from "@/lib/constants";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { PageHero } from "@/components/ui/PageHero";
+import { getT } from "@/lib/i18n-server";
+import type { Lang, Translator } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "FAQ – Vos questions avant de travailler ensemble",
-  description:
-    "Propriété du site, délais, paiement par Wave ou Orange Money, frais après la livraison, assistant WhatsApp en wolof : les réponses claires avant de lancer votre projet.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return {
+    title: t(
+      "FAQ – Vos questions avant de travailler ensemble",
+      "FAQ – Your questions before working together",
+    ),
+    description: t(
+      "Propriété du site, délais, paiement par Wave ou Orange Money, frais après la livraison, assistant WhatsApp en wolof : les réponses claires avant de lancer votre projet.",
+      "Website ownership, timelines, payment by Wave or Orange Money, costs after delivery, a WhatsApp assistant in Wolof: clear answers before you start your project.",
+    ),
+  };
+}
 
 type FaqGroupConfig = {
   id: string;
@@ -23,29 +33,40 @@ type FaqGroupConfig = {
 };
 
 /** Les questions rangées par thème (les textes restent dans data/faq.ts). */
-const FAQ_GROUPS: FaqGroupConfig[] = [
-  {
-    id: "votre-site",
-    title: "Votre site",
-    intro: "À qui il appartient, qui le modifie, et ce qu'il faut pour démarrer.",
-    icon: "shield",
-    ids: ["propriete", "modifier", "contenu"],
-  },
-  {
-    id: "delais-budget",
-    title: "Délais et budget",
-    intro: "Combien de temps, comment payer, et ce qui reste à prévoir ensuite.",
-    icon: "wallet",
-    ids: ["delais", "paiement", "frais"],
-  },
-  {
-    id: "suivi-ia",
-    title: "Suivi et assistant IA",
-    intro: "Ce qui se passe après la mise en ligne, et ce que sait faire l'assistant.",
-    icon: "bot",
-    ids: ["probleme", "wolof"],
-  },
-];
+function getFaqGroups(t: Translator): FaqGroupConfig[] {
+  return [
+    {
+      id: "votre-site",
+      title: t("Votre site", "Your website"),
+      intro: t(
+        "À qui il appartient, qui le modifie, et ce qu'il faut pour démarrer.",
+        "Who owns it, who edits it, and what you need to get started.",
+      ),
+      icon: "shield",
+      ids: ["propriete", "modifier", "contenu"],
+    },
+    {
+      id: "delais-budget",
+      title: t("Délais et budget", "Timeline and budget"),
+      intro: t(
+        "Combien de temps, comment payer, et ce qui reste à prévoir ensuite.",
+        "How long it takes, how to pay, and what to plan for afterwards.",
+      ),
+      icon: "wallet",
+      ids: ["delais", "paiement", "frais"],
+    },
+    {
+      id: "suivi-ia",
+      title: t("Suivi et assistant IA", "Support and AI assistant"),
+      intro: t(
+        "Ce qui se passe après la mise en ligne, et ce que sait faire l'assistant.",
+        "What happens after launch, and what the assistant can do.",
+      ),
+      icon: "bot",
+      ids: ["probleme", "wolof"],
+    },
+  ];
+}
 
 type FaqGroupData = FaqGroupConfig & {
   items: FaqItem[];
@@ -53,9 +74,10 @@ type FaqGroupData = FaqGroupConfig & {
   start: number;
 };
 
-function buildGroups(): FaqGroupData[] {
+function buildGroups(lang: Lang, t: Translator): FaqGroupData[] {
+  const faqItems = getFaqItems(lang);
   let previousCount = 0;
-  return FAQ_GROUPS.map((group) => {
+  return getFaqGroups(t).map((group) => {
     const items = group.ids
       .map((id) => faqItems.find((item) => item.id === id))
       .filter((item): item is FaqItem => Boolean(item));
@@ -65,14 +87,6 @@ function buildGroups(): FaqGroupData[] {
   });
 }
 
-const groups = buildGroups();
-
-const highlights: { icon: IconName; label: string }[] = [
-  { icon: "clock", label: "Réponse sous 24 h" },
-  { icon: "file-text", label: "Devis gratuit" },
-  { icon: "shield", label: "Le site est à vous" },
-];
-
 const formatNumber = (n: number) => String(n).padStart(2, "0");
 
 /** Une question : carte qui s'ouvre (details/summary, fonctionne sans JavaScript). */
@@ -81,11 +95,11 @@ function FaqQuestion({ item, number }: { item: FaqItem; number: number }) {
     <details
       id={item.id}
       open={number === 1}
-      className="group scroll-mt-28 rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-accent/30 hover:shadow-md open:border-accent/30 open:shadow-lift"
+      className="group scroll-mt-28 rounded-2xl border border-slate-200 bg-surface shadow-sm transition-all duration-300 hover:border-accent/30 hover:shadow-md open:border-accent/30 open:shadow-lift"
     >
       <summary className="flex cursor-pointer list-none items-start gap-4 rounded-2xl p-5 sm:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
         <span
-          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-display text-sm font-bold text-slate-500 transition-colors group-open:bg-accent group-open:text-white"
+          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-display text-sm font-bold text-slate-500 transition-colors group-open:bg-accent group-open:text-white dark:group-open:bg-blue-600"
           aria-hidden
         >
           {formatNumber(number)}
@@ -124,16 +138,26 @@ function FaqQuestion({ item, number }: { item: FaqItem; number: number }) {
 }
 
 /** Un thème : en-tête (icône, titre, résumé) puis ses questions. */
-function FaqGroup({ group, index }: { group: FaqGroupData; index: number }) {
+function FaqGroup({
+  group,
+  index,
+  groupCount,
+  t,
+}: {
+  group: FaqGroupData;
+  index: number;
+  groupCount: number;
+  t: Translator;
+}) {
   return (
     <div id={group.id} className="scroll-mt-28 space-y-5">
       <Reveal className="flex items-start gap-4 border-b border-slate-200 pb-5">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-soft">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-soft dark:bg-blue-600">
           <Icon name={group.icon} className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent-soft">
-            Thème {index + 1} sur {groups.length}
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent-soft dark:text-blue-400">
+            {t(`Thème ${index + 1} sur ${groupCount}`, `Topic ${index + 1} of ${groupCount}`)}
           </p>
           <h2 className="mt-0.5 font-display text-xl sm:text-2xl font-bold text-slate-900">
             {group.title}
@@ -155,25 +179,31 @@ function FaqGroup({ group, index }: { group: FaqGroupData; index: number }) {
   );
 }
 
-function FaqHero() {
+function FaqHero({ groups, questionCount, t }: { groups: FaqGroupData[]; questionCount: number; t: Translator }) {
   return (
     <PageHero
       icon="help-circle"
-      eyebrow={`FAQ · ${faqItems.length} questions fréquentes`}
-      title={
+      eyebrow={t(`FAQ · ${questionCount} questions fréquentes`, `FAQ · ${questionCount} frequently asked questions`)}
+      title={t(
         <>
           Vos questions, mes <span className="text-gold">réponses claires.</span>
-        </>
-      }
-      lead="Avant de vous lancer, vous voulez être rassuré : à qui appartient le site, combien ça coûte vraiment, et si je serai encore là après. Voici les réponses."
+        </>,
+        <>
+          Your questions, my <span className="text-gold">clear answers.</span>
+        </>,
+      )}
+      lead={t(
+        "Avant de vous lancer, vous voulez être rassuré : à qui appartient le site, combien ça coûte vraiment, et si je serai encore là après. Voici les réponses.",
+        "Before you start, you want to be reassured: who owns the website, what it really costs, and whether I'll still be around afterwards. Here are the answers.",
+      )}
     >
       {/* Accès direct aux thèmes */}
-      <nav aria-label="Thèmes de la FAQ" className="flex flex-wrap justify-center gap-2">
+      <nav aria-label={t("Thèmes de la FAQ", "FAQ topics")} className="flex flex-wrap justify-center gap-2">
         {groups.map((group) => (
           <a
             key={group.id}
             href={`#${group.id}`}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-accent shadow-soft transition hover:-translate-y-0.5 hover:bg-gold hover:text-slate-900"
+            className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm font-semibold text-accent shadow-soft transition hover:-translate-y-0.5 hover:bg-gold hover:text-[#0f172a]"
           >
             <Icon name={group.icon} className="h-4 w-4" />
             {group.title}
@@ -184,7 +214,18 @@ function FaqHero() {
   );
 }
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const { lang, t } = await getT();
+  const CTA = getCta(lang);
+  const faqItems = getFaqItems(lang);
+  const groups = buildGroups(lang, t);
+
+  const highlights: { icon: IconName; label: string }[] = [
+    { icon: "clock", label: t("Réponse sous 24 h", "Reply within 24 h") },
+    { icon: "file-text", label: t("Devis gratuit", "Free quote") },
+    { icon: "shield", label: t("Le site est à vous", "The website is yours") },
+  ];
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -203,10 +244,10 @@ export default function FaqPage() {
       />
 
       {/* 1. Haut de page bleu nuit, comme l'accueil */}
-      <FaqHero />
+      <FaqHero groups={groups} questionCount={faqItems.length} t={t} />
 
       {/* 2. Engagements */}
-      <section aria-label="Engagements" className="border-b border-slate-200 bg-white">
+      <section aria-label={t("Engagements", "Commitments")} className="border-b border-slate-200 bg-surface">
         <ul className="container-page flex flex-wrap justify-center gap-x-8 gap-y-3 py-5">
           {highlights.map((item) => (
             <li key={item.label} className="flex items-center gap-2 text-sm font-medium text-slate-700">
@@ -224,7 +265,7 @@ export default function FaqPage() {
         <div className="container-page">
           <div className="mx-auto max-w-3xl min-w-0 space-y-14">
             {groups.map((group, index) => (
-              <FaqGroup key={group.id} group={group} index={index} />
+              <FaqGroup key={group.id} group={group} index={index} groupCount={groups.length} t={t} />
             ))}
           </div>
         </div>
@@ -232,11 +273,14 @@ export default function FaqPage() {
 
       {/* 4. Une question sans réponse ici : contact direct */}
       <CtaBanner
-        title="Une autre question ? Écrivez-moi."
-        text="Je vous réponds sous 24 h. Et si tout est clair pour vous, je vous envoie un devis gratuit sous 48 h, sans engagement."
+        title={t("Une autre question ? Écrivez-moi.", "Another question? Write to me.")}
+        text={t(
+          "Je vous réponds sous 24 h. Et si tout est clair pour vous, je vous envoie un devis gratuit sous 48 h, sans engagement.",
+          "I'll reply within 24 h. And if everything is clear to you, I'll send you a free quote within 48 h, with no commitment.",
+        )}
       >
         <a
-          href={whatsappLink(WHATSAPP_MESSAGES.home)}
+          href={whatsappLink(getWhatsappMessages(lang).home)}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-whatsapp"

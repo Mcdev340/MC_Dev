@@ -2,25 +2,40 @@
 
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import { EMAIL, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
-import { services } from "@/data/services";
+import { EMAIL, getWhatsappMessages, whatsappLink } from "@/lib/constants";
+import { getServices } from "@/data/services";
+import { useLang } from "@/components/i18n/LangProvider";
+import type { Lang } from "@/lib/i18n";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-const serviceOptions = [
-  ...services.map((s) => s.shortName),
-  "Je ne sais pas encore",
-];
-
-const budgetOptions = [
-  "Moins de 250 000 FCFA",
-  "250 000 à 500 000 FCFA",
-  "500 000 à 1 000 000 FCFA",
-  "Plus de 1 000 000 FCFA",
-  "À définir",
-];
-
-const delayOptions = ["Urgent", "Dans le mois", "Dans 2 à 3 mois", "Pas pressé"];
+function getOptions(lang: Lang) {
+  const en = lang === "en";
+  return {
+    service: [
+      ...getServices(lang).map((s) => s.shortName),
+      en ? "I don't know yet" : "Je ne sais pas encore",
+    ],
+    budget: en
+      ? [
+          "Under 250,000 FCFA",
+          "250,000 to 500,000 FCFA",
+          "500,000 to 1,000,000 FCFA",
+          "Over 1,000,000 FCFA",
+          "To be defined",
+        ]
+      : [
+          "Moins de 250 000 FCFA",
+          "250 000 à 500 000 FCFA",
+          "500 000 à 1 000 000 FCFA",
+          "Plus de 1 000 000 FCFA",
+          "À définir",
+        ],
+    delay: en
+      ? ["Urgent", "Within the month", "In 2 to 3 months", "No rush"]
+      : ["Urgent", "Dans le mois", "Dans 2 à 3 mois", "Pas pressé"],
+  };
+}
 
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
@@ -46,6 +61,7 @@ type SelectFieldProps = {
 };
 
 function SelectField({ id, name, label, options, required }: SelectFieldProps) {
+  const { t } = useLang();
   return (
     <div className="space-y-2">
       <label htmlFor={id} className={LABEL_CLASS}>
@@ -60,7 +76,7 @@ function SelectField({ id, name, label, options, required }: SelectFieldProps) {
         className="contact-input appearance-none cursor-pointer"
       >
         <option value="" disabled>
-          Choisir…
+          {t("Choisir…", "Choose…")}
         </option>
         {options.map((option) => (
           <option key={option} value={option}>
@@ -75,6 +91,8 @@ function SelectField({ id, name, label, options, required }: SelectFieldProps) {
 export function ContactForm() {
   const [state, setState] = useState<FormState>("idle");
   const [firstName, setFirstName] = useState("");
+  const { lang, t } = useLang();
+  const options = getOptions(lang);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -95,6 +113,7 @@ export function ContactForm() {
       delay: readField(formData, "delay"),
       message: readField(formData, "message"),
       consent: formData.get("consent") ? "Oui" : "Non",
+      language: lang === "en" ? "Anglais" : "Français",
     };
 
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
@@ -121,17 +140,20 @@ export function ContactForm() {
     return (
       <div className="rounded-2xl bg-success/10 border border-success/30 p-6 text-center space-y-3" role="status">
         <p className="font-display text-xl font-bold text-slate-900">
-          Merci {firstName} !
+          {t(`Merci ${firstName} !`, `Thank you ${firstName}!`)}
         </p>
         <p className="text-slate-700">
-          Votre demande est bien reçue. Je vous réponds sous 24 h sur WhatsApp.
+          {t(
+            "Votre demande est bien reçue. Je vous réponds sous 24 h sur WhatsApp.",
+            "Your request has been received. I'll reply within 24 h on WhatsApp.",
+          )}
         </p>
         <button
           type="button"
           onClick={() => setState("idle")}
           className="text-sm font-semibold text-accent hover:underline"
         >
-          Envoyer une autre demande
+          {t("Envoyer une autre demande", "Send another request")}
         </button>
       </div>
     );
@@ -142,19 +164,19 @@ export function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-2">
           <label htmlFor="contact-name" className={LABEL_CLASS}>
-            Nom et prénom *
+            {t("Nom et prénom *", "Full name *")}
           </label>
           <input id="contact-name" name="name" type="text" required autoComplete="name" className="contact-input" />
         </div>
         <div className="space-y-2">
           <label htmlFor="contact-company" className={LABEL_CLASS}>
-            Entreprise ou activité *
+            {t("Entreprise ou activité *", "Company or business *")}
           </label>
           <input id="contact-company" name="company" type="text" required autoComplete="organization" className="contact-input" />
         </div>
         <div className="space-y-2">
           <label htmlFor="contact-whatsapp" className={LABEL_CLASS}>
-            Numéro WhatsApp *
+            {t("Numéro WhatsApp *", "WhatsApp number *")}
           </label>
           <input
             id="contact-whatsapp"
@@ -165,34 +187,43 @@ export function ContactForm() {
             inputMode="tel"
             placeholder="77 123 45 67"
             pattern="[0-9+ ]{8,}"
-            title="Au moins 8 chiffres"
+            title={t("Au moins 8 chiffres", "At least 8 digits")}
             className="contact-input"
           />
         </div>
         <div className="space-y-2">
           <label htmlFor="contact-email" className={LABEL_CLASS}>
-            E-mail (facultatif)
+            {t("E-mail (facultatif)", "Email (optional)")}
           </label>
           <input id="contact-email" name="email" type="email" autoComplete="email" className="contact-input" />
         </div>
       </div>
 
-      <SelectField id="contact-service" name="service" label="Service souhaité" options={serviceOptions} required />
+      <SelectField
+        id="contact-service"
+        name="service"
+        label={t("Service souhaité", "Service needed")}
+        options={options.service}
+        required
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <SelectField id="contact-budget" name="budget" label="Budget estimé" options={budgetOptions} />
-        <SelectField id="contact-delay" name="delay" label="Délai souhaité" options={delayOptions} />
+        <SelectField id="contact-budget" name="budget" label={t("Budget estimé", "Estimated budget")} options={options.budget} />
+        <SelectField id="contact-delay" name="delay" label={t("Délai souhaité", "Desired timeline")} options={options.delay} />
       </div>
 
       <div className="space-y-2">
         <label htmlFor="contact-message" className={LABEL_CLASS}>
-          Votre message *
+          {t("Votre message *", "Your message *")}
         </label>
         <textarea
           id="contact-message"
           name="message"
           required
-          placeholder="Parlez-moi de votre activité et de ce que vous voulez améliorer."
+          placeholder={t(
+            "Parlez-moi de votre activité et de ce que vous voulez améliorer.",
+            "Tell me about your business and what you'd like to improve.",
+          )}
           className="contact-textarea"
         />
       </div>
@@ -204,25 +235,28 @@ export function ContactForm() {
           required
           className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 accent-accent"
         />
-        J&apos;accepte que MC Dev utilise ces informations pour me recontacter. *
+        {t(
+          "J'accepte que MC Dev utilise ces informations pour me recontacter. *",
+          "I agree that MC Dev may use this information to contact me. *",
+        )}
       </label>
 
       <button type="submit" className="contact-submit" disabled={state === "submitting"}>
-        {state === "submitting" ? "Envoi en cours…" : "Envoyer ma demande"}
+        {state === "submitting" ? t("Envoi en cours…", "Sending…") : t("Envoyer ma demande", "Send my request")}
       </button>
 
       {state === "error" && (
-        <p className="text-sm text-red-600" role="alert">
-          L&apos;envoi n&apos;a pas fonctionné. Écrivez-moi directement{" "}
+        <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+          {t("L'envoi n'a pas fonctionné. Écrivez-moi directement", "Sending failed. Message me directly")}{" "}
           <a
-            href={whatsappLink(WHATSAPP_MESSAGES.contact)}
+            href={whatsappLink(getWhatsappMessages(lang).contact)}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold underline"
           >
-            sur WhatsApp
+            {t("sur WhatsApp", "on WhatsApp")}
           </a>{" "}
-          ou à{" "}
+          {t("ou à", "or at")}{" "}
           <a href={`mailto:${EMAIL}`} className="font-semibold underline">
             {EMAIL}
           </a>

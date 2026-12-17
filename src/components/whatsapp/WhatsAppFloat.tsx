@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
+import { getCta, getWhatsappMessages, whatsappLink } from "@/lib/constants";
 import { Icon } from "@/components/ui/Icon";
+import { useLang } from "@/components/i18n/LangProvider";
 
 declare global {
   interface Window {
@@ -10,15 +11,19 @@ declare global {
   }
 }
 
-function getMessageForPath(pathname: string): string {
-  if (pathname.startsWith("/contact")) return WHATSAPP_MESSAGES.contact;
-  return WHATSAPP_MESSAGES.home;
+function getMessageForPath(
+  pathname: string,
+  messages: ReturnType<typeof getWhatsappMessages>,
+): string {
+  if (pathname.startsWith("/contact")) return messages.contact;
+  return messages.home;
 }
 
 /** Bouton WhatsApp flottant, visible sur toutes les pages. */
 export function WhatsAppFloat() {
-  const pathname = usePathname();
-  const href = whatsappLink(getMessageForPath(pathname));
+  const pathname = usePathname() ?? "/";
+  const { lang } = useLang();
+  const href = whatsappLink(getMessageForPath(pathname, getWhatsappMessages(lang)));
 
   const handleClick = () => {
     if (typeof window !== "undefined" && typeof window.fbq === "function") {
@@ -32,7 +37,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      aria-label={CTA.whatsapp}
+      aria-label={getCta(lang).whatsapp}
       className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 sm:px-5 sm:py-3 text-sm font-semibold text-white shadow-lift min-h-[52px] min-w-[52px] justify-center touch-manipulation transition-transform duration-300 hover:scale-105 animate-wa-pulse"
       data-tracking="whatsapp-float-click"
     >
