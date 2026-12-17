@@ -5,8 +5,6 @@ import {
   FACEBOOK_URL,
   LINKEDIN_URL,
   LOCATION,
-  WHATSAPP_MESSAGES,
-  whatsappLink,
 } from "@/lib/constants";
 import { Icon } from "@/components/ui/Icon";
 import { services } from "@/data/services";
@@ -14,6 +12,10 @@ import { NAV_ITEMS } from "./navigation";
 import { Wordmark } from "./Wordmark";
 
 const LINK_CLASS = "hover:text-accent transition";
+
+/** Pages présentes dans le menu principal mais pas dans le menu du footer. */
+const FOOTER_HIDDEN_HREFS = new Set(["/tarifs", "/faq"]);
+const FOOTER_NAV_ITEMS = NAV_ITEMS.filter((item) => !FOOTER_HIDDEN_HREFS.has(item.href));
 
 export function Footer() {
   return (
@@ -53,18 +55,13 @@ export function Footer() {
               Menu
             </p>
             <ul className="space-y-2">
-              {NAV_ITEMS.map((item) => (
+              {FOOTER_NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={LINK_CLASS}>
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/contact" className={LINK_CLASS}>
-                  Contact
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -90,17 +87,6 @@ export function Footer() {
               Me joindre
             </p>
             <ul className="space-y-3">
-              <li>
-                <a
-                  href={whatsappLink(WHATSAPP_MESSAGES.home)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${LINK_CLASS} flex items-center gap-2`}
-                >
-                  <Icon name="message" className="h-[18px] w-[18px] text-[#25D366]" />
-                  WhatsApp
-                </a>
-              </li>
               <li>
                 <a href={`mailto:${EMAIL}`} className={`${LINK_CLASS} flex items-center gap-2 break-all`}>
                   <Icon name="mail" className="h-[18px] w-[18px] shrink-0" />

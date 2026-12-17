@@ -18,7 +18,17 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               +
             </span>
           </summary>
-          <p className="mt-3 text-slate-600 leading-relaxed">{item.answer}</p>
+          <p className="mt-3 font-medium text-slate-800 leading-relaxed">{item.answer}</p>
+          {item.details && (
+            <ul className="mt-2 space-y-1.5 text-slate-600 leading-relaxed">
+              {item.details.map((detail) => (
+                <li key={detail} className="flex gap-2">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-success" aria-hidden />
+                  {detail}
+                </li>
+              ))}
+            </ul>
+          )}
         </details>
       ))}
     </div>

@@ -10,7 +10,7 @@ const BADGE_STYLES: Record<ProjectData["badge"], string> = {
 export function ProjectBadge({ badge }: { badge: ProjectData["badge"] }) {
   return (
     <span
-      className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ${BADGE_STYLES[badge]}`}
+      className={`inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ring-1 ${BADGE_STYLES[badge]}`}
     >
       {badge}
     </span>

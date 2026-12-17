@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { faqItems, type FaqItem } from "@/data/faq";
+import Link from "next/link";
+import { faqAnswerText, faqItems, type FaqItem } from "@/data/faq";
+import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { CtaBanner } from "@/components/ui/CtaBanner";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "FAQ – Vos questions avant de travailler ensemble",
@@ -9,34 +13,59 @@ export const metadata: Metadata = {
     "Propriété du site, délais, paiement par Wave ou Orange Money, frais après la livraison, assistant WhatsApp en wolof : les réponses claires avant de lancer votre projet.",
 };
 
+type FaqGroupConfig = {
+  id: string;
+  title: string;
+  /** Une ligne qui résume ce que couvre le thème. */
+  intro: string;
+  icon: IconName;
+  ids: string[];
+};
+
 /** Les questions rangées par thème (les textes restent dans data/faq.ts). */
-const FAQ_GROUPS: { id: string; title: string; icon: IconName; ids: string[] }[] = [
+const FAQ_GROUPS: FaqGroupConfig[] = [
   {
     id: "votre-site",
     title: "Votre site",
+    intro: "À qui il appartient, qui le modifie, et ce qu'il faut pour démarrer.",
     icon: "shield",
     ids: ["propriete", "modifier", "contenu"],
   },
   {
     id: "delais-budget",
     title: "Délais et budget",
+    intro: "Combien de temps, comment payer, et ce qui reste à prévoir ensuite.",
     icon: "wallet",
     ids: ["delais", "paiement", "frais"],
   },
   {
     id: "suivi-ia",
     title: "Suivi et assistant IA",
+    intro: "Ce qui se passe après la mise en ligne, et ce que sait faire l'assistant.",
     icon: "bot",
     ids: ["probleme", "wolof"],
   },
 ];
 
-const groups = FAQ_GROUPS.map((group) => ({
-  ...group,
-  items: group.ids
-    .map((id) => faqItems.find((item) => item.id === id))
-    .filter((item): item is FaqItem => Boolean(item)),
-}));
+type FaqGroupData = FaqGroupConfig & {
+  items: FaqItem[];
+  /** Nombre de questions des thèmes précédents, pour numéroter 01 à 08 à la suite. */
+  start: number;
+};
+
+function buildGroups(): FaqGroupData[] {
+  let previousCount = 0;
+  return FAQ_GROUPS.map((group) => {
+    const items = group.ids
+      .map((id) => faqItems.find((item) => item.id === id))
+      .filter((item): item is FaqItem => Boolean(item));
+    const start = previousCount;
+    previousCount += items.length;
+    return { ...group, items, start };
+  });
+}
+
+const groups = buildGroups();
 
 const highlights: { icon: IconName; label: string }[] = [
   { icon: "clock", label: "Réponse sous 24 h" },
@@ -44,21 +73,24 @@ const highlights: { icon: IconName; label: string }[] = [
   { icon: "shield", label: "Le site est à vous" },
 ];
 
+const formatNumber = (n: number) => String(n).padStart(2, "0");
+
 /** Une question : carte qui s'ouvre (details/summary, fonctionne sans JavaScript). */
 function FaqQuestion({ item, number }: { item: FaqItem; number: number }) {
   return (
     <details
       id={item.id}
-      className="group scroll-mt-24 rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-accent/30 hover:shadow-md open:border-accent/30 open:shadow-lift"
+      open={number === 1}
+      className="group scroll-mt-28 rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-accent/30 hover:shadow-md open:border-accent/30 open:shadow-lift"
     >
-      <summary className="flex cursor-pointer list-none items-start gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-start gap-4 rounded-2xl p-5 sm:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
         <span
           className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-display text-sm font-bold text-slate-500 transition-colors group-open:bg-accent group-open:text-white"
           aria-hidden
         >
-          {String(number).padStart(2, "0")}
+          {formatNumber(number)}
         </span>
-        <span className="flex-1 pt-0.5 font-display text-base sm:text-lg font-semibold leading-snug text-slate-900">
+        <span className="flex-1 pt-0.5 font-display text-base sm:text-lg font-semibold leading-snug text-slate-900 transition-colors group-hover:text-accent">
           {item.question}
         </span>
         <span
@@ -71,11 +103,84 @@ function FaqQuestion({ item, number }: { item: FaqItem; number: number }) {
         </span>
       </summary>
       <div className="px-5 pb-6 sm:px-6 sm:pl-[4.5rem] motion-safe:group-open:animate-fade-up">
-        <p className="border-l-2 border-gold pl-4 text-slate-600 leading-relaxed">
+        <p className="border-l-2 border-gold pl-4 font-display text-base sm:text-lg font-semibold text-slate-900 leading-snug">
           {item.answer}
         </p>
+        {item.details && (
+          <ul className="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-4 sm:p-5 ring-1 ring-slate-100">
+            {item.details.map((detail) => (
+              <li key={detail} className="flex gap-3 text-slate-600 leading-relaxed">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
+                  <Icon name="check" className="h-3.5 w-3.5" />
+                </span>
+                {detail}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </details>
+  );
+}
+
+/** Un thème : en-tête (icône, titre, résumé) puis ses questions. */
+function FaqGroup({ group, index }: { group: FaqGroupData; index: number }) {
+  return (
+    <div id={group.id} className="scroll-mt-28 space-y-5">
+      <Reveal className="flex items-start gap-4 border-b border-slate-200 pb-5">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-soft">
+          <Icon name={group.icon} className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent-soft">
+            Thème {index + 1} sur {groups.length}
+          </p>
+          <h2 className="mt-0.5 font-display text-xl sm:text-2xl font-bold text-slate-900">
+            {group.title}
+          </h2>
+          <p className="mt-1 text-sm sm:text-base text-slate-500">{group.intro}</p>
+        </div>
+        <span className="hidden sm:inline-flex shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
+          {group.items.length} question{group.items.length > 1 ? "s" : ""}
+        </span>
+      </Reveal>
+      <div className="space-y-3">
+        {group.items.map((item, i) => (
+          <Reveal key={item.id} delay={i * 80}>
+            <FaqQuestion item={item} number={group.start + i + 1} />
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FaqHero() {
+  return (
+    <PageHero
+      icon="help-circle"
+      eyebrow={`FAQ · ${faqItems.length} questions fréquentes`}
+      title={
+        <>
+          Vos questions, mes <span className="text-gold">réponses claires.</span>
+        </>
+      }
+      lead="Avant de vous lancer, vous voulez être rassuré : à qui appartient le site, combien ça coûte vraiment, et si je serai encore là après. Voici les réponses."
+    >
+      {/* Accès direct aux thèmes */}
+      <nav aria-label="Thèmes de la FAQ" className="flex flex-wrap justify-center gap-2">
+        {groups.map((group) => (
+          <a
+            key={group.id}
+            href={`#${group.id}`}
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-accent shadow-soft transition hover:-translate-y-0.5 hover:bg-gold hover:text-slate-900"
+          >
+            <Icon name={group.icon} className="h-4 w-4" />
+            {group.title}
+          </a>
+        ))}
+      </nav>
+    </PageHero>
   );
 }
 
@@ -86,17 +191,9 @@ export default function FaqPage() {
     mainEntity: faqItems.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      acceptedAnswer: { "@type": "Answer", text: faqAnswerText(item) },
     })),
   };
-
-  // Numéro de chaque question, continu d'un thème à l'autre (01 à 08).
-  let previousCount = 0;
-  const numberedGroups = groups.map((group) => {
-    const start = previousCount;
-    previousCount += group.items.length;
-    return { ...group, start };
-  });
 
   return (
     <>
@@ -106,44 +203,7 @@ export default function FaqPage() {
       />
 
       {/* 1. Haut de page bleu nuit, comme l'accueil */}
-      <section className="hero-gradient relative overflow-hidden text-white">
-        {/* Halos décoratifs */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl motion-safe:animate-glow" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" aria-hidden />
-
-        <div className="container-page relative max-w-4xl py-14 sm:py-20 text-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-blue-50 ring-1 ring-white/20 motion-safe:animate-fade-up">
-            <Icon name="help-circle" className="h-4 w-4 text-gold" />
-            FAQ · {faqItems.length} questions fréquentes
-          </p>
-          <h1 className="mt-5 font-display text-3xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight motion-safe:animate-fade-up motion-safe:[animation-delay:120ms]">
-            Vos questions, mes{" "}
-            <span className="text-gold">réponses claires.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-blue-100 leading-relaxed motion-safe:animate-fade-up motion-safe:[animation-delay:240ms]">
-            Avant de vous lancer, vous voulez être rassuré : à qui appartient le
-            site, combien ça coûte vraiment, et si je serai encore là après.
-            Voici les réponses.
-          </p>
-
-          {/* Accès direct aux thèmes */}
-          <nav
-            aria-label="Thèmes de la FAQ"
-            className="mt-8 flex flex-wrap justify-center gap-2 motion-safe:animate-fade-up motion-safe:[animation-delay:360ms]"
-          >
-            {groups.map((group) => (
-              <a
-                key={group.id}
-                href={`#${group.id}`}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-accent shadow-soft transition hover:-translate-y-0.5 hover:bg-gold hover:text-slate-900"
-              >
-                <Icon name={group.icon} className="h-4 w-4" />
-                {group.title}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+      <FaqHero />
 
       {/* 2. Engagements */}
       <section aria-label="Engagements" className="border-b border-slate-200 bg-white">
@@ -159,35 +219,35 @@ export default function FaqPage() {
         </ul>
       </section>
 
-      {/* 3. Questions par thème */}
+      {/* 3. Questions par thème, sur une colonne de lecture confortable */}
       <section className="section">
-        <div className="container-page max-w-3xl">
-          <div className="space-y-12 min-w-0">
-            {numberedGroups.map((group) => (
-              <div key={group.id} id={group.id} className="scroll-mt-24 space-y-5">
-                <Reveal className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-white shadow-soft">
-                    <Icon name={group.icon} className="h-5 w-5" />
-                  </span>
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
-                    {group.title}
-                  </h2>
-                  <span className="ml-auto shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
-                    {group.items.length} question{group.items.length > 1 ? "s" : ""}
-                  </span>
-                </Reveal>
-                <div className="space-y-3">
-                  {group.items.map((item, i) => (
-                    <Reveal key={item.id} delay={i * 80}>
-                      <FaqQuestion item={item} number={group.start + i + 1} />
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
+        <div className="container-page">
+          <div className="mx-auto max-w-3xl min-w-0 space-y-14">
+            {groups.map((group, index) => (
+              <FaqGroup key={group.id} group={group} index={index} />
             ))}
           </div>
         </div>
       </section>
+
+      {/* 4. Une question sans réponse ici : contact direct */}
+      <CtaBanner
+        title="Une autre question ? Écrivez-moi."
+        text="Je vous réponds sous 24 h. Et si tout est clair pour vous, je vous envoie un devis gratuit sous 48 h, sans engagement."
+      >
+        <a
+          href={whatsappLink(WHATSAPP_MESSAGES.home)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-whatsapp"
+        >
+          <Icon name="message" className="h-4 w-4" />
+          {CTA.whatsapp}
+        </a>
+        <Link href="/contact#formulaire" className="btn-ghost-light">
+          {CTA.quote}
+        </Link>
+      </CtaBanner>
     </>
   );
 }

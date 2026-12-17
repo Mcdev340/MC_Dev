@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA, WHATSAPP_MESSAGES, whatsappLink } from "@/lib/constants";
-import { pricingItems, pricingNotes } from "@/data/pricing";
+import { pricingItems, pricingNotes, type Price, type PricingItem } from "@/data/pricing";
 import { faqItems, pricingFaqIds } from "@/data/faq";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { HeroFacts, PageHero, type HeroFact } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Tarifs – Des prix clairs, sans surprise",
@@ -15,82 +15,299 @@ export const metadata: Metadata = {
     "Site vitrine à partir de 250 000 FCFA, assistant WhatsApp IA, automatisation, applications web et mobiles. Devis gratuit sous 48 h, paiement en 2 fois par Wave ou Orange Money.",
 };
 
-export default function TarifsPage() {
-  const pricingFaq = faqItems.filter((item) => pricingFaqIds.includes(item.id));
+/** Comment afficher les offres d'un groupe. */
+type GroupVariant = "offers" | "quotes" | "wide";
 
+type PricingGroupConfig = {
+  id: string;
+  title: string;
+  intro: string;
+  icon: IconName;
+  variant: GroupVariant;
+  itemIds: string[];
+};
+
+/** Les offres rangées par besoin (les prix restent dans data/pricing.ts). */
+const PRICING_GROUPS: PricingGroupConfig[] = [
+  {
+    id: "visibilite",
+    title: "Être visible en ligne",
+    intro: "Un site professionnel pour être trouvé sur Google et contacté facilement.",
+    icon: "monitor",
+    variant: "offers",
+    itemIds: ["site-essentiel", "pack-presence", "site-business"],
+  },
+  {
+    id: "ia",
+    title: "Gagner du temps avec l'IA",
+    intro: "Un assistant qui répond à vos clients, et des tâches qui se font toutes seules.",
+    icon: "bot",
+    variant: "offers",
+    itemIds: ["assistant-whatsapp", "automatisation"],
+  },
+  {
+    id: "sur-mesure",
+    title: "Projets sur mesure",
+    intro: "Boutique, outil de gestion ou application : le prix dépend de vos besoins.",
+    icon: "code",
+    variant: "quotes",
+    itemIds: ["ecommerce", "application-web", "application-mobile"],
+  },
+  {
+    id: "suivi",
+    title: "Après la livraison",
+    intro: "30 jours de corrections sont offerts après la mise en ligne. Ensuite, c'est vous qui choisissez.",
+    icon: "wrench",
+    variant: "wide",
+    itemIds: ["suivi-mensuel"],
+  },
+];
+
+const groups = PRICING_GROUPS.map((group) => ({
+  ...group,
+  items: group.itemIds
+    .map((id) => pricingItems.find((item) => item.id === id))
+    .filter((item): item is PricingItem => Boolean(item)),
+}));
+
+type PricingGroupData = (typeof groups)[number];
+
+const startingPrice = pricingItems.find((item) => item.id === "site-essentiel")?.price.amount;
+
+const heroFacts: HeroFact[] = [
+  ...(startingPrice ? [{ value: startingPrice, label: "pour démarrer avec un site vitrine" }] : []),
+  { value: "48 h", label: "pour recevoir votre devis gratuit" },
+  { value: "50 / 50", label: "payé au démarrage, puis à la livraison" },
+];
+
+const quoteLink = (item: PricingItem) => whatsappLink(WHATSAPP_MESSAGES.offer(item.title));
+
+function PriceTag({ price, inverted = false }: { price: Price; inverted?: boolean }) {
+  const muted = inverted ? "text-blue-100" : "text-slate-500";
   return (
-    <>
-      <PageHeader
-        eyebrow="Tarifs"
-        title="Des prix clairs, sans surprise."
-        lead="Chaque projet est unique : ces tarifs sont des points de départ, et votre devis détaillé est gratuit."
-      />
+    <p className="mt-4">
+      {price.from && <span className={`block text-sm ${muted}`}>À partir de</span>}
+      <span className={`whitespace-nowrap font-display text-3xl font-extrabold ${inverted ? "text-gold" : "text-accent"}`}>
+        {price.amount}
+      </span>
+      {price.period && <span className={`ml-1.5 text-base font-semibold ${muted}`}>{price.period}</span>}
+    </p>
+  );
+}
 
-      <section className="section" aria-labelledby="tarifs-grille">
-        <h2 id="tarifs-grille" className="sr-only">
-          Grille des tarifs
-        </h2>
-        <div className="container-page space-y-10">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {pricingItems.map((item, i) => (
-              <Reveal key={item.id} delay={(i % 3) * 80} className="h-full">
-                <article
-                  className={`card card-hover relative h-full p-6 sm:p-7 flex flex-col gap-4 ${
-                    item.highlight ? "ring-2 ring-cta" : ""
-                  }`}
-                >
-                  {item.highlight && (
-                    <span className="absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-xs font-bold text-slate-900">
-                      Le plus complet
-                    </span>
-                  )}
-                  <h3 className="font-display text-xl font-bold text-slate-900">{item.title}</h3>
-                  <p className="text-slate-600 leading-relaxed flex-1">{item.included}</p>
-                  <div className="space-y-1 border-t border-slate-100 pt-4">
-                    <p className="font-display text-xl font-bold text-accent">{item.price}</p>
-                    <p className="flex items-center gap-2 text-sm text-slate-500">
-                      <Icon name="clock" className="h-4 w-4" />
-                      {item.delay}
-                    </p>
-                  </div>
-                  <a
-                    href={whatsappLink(WHATSAPP_MESSAGES.offer(item.title))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={item.highlight ? "btn-primary" : "btn-ghost"}
-                  >
-                    Demander un devis
-                  </a>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+function FeatureList({ features, inverted = false }: { features: string[]; inverted?: boolean }) {
+  return (
+    <ul className="space-y-3">
+      {features.map((feature) => (
+        <li key={feature} className={`flex gap-3 leading-snug ${inverted ? "text-blue-50" : "text-slate-700"}`}>
+          <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${inverted ? "bg-gold text-slate-900" : "bg-success/10 text-success"}`}>
+            <Icon name="check" className="h-3.5 w-3.5" />
+          </span>
+          {feature}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-          <Reveal>
-            <ul className="grid gap-4 rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 sm:grid-cols-2">
-              {pricingNotes.map((note) => (
-                <li key={note} className="flex gap-3 text-slate-700 leading-relaxed">
-                  <Icon name="check-circle" className="h-5 w-5 shrink-0 mt-0.5 text-success" />
-                  {note}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+/** Offre à prix de départ ; l'offre conseillée ressort en bleu nuit. */
+function OfferCard({ item }: { item: PricingItem }) {
+  const featured = Boolean(item.highlight);
+  return (
+    <article
+      className={`relative flex h-full flex-col rounded-3xl p-6 sm:p-8 ${
+        featured ? "hero-gradient text-white shadow-lift ring-2 ring-gold lg:-translate-y-3" : "card card-hover"
+      }`}
+    >
+      {featured && (
+        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-4 py-1 text-xs font-bold uppercase tracking-wide text-slate-900 shadow-soft">
+          Le plus complet
+        </span>
+      )}
+      <h3 className={`font-display text-xl font-bold ${featured ? "text-white" : "text-slate-900"}`}>{item.title}</h3>
+      <PriceTag price={item.price} inverted={featured} />
+      <p className={`mt-3 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-sm ${featured ? "bg-white/10 text-blue-50" : "bg-accent/5 text-accent"}`}>
+        <Icon name="clock" className="h-4 w-4" />
+        {item.delay}
+      </p>
+      <div className={`mt-6 flex-1 border-t pt-6 ${featured ? "border-white/15" : "border-slate-100"}`}>
+        <FeatureList features={item.features} inverted={featured} />
+      </div>
+      <a href={quoteLink(item)} target="_blank" rel="noopener noreferrer" className={`mt-8 w-full ${featured ? "btn-primary" : "btn-ghost"}`}>
+        Demander un devis
+      </a>
+    </article>
+  );
+}
+
+/** Projet dont le prix dépend des besoins : carte plus compacte. */
+function QuoteCard({ item }: { item: PricingItem }) {
+  return (
+    <article className="card card-hover flex h-full flex-col p-6">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-display text-lg font-bold text-slate-900">{item.title}</h3>
+        <span className="shrink-0 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-amber-800">{item.price.amount}</span>
+      </div>
+      <div className="mt-5 flex-1 text-sm">
+        <FeatureList features={item.features} />
+      </div>
+      <p className="mt-5 flex items-center gap-1.5 text-sm text-slate-500">
+        <Icon name="clock" className="h-4 w-4" />
+        Délai : {item.delay.toLowerCase()}
+      </p>
+      <a href={quoteLink(item)} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5 w-full">
+        Décrire mon projet
+      </a>
+    </article>
+  );
+}
+
+/** Abonnement : carte en largeur, prix à droite. */
+function WideCard({ item }: { item: PricingItem }) {
+  return (
+    <article className="card grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
+      <div>
+        <h3 className="font-display text-2xl font-bold text-slate-900">{item.title}</h3>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {item.features.map((feature) => (
+            <li key={feature} className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1.5 text-sm font-medium text-emerald-800">
+              <Icon name="check" className="h-3.5 w-3.5" />
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="md:text-right">
+        <PriceTag price={item.price} />
+        <p className="mt-1 text-sm text-slate-500">{item.delay}</p>
+        <a href={quoteLink(item)} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5 w-full md:w-auto">
+          Demander un devis
+        </a>
+      </div>
+    </article>
+  );
+}
+
+const GRID_BY_VARIANT: Record<GroupVariant, (count: number) => string> = {
+  offers: (count) => (count >= 3 ? "lg:grid-cols-3" : "md:grid-cols-2"),
+  quotes: () => "sm:grid-cols-2 lg:grid-cols-3",
+  wide: () => "",
+};
+
+function renderCard(variant: GroupVariant, item: PricingItem) {
+  if (variant === "quotes") return <QuoteCard item={item} />;
+  if (variant === "wide") return <WideCard item={item} />;
+  return <OfferCard item={item} />;
+}
+
+function PricingGroup({ group }: { group: PricingGroupData }) {
+  return (
+    <div id={group.id} className="scroll-mt-28 space-y-8">
+      <Reveal className="flex items-start gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-soft">
+          <Icon name={group.icon} className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">{group.title}</h2>
+          <p className="mt-1 text-slate-500">{group.intro}</p>
         </div>
-      </section>
+      </Reveal>
+      <div className={`grid gap-6 lg:gap-8 ${GRID_BY_VARIANT[group.variant](group.items.length)}`}>
+        {group.items.map((item, i) => (
+          <Reveal key={item.id} delay={i * 80} className="h-full">
+            {renderCard(group.variant, item)}
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-      <section className="section bg-white border-y border-slate-200">
-        <div className="container-page max-w-3xl space-y-8">
-          <Reveal className="space-y-3">
-            <h2 className="section-title">Les questions qu&apos;on me pose le plus</h2>
+function GoodToKnow() {
+  return (
+    <section className="section border-y border-slate-200 bg-white" aria-labelledby="bon-a-savoir">
+      <div className="container-page">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <Reveal className="text-center">
+            <h2 id="bon-a-savoir" className="section-title">
+              Bon à savoir
+            </h2>
+            <p className="section-lead mx-auto mt-3">Les règles sont les mêmes pour tous les projets.</p>
+          </Reveal>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {pricingNotes.map((note, i) => (
+              <li key={note.text}>
+                <Reveal delay={i * 80} className="h-full">
+                  <div className="h-full rounded-2xl border border-slate-200 bg-background p-5">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-success/10 text-success">
+                      <Icon name={note.icon} className="h-5 w-5" />
+                    </span>
+                    <p className="mt-4 leading-relaxed text-slate-700">{note.text}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PricingFaq() {
+  const pricingFaq = faqItems.filter((item) => pricingFaqIds.includes(item.id));
+  return (
+    <section className="section" aria-labelledby="tarifs-faq">
+      <div className="container-page">
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
+          <Reveal className="space-y-4">
+            <h2 id="tarifs-faq" className="section-title">
+              Les questions qu&apos;on me pose le plus
+            </h2>
+            <p className="text-slate-600 leading-relaxed">
+              Propriété du site, paiement, frais après la livraison : les réponses avant de vous lancer.
+            </p>
+            <Link href="/faq" className="inline-flex items-center gap-1 font-semibold text-accent transition-all hover:gap-2">
+              Toutes les questions
+              <Icon name="arrow-right" className="h-4 w-4" />
+            </Link>
           </Reveal>
           <FaqAccordion items={pricingFaq} />
-          <Link href="/faq" className="inline-flex items-center gap-1 font-semibold text-accent hover:gap-2 transition-all">
-            Toutes les questions
-            <Icon name="arrow-right" className="h-4 w-4" />
-          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function TarifsPage() {
+  return (
+    <>
+      <PageHero
+        icon="wallet"
+        eyebrow="Tarifs"
+        title={
+          <>
+            Des prix clairs, <span className="text-gold">sans surprise.</span>
+          </>
+        }
+        lead="Chaque projet est unique : ces tarifs sont des points de départ, et votre devis détaillé est gratuit."
+      >
+        <HeroFacts items={heroFacts} />
+      </PageHero>
+
+      <section className="section">
+        <div className="container-page">
+          <div className="mx-auto max-w-6xl space-y-20">
+            {groups.map((group) => (
+              <PricingGroup key={group.id} group={group} />
+            ))}
+          </div>
         </div>
       </section>
+
+      <GoodToKnow />
+
+      <PricingFaq />
 
       <CtaBanner
         title="Recevez votre devis détaillé, gratuitement"
