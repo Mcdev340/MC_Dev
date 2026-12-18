@@ -177,7 +177,7 @@ function ProjectFacts({ project, domain, ctx }: { project: ProjectData; domain: 
 /** Le problème puis la solution, côte à côte sur grand écran. */
 function ProjectStory({ project, t }: { project: ProjectData; t: Translator }) {
   const parts: { step: string; label: string; icon: IconName; text: string; tone: string }[] = [
-    { step: "01", label: t("Le problème", "The problem"), icon: "search", text: project.problem, tone: "bg-cta/10 text-cta" },
+    { step: "01", label: t("Le problème", "The problem"), icon: "search", text: project.problem, tone: "bg-cta/10 text-cta-strong" },
     { step: "02", label: t("La solution", "The solution"), icon: "sparkles", text: project.solution, tone: "bg-accent/10 text-accent" },
   ];
 
@@ -193,7 +193,7 @@ function ProjectStory({ project, t }: { project: ProjectData; t: Translator }) {
                     <Icon name={part.icon} className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{part.step}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{part.step}</p>
                     <h2 className="font-display text-xl font-bold text-slate-900">{part.label}</h2>
                   </div>
                 </div>
@@ -351,7 +351,7 @@ function ProjectNav({ current, ctx }: { current: ProjectData; ctx: Ctx }) {
                 <ProjectImage src={project.cover} alt="" className="object-cover object-top" sizes="112px" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-slate-400 ${isNext ? "sm:justify-end" : ""}`}>
+                <span className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-slate-500 ${isNext ? "sm:justify-end" : ""}`}>
                   {!isNext && <Icon name="arrow-right" className="h-3.5 w-3.5 rotate-180" />}
                   {label}
                   {isNext && <Icon name="arrow-right" className="h-3.5 w-3.5" />}

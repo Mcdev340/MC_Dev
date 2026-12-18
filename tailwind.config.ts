@@ -27,14 +27,17 @@ const config: Config = {
         /* Gris : l'échelle s'inverse en mode sombre (textes clairs, bordures foncées) */
         slate: Object.fromEntries(SLATE_SHADES.map((shade) => [shade, v(`slate-${shade}`)])),
         /* Bleu nuit : confiance (titres, liens, icônes) ; bleu clair en mode sombre */
-        accent: {
-          DEFAULT: v("c-accent"),
-          soft: "#3B82F6"
-        },
+        accent: v("c-accent"),
         /* Orange soleil : réservé aux boutons d'action */
         cta: {
           DEFAULT: "#F97316",
-          dark: "#EA580C"
+          dark: "#EA580C",
+          /* Texte posé sur l'orange : bleu nuit fixe, il ne s'inverse pas en
+             mode sombre (6,4:1 ; le blanc n'atteignait que 2,8:1) */
+          ink: "#0F172A",
+          /* Orange pour du texte ou une icône sur fond clair ou sombre : plus
+             foncé en mode clair pour rester lisible (voir globals.css) */
+          strong: v("c-cta-strong")
         },
         /* Vert émeraude : croissance, succès */
         success: "#10B981",

@@ -182,7 +182,7 @@ function HeroPhoto({ t }: { t: Translator }) {
         />
       </div>
       <p className="absolute -left-3 bottom-6 inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-sm font-semibold text-slate-900 shadow-lift">
-        <Icon name="map-pin" className="h-4 w-4 text-cta" />
+        <Icon name="map-pin" className="h-4 w-4 text-cta-strong" />
         {t("Dakar, Sénégal", "Dakar, Senegal")}
       </p>
       <p className="absolute -right-3 top-6 rounded-full bg-gold px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-[#0f172a] shadow-lift">
@@ -267,7 +267,7 @@ function Story({ t }: { t: Translator }) {
       <div className="container-page">
         <div className="mx-auto max-w-3xl space-y-8">
           <Reveal className="space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-wide text-cta-dark dark:text-cta">{t("Mon histoire", "My story")}</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-cta-strong">{t("Mon histoire", "My story")}</p>
             <h2 className="section-title">
               {t(
                 "Mettre la technologie au service des entreprises d'ici.",
@@ -306,7 +306,7 @@ function Values({ values, t }: { values: Content["values"]; t: Translator }) {
     <section className="section border-y border-slate-200 bg-surface">
       <div className="container-page space-y-10">
         <Reveal className="space-y-3 text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-cta-dark dark:text-cta">{t("Mes valeurs", "My values")}</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-cta-strong">{t("Mes valeurs", "My values")}</p>
           <h2 className="section-title">{t("Ma façon de travailler", "How I work")}</h2>
           <p className="section-lead mx-auto">
             {t(
@@ -410,12 +410,12 @@ function TimelineCard({ item, t }: { item: TimelineItem; t: Translator }) {
   return (
     <article className={`flex h-full flex-col gap-3 rounded-2xl border p-6 ${tone}`}>
       <div className="flex items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-cta-dark dark:text-cta">
+        <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-cta-strong">
           <Icon name="clock" className="h-4 w-4" />
           {item.period}
         </p>
         {item.current && (
-          <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+          <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-400">
             {t("En cours", "Current")}
           </span>
         )}

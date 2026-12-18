@@ -107,11 +107,11 @@ function ServicesNav({ data }: { data: PageData }) {
                 </span>
                 <span className="font-display font-bold">{service.shortName}</span>
               </span>
-              <span className="hidden text-sm leading-relaxed text-blue-100 sm:block">
+              <span className="hidden text-sm leading-relaxed text-blue-50 sm:block">
                 {service.summary}
               </span>
               <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-gold sm:ml-0 sm:mt-auto">
-                <span className="sr-only sm:not-sr-only">{t("Voir le détail", "See details")}</span>
+                <span className="sr-only text-white sm:not-sr-only">{t("Voir le détail", "See details")}</span>
                 <Icon
                   name="arrow-right"
                   className="h-4 w-4 rotate-90 transition-transform group-hover:translate-y-0.5"
@@ -168,7 +168,7 @@ function ServiceIntro({ service, position, data }: { service: Service; position:
         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-lift dark:bg-blue-600">
           <Icon name={service.icon} className="h-7 w-7" />
         </span>
-        <p className="text-sm font-semibold uppercase tracking-wide text-cta-dark dark:text-cta">
+        <p className="text-sm font-semibold uppercase tracking-wide text-cta-strong">
           {t(`Service ${position} sur ${data.services.length}`, `Service ${position} of ${data.services.length}`)}
         </p>
       </div>
@@ -365,7 +365,7 @@ function PackSection({ data }: { data: PageData }) {
         <Reveal>
           <div className="grid items-center gap-8 rounded-3xl bg-accent/5 p-6 ring-1 ring-accent/10 sm:p-10 lg:grid-cols-[1fr_auto] lg:gap-12">
             <div className="space-y-4">
-              <p className="text-sm font-semibold uppercase tracking-wide text-cta-dark dark:text-cta">
+              <p className="text-sm font-semibold uppercase tracking-wide text-cta-strong">
                 {t("Combiner les services", "Combine the services")}
               </p>
               <h2 className="section-title">

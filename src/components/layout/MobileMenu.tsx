@@ -45,13 +45,13 @@ function MenuLink({ href, label, icon, active = false, onClick }: MenuLinkProps)
       aria-current={active ? "page" : undefined}
       className={`group flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
         active
-          ? "bg-cta font-semibold text-white shadow-lg shadow-cta/25"
+          ? "bg-cta font-semibold text-cta-ink shadow-lg shadow-cta/25"
           : "font-medium text-blue-100/75 hover:bg-white/5 hover:text-white"
       }`}
     >
       <Icon
         name={icon}
-        className={`h-5 w-5 shrink-0 ${active ? "text-white" : "text-blue-200/60 group-hover:text-white"}`}
+        className={`h-5 w-5 shrink-0 ${active ? "text-cta-ink" : "text-blue-200/60 group-hover:text-white"}`}
       />
       <span className="flex-1">{label}</span>
     </Link>

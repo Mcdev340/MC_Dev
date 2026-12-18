@@ -164,7 +164,7 @@ export default async function HomePage() {
             {painPoints.map((pain, i) => (
               <Reveal key={pain.text} delay={i * 100}>
                 <div className="card card-hover h-full p-6 sm:p-8 space-y-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cta/10 text-cta">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cta/10 text-cta-strong">
                     <Icon name={pain.icon} />
                   </span>
                   <p className="text-lg font-semibold text-slate-900 leading-snug">
@@ -288,7 +288,7 @@ export default async function HomePage() {
               <li key={step.title}>
                 <Reveal delay={i * 100} className="h-full">
                   <div className="h-full rounded-2xl border border-slate-200 bg-background p-6 space-y-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-cta font-display font-bold text-white">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-cta font-display font-bold text-cta-ink">
                       {i + 1}
                     </span>
                     <h3 className="font-display text-lg font-bold text-slate-900">{step.title}</h3>

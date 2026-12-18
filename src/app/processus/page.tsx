@@ -59,7 +59,7 @@ function PhaseOverview({ phases, t }: { phases: Phase[]; t: Translator }) {
               href={`#phase-${phase.id}`}
               className="group flex h-full items-center gap-4 rounded-2xl border border-slate-200 bg-background px-4 py-3.5 transition hover:border-accent/30 hover:bg-surface hover:shadow-soft"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cta/10 font-display text-lg font-extrabold text-cta transition group-hover:bg-cta group-hover:text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cta/10 font-display text-lg font-extrabold text-cta-strong transition group-hover:bg-cta group-hover:text-cta-ink">
                 {i + 1}
               </span>
               <span className="min-w-0">
@@ -86,7 +86,7 @@ function StepCard({ step, stepCount, t }: { step: ProcessStep; stepCount: number
         <article className="card card-hover p-6 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-cta">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cta-strong">
                 {t(`Étape ${step.id} sur ${stepCount}`, `Step ${step.id} of ${stepCount}`)}
               </p>
               <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-slate-900">
@@ -136,7 +136,7 @@ function PhaseSection({
   return (
     <div id={`phase-${phase.id}`} className="scroll-mt-28 space-y-6">
       <Reveal className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <span className="rounded-full bg-cta/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cta">
+        <span className="rounded-full bg-cta/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cta-strong">
           {t(`Temps ${index + 1}`, `Stage ${index + 1}`)}
         </span>
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">{phase.title}</h2>

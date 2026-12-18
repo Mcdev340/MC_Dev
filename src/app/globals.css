@@ -9,6 +9,8 @@
   --c-fg: 15 23 42;
   --c-surface: 255 255 255;
   --c-accent: 30 58 138;
+  /* Orange des sur-titres et icônes : #C2410C, lisible sur fond clair */
+  --c-cta-strong: 194 65 12;
   --slate-50: 248 250 252;
   --slate-100: 241 245 249;
   --slate-200: 226 232 240;
@@ -29,6 +31,7 @@
   --c-fg: 226 232 240;
   --c-surface: 16 24 42;
   --c-accent: 147 197 253;
+  --c-cta-strong: 249 115 22;
   --slate-50: 13 20 36;
   --slate-100: 27 37 58;
   --slate-200: 39 51 74;
@@ -89,9 +92,9 @@ body {
   @apply inline-flex items-center rounded-full border border-slate-200 px-4 py-2 text-sm font-medium uppercase tracking-wide;
 }
 
-/* Bouton principal : orange, réservé aux actions */
+/* Bouton principal : orange, réservé aux actions ; texte bleu nuit (lisible) */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-soft transition hover:bg-cta-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 min-h-[44px];
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm sm:text-base font-semibold text-cta-ink shadow-soft transition hover:bg-cta-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 min-h-[44px];
 }
 
 /* Bouton secondaire : contour bleu nuit */
@@ -110,8 +113,9 @@ body {
 }
 
 /* Dégradé bleu nuit du haut de la page principale */
+/* Fin en #2563eb (et non #3b82f6) : le texte jaune et bleu pâle y reste lisible */
 .hero-gradient {
-  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 45%, #3b82f6 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 45%, #2563eb 100%);
 }
 .dark .hero-gradient {
   background: linear-gradient(135deg, #0b1a3a 0%, #1e3a8a 50%, #1d4ed8 100%);
@@ -250,8 +254,8 @@ select.contact-input option {
   width: 100%;
   border: none;
   cursor: pointer;
-  background: #f97316;
-  color: white;
+  background: theme("colors.cta.DEFAULT");
+  color: theme("colors.cta.ink");
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,

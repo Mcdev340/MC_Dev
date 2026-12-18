@@ -54,7 +54,7 @@ export function HeroFacts({ items }: { items: HeroFact[] }) {
           key={item.label}
           className="flex flex-col-reverse rounded-2xl bg-white/10 px-4 py-4 ring-1 ring-white/15 backdrop-blur-sm"
         >
-          <dt className="text-sm text-blue-100">{item.label}</dt>
+          <dt className="text-sm text-blue-50">{item.label}</dt>
           <dd className="font-display text-2xl sm:text-3xl font-extrabold text-gold">{item.value}</dd>
         </div>
       ))}

@@ -198,7 +198,7 @@ export default async function ContactPage() {
           <ol className="grid gap-4 sm:grid-cols-3">
             {nextSteps.map((step, i) => (
               <li key={step} className="card p-6 text-center space-y-3">
-                <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-cta font-display font-bold text-white">
+                <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-cta font-display font-bold text-cta-ink">
                   {i + 1}
                 </span>
                 <p className="font-semibold text-slate-900">{step}</p>

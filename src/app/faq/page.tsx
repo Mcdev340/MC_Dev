@@ -108,7 +108,7 @@ function FaqQuestion({ item, number }: { item: FaqItem; number: number }) {
           {item.question}
         </span>
         <span
-          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent transition-all duration-300 group-open:rotate-45 group-open:bg-cta group-open:text-white"
+          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent transition-all duration-300 group-open:rotate-45 group-open:bg-cta group-open:text-cta-ink"
           aria-hidden
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round">
@@ -156,7 +156,7 @@ function FaqGroup({
           <Icon name={group.icon} className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent-soft dark:text-blue-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
             {t(`Thème ${index + 1} sur ${groupCount}`, `Topic ${index + 1} of ${groupCount}`)}
           </p>
           <h2 className="mt-0.5 font-display text-xl sm:text-2xl font-bold text-slate-900">
@@ -164,7 +164,7 @@ function FaqGroup({
           </h2>
           <p className="mt-1 text-sm sm:text-base text-slate-500">{group.intro}</p>
         </div>
-        <span className="hidden sm:inline-flex shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
+        <span className="hidden sm:inline-flex shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
           {group.items.length} question{group.items.length > 1 ? "s" : ""}
         </span>
       </Reveal>
