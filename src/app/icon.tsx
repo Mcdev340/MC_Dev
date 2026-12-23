@@ -22,10 +22,10 @@ const fallbackStyle = {
   borderRadius: 4,
 };
 
-// Logo agrandi dans le favicon : on lit logo1.png et on l’affiche en zoom (44px dans 32px) pour remplir l’icône
+// Logo agrandi dans le favicon : on lit logo-192.png et on l’affiche en zoom (44px dans 32px) pour remplir l’icône
 function getLogoDataUrl(): string {
   try {
-    const path = join(process.cwd(), "public", "logo1.png");
+    const path = join(process.cwd(), "public", "logo-192.png");
     const buffer = readFileSync(path);
     return `data:image/png;base64,${buffer.toString("base64")}`;
   } catch {

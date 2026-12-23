@@ -27,6 +27,11 @@ export type ProjectData = {
   badge: "Projet client" | "Projet pilote" | "Projet personnel";
   /** Lien vers le site en ligne, s'il est vérifiable. */
   liveUrl?: string;
+  /**
+   * Aperçu quand on partage la fiche (WhatsApp, Facebook…) : JPG de 1200 × 630,
+   * moins de 300 Ko. Sans lui, l'image générale du site est utilisée.
+   */
+  shareImage?: string;
   category:
     | "Sites web professionnels"
     | "Applications métier"
@@ -81,51 +86,6 @@ export const categories: ProjectData["category"][] = [
 
 const projectSources: ProjectSource[] = [
   {
-    id: "bigitalis",
-    slug: "bigitalis",
-    title: "Bigitalis",
-    tagline: {
-      fr: "Site vitrine premium pour une agence digitale B2B, conçu pour rassurer les prospects et générer des prises de contact qualifiées.",
-      en: "A premium website for a B2B digital agency, built to reassure prospects and generate qualified inquiries.",
-    },
-    cover: "/projects/Bigitalis/page-1.png",
-    hero: "/projects/Bigitalis/page-1.png",
-    images: [
-      "/projects/Bigitalis/page-1.png",
-      "/projects/Bigitalis/page-2.png",
-      "/projects/Bigitalis/page-3.png",
-      "/projects/Bigitalis/page-4.png",
-      "/projects/Bigitalis/page-5.png",
-    ],
-    stack: ["React", "Next.js", "Tailwind CSS"],
-    problem: {
-      fr: "Bigitalis est une agence spécialisée en solutions digitales et business qui disposait d’un site ancien, peu clair sur ses offres et peu adapté au mobile. Les prospects ne comprenaient pas rapidement la valeur ajoutée de l’agence, et le site générait très peu de demandes de contact. Il fallait une vitrine à la hauteur de leur positionnement premium.",
-      en: "Bigitalis is an agency specializing in digital and business solutions. Its old website was unclear about its services and poorly suited to mobile. Prospects didn't quickly grasp the agency's added value, and the site generated very few inquiries. It needed a showcase that matched its premium positioning.",
-    },
-    solution: {
-      fr: "Nous avons repensé entièrement le site vitrine pour structurer l’offre autour des besoins réels des clients : conseil, développement, data. Le nouveau site met en avant les services clés, les cas clients et les preuves sociales, avec une page d’accueil orientée conversion. Le design, moderne et épuré, est optimisé pour le mobile et les performances. Un parcours de contact simple a été mis en place (CTA clairs, formulaires courts) afin de faciliter la prise de rendez-vous et renforcer la crédibilité auprès des décideurs.",
-      en: "We completely redesigned the website to organize the offer around customers' real needs: consulting, development, data. The new site highlights the key services, client cases and social proof, with a conversion-focused home page. The clean, modern design is optimized for mobile and performance. A simple contact path (clear calls to action, short forms) makes booking a meeting easy and builds credibility with decision-makers.",
-    },
-    results: {
-      fr: [
-        "Compréhension immédiate des services grâce à une navigation claire",
-        "Image de marque renforcée et alignée avec le positionnement premium de l’agence",
-        "Hausse du nombre de demandes de contact via le site après mise en ligne",
-        "Base solide pour lancer des campagnes de prospection et de trafic ciblé",
-      ],
-      en: [
-        "Services understood at a glance thanks to clear navigation",
-        "A stronger brand image, aligned with the agency's premium positioning",
-        "More inquiries through the website after launch",
-        "A solid base for prospecting and targeted traffic campaigns",
-      ],
-    },
-    featured: true,
-    badge: "Projet client",
-    liveUrl: "https://bigitalis.com/",
-    category: "Sites web professionnels",
-  },
-  {
     id: "optima-ia",
     slug: "optima-ia",
     title: "Optima IA",
@@ -168,52 +128,7 @@ const projectSources: ProjectSource[] = [
     featured: true,
     badge: "Projet client",
     liveUrl: "https://www.optimaia.sn/",
-    category: "Sites web professionnels",
-  },
-  {
-    id: "cabinet-expertise",
-    slug: "cabinet-expertise",
-    title: "Cabinet Expertise",
-    tagline: {
-      fr: "Site vitrine professionnel pour un cabinet de conseil, conçu pour valoriser l’expertise et faciliter la prise de contact avec les décideurs.",
-      en: "A professional website for a consulting firm, built to showcase its expertise and make it easy for decision-makers to get in touch.",
-    },
-    cover: "/projects/cabinet-expertise/page 1.png",
-    hero: "/projects/cabinet-expertise/page 1.png",
-    images: [
-      "/projects/cabinet-expertise/page 1.png",
-      "/projects/cabinet-expertise/page 2.png",
-      "/projects/cabinet-expertise/page 3.png",
-      "/projects/cabinet-expertise/page 4.png",
-      "/projects/cabinet-expertise/page 5.png",
-      "/projects/cabinet-expertise/page 6.png",
-      "/projects/cabinet-expertise/page 7.png",
-    ],
-    stack: ["React", "Next.js", "Tailwind CSS"],
-    problem: {
-      fr: "Un cabinet de conseil en stratégie avait besoin d’une vitrine en ligne à la hauteur de son positionnement. L’ancien site était obsolète et ne reflétait pas la qualité des services proposés. Il fallait une présence digitale claire, rassurante et orientée conversion pour attirer des clients qualifiés.",
-      en: "A strategy consulting firm needed an online showcase that matched its positioning. The old website was outdated and didn't reflect the quality of its services. It needed a clear, reassuring, conversion-focused online presence to attract qualified clients.",
-    },
-    solution: {
-      fr: "Nous avons conçu un site vitrine moderne et épuré mettant en avant l’expertise du cabinet, ses domaines d’intervention et ses références. La navigation est intuitive, le design professionnel renforce la crédibilité, et les appels à l’action stratégiquement placés facilitent les prises de contact. Le site est responsive, performant et optimisé pour le référencement.",
-      en: "We designed a clean, modern website highlighting the firm's expertise, its areas of work and its references. Navigation is intuitive, the professional design builds credibility, and well-placed calls to action make it easy to get in touch. The site is responsive, fast and optimized for search engines.",
-    },
-    results: {
-      fr: [
-        "Image de marque renforcée et alignée avec le positionnement premium",
-        "Augmentation des demandes de contact via le site",
-        "Présence digitale professionnelle et rassurante pour les prospects",
-        "Base solide pour les campagnes de prospection et de notoriété",
-      ],
-      en: [
-        "A stronger brand image, aligned with the premium positioning",
-        "More inquiries through the website",
-        "A professional, reassuring online presence for prospects",
-        "A solid base for prospecting and awareness campaigns",
-      ],
-    },
-    featured: false,
-    badge: "Projet personnel",
+    shareImage: "/projects/optima-ia/og.jpg",
     category: "Sites web professionnels",
   },
 ];

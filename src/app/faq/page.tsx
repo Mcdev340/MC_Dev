@@ -7,20 +7,21 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { PageHero } from "@/components/ui/PageHero";
 import { getT } from "@/lib/i18n-server";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import type { Lang, Translator } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
-    title: t(
-      "FAQ – Vos questions avant de travailler ensemble",
-      "FAQ – Your questions before working together",
-    ),
+  const { lang, t } = await getT();
+  return pageMetadata({
+    lang,
+    path: "/faq",
+    title: t("FAQ – Vos questions avant de travailler ensemble", "FAQ – Your questions before working together"),
     description: t(
-      "Propriété du site, délais, paiement par Wave ou Orange Money, frais après la livraison, assistant WhatsApp en wolof : les réponses claires avant de lancer votre projet.",
-      "Website ownership, timelines, payment by Wave or Orange Money, costs after delivery, a WhatsApp assistant in Wolof: clear answers before you start your project.",
+      "Propriété du site, délais, paiement par Wave ou Orange Money, frais après la livraison, assistant en wolof : les réponses avant de lancer votre projet.",
+      "Website ownership, timelines, payment by Wave or Orange Money, costs after delivery, a Wolof-speaking assistant: answers before you start your project.",
     ),
-  };
+  });
 }
 
 type FaqGroupConfig = {
@@ -238,6 +239,7 @@ export default async function FaqPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd lang={lang} trail={[{ name: "FAQ", path: "/faq" }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

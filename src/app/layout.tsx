@@ -11,6 +11,8 @@ import { LangProvider } from "@/components/i18n/LangProvider";
 import { getLang } from "@/lib/i18n-server";
 import { tr } from "@/lib/i18n";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { getSiteDescription, ogLocale } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,40 +28,32 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-display",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
-
+/**
+ * Métadonnées par défaut. Chaque page donne les siennes avec pageMetadata()
+ * (lib/seo.ts) ; l'image de partage vient de app/opengraph-image.tsx.
+ */
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const t = tr(lang);
-  const siteTitle = t(
-    "MC Dev – Votre business mérite d'être vu, trouvé et choisi",
-    "MC Dev – Your business deserves to be seen, found and chosen",
-  );
-  const siteDescription = t(
-    "Sites web, applications mobiles, automatisation et intelligence artificielle : j'aide les entreprises, commerçants et entrepreneurs du Sénégal à gagner du temps et des clients grâce au numérique.",
-    "Websites, mobile apps, automation and artificial intelligence: I help businesses, shop owners and entrepreneurs in Senegal save time and win customers with digital tools.",
-  );
+  const siteTitle = t("MC Dev – Sites web, applications et IA à Dakar", "MC Dev – Websites, apps and AI in Dakar");
+  const siteDescription = getSiteDescription(t);
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: t(
-        "MC Dev – Sites web, applications et IA à Dakar | Moussa Kathieuness Corréa",
-        "MC Dev – Websites, apps and AI in Dakar | Moussa Kathieuness Corréa",
-      ),
-      template: "%s | MC Dev",
+      default: siteTitle,
+      template: `%s | ${SITE_NAME}`,
     },
     description: siteDescription,
     openGraph: {
       type: "website",
-      locale: t("fr_FR", "en_US"),
-      siteName: "MC Dev",
+      locale: ogLocale(lang),
+      siteName: SITE_NAME,
       title: siteTitle,
       description: siteDescription,
-      images: ["/logo1.png"],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: siteTitle,
       description: siteDescription,
     },
@@ -76,7 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
         { url: "/icon", sizes: "32x32", type: "image/png" },
         { url: "/icon", sizes: "48x48", type: "image/png" },
       ],
-      apple: "/logo1.png",
+      apple: "/logo-192.png",
     },
   };
 }

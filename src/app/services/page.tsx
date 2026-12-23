@@ -12,19 +12,21 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/ui/PageHero";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { SavingBadge } from "@/components/ui/SavingBadge";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
-    title: t(
-      "Services – Sites web, applications mobiles, automatisation et IA",
-      "Services – Websites, mobile apps, automation and AI",
-    ),
+  const { lang, t } = await getT();
+  return pageMetadata({
+    lang,
+    path: "/services",
+    title: t("Création de site web, application mobile et IA", "Website, mobile app and AI development"),
     description: t(
-      "Développement web, développement mobile, automatisation et intelligence artificielle à Dakar : des outils numériques simples qui font gagner du temps et des clients.",
+      "Développement web, applications mobiles, automatisation et intelligence artificielle à Dakar : des outils simples qui font gagner du temps et des clients.",
       "Web development, mobile development, automation and artificial intelligence in Dakar: simple digital tools that save time and win customers.",
     ),
-  };
+  });
 }
 
 /** Liens de chaque service vers la page Tarifs et vers les réalisations. */
@@ -345,6 +347,7 @@ function PackPrice({ pack, t }: { pack: PricingItem; t: Translator }) {
     <div className="hero-gradient rounded-2xl p-6 text-center text-white shadow-lift lg:min-w-[18rem]">
       {pack.price.from && <p className="text-sm text-blue-100">{t("À partir de", "From")}</p>}
       <p className="mt-1 font-display text-3xl font-extrabold text-gold">{pack.price.amount}</p>
+      {pack.saving && <SavingBadge saving={pack.saving} inverted className="mt-3" />}
       <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-sm text-blue-50">
         <Icon name="clock" className="h-4 w-4" />
         {pack.delay}
@@ -447,6 +450,7 @@ export default async function ServicesPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd lang={lang} trail={[{ name: "Services", path: "/services" }]} />
       <PageHero
         icon="briefcase"
         eyebrow="Services"

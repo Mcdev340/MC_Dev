@@ -8,20 +8,24 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { getT } from "@/lib/i18n-server";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import type { Lang, Translator } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
+  const { lang, t } = await getT();
+  return pageMetadata({
+    lang,
+    path: "/a-propos",
     title: t(
-      "À propos – Moussa Kathieuness Corréa, fondateur de MC Dev",
-      "About – Moussa Kathieuness Corréa, founder of MC Dev",
+      "Moussa Kathieuness Corréa – Développeur web à Dakar",
+      "Moussa Kathieuness Corréa – Web developer in Dakar",
     ),
     description: t(
       "Développeur web et mobile, spécialiste IA et automatisation à Dakar. Mon principe : partir de votre problème concret, pas de la technologie.",
       "Web and mobile developer, AI and automation specialist in Dakar. My principle: start from your real problem, not from the technology.",
     ),
-  };
+  });
 }
 
 type TimelineItem = {
@@ -495,6 +499,7 @@ export default async function AProposPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd lang={lang} trail={[{ name: t("À propos", "About"), path: "/a-propos" }]} />
       <AboutHero lang={lang} t={t} />
       <KeyFigures keyFigures={content.keyFigures} t={t} />
       <Story t={t} />

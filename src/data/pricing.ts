@@ -14,6 +14,14 @@ export type Price = {
   period?: string;
 };
 
+/** Économie d'un pack par rapport aux offres prises séparément. */
+export type Saving = {
+  /** « Économisez 50 000 FCFA ». */
+  label: string;
+  /** Par rapport à quoi l'économie est calculée. */
+  note: string;
+};
+
 export type PricingItem = {
   id: string;
   title: string;
@@ -23,12 +31,33 @@ export type PricingItem = {
   delay: string;
   /** Mise en avant visuelle (offre conseillée). */
   highlight?: boolean;
+  saving?: Saving;
 };
+
+/** Prix de départ en FCFA. L'économie du pack se calcule à partir d'eux. */
+const PRICE_FCFA = {
+  siteEssentiel: 250_000,
+  siteBusiness: 500_000,
+  packPresence: 450_000,
+  assistantWhatsapp: 250_000,
+  automatisation: 150_000,
+  suiviMensuel: 25_000,
+} as const;
+
+const PACK_SAVING_FCFA =
+  PRICE_FCFA.siteEssentiel + PRICE_FCFA.assistantWhatsapp - PRICE_FCFA.packPresence;
+
+/** 250000 → « 250 000 FCFA » (espaces insécables : le montant ne se coupe pas). */
+export function formatFcfa(amount: number): string {
+  const grouped = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  return `${grouped}\u00a0FCFA`;
+}
 
 export function getPricingItems(lang: Lang): PricingItem[] {
   const t = tr(lang);
   const onQuote = t("Sur devis", "On quote");
   const byProject = t("Selon le projet", "Depends on the project");
+  const packSaving = formatFcfa(PACK_SAVING_FCFA);
 
   return [
     {
@@ -50,7 +79,7 @@ export function getPricingItems(lang: Lang): PricingItem[] {
           "Basic Google SEO",
         ],
       ),
-      price: { from: true, amount: "250 000 FCFA" },
+      price: { from: true, amount: formatFcfa(PRICE_FCFA.siteEssentiel) },
       delay: t("2 à 3 semaines", "2 to 3 weeks"),
     },
     {
@@ -70,7 +99,7 @@ export function getPricingItems(lang: Lang): PricingItem[] {
           "Visitor statistics",
         ],
       ),
-      price: { from: true, amount: "450 000 FCFA" },
+      price: { from: true, amount: formatFcfa(PRICE_FCFA.siteBusiness) },
       delay: t("3 à 5 semaines", "3 to 5 weeks"),
     },
     {
@@ -80,9 +109,16 @@ export function getPricingItems(lang: Lang): PricingItem[] {
         ["Site Essentiel", "Assistant WhatsApp IA", "Fiche Google Business"],
         ["Essential Website", "AI WhatsApp assistant", "Google Business profile"],
       ),
-      price: { from: true, amount: "450 000 FCFA" },
+      price: { from: true, amount: formatFcfa(PRICE_FCFA.packPresence) },
       delay: t("4 à 6 semaines", "4 to 6 weeks"),
       highlight: true,
+      saving: {
+        label: t(`Économisez ${packSaving}`, `Save ${packSaving}`),
+        note: t(
+          "par rapport au site et à l'assistant pris séparément",
+          "compared with buying the website and the assistant separately",
+        ),
+      },
     },
     {
       id: "assistant-whatsapp",
@@ -101,7 +137,7 @@ export function getPricingItems(lang: Lang): PricingItem[] {
           "Hands off to a human when needed",
         ],
       ),
-      price: { from: true, amount: "250 000 FCFA" },
+      price: { from: true, amount: formatFcfa(PRICE_FCFA.assistantWhatsapp) },
       delay: t("2 à 4 semaines", "2 to 4 weeks"),
     },
     {
@@ -119,7 +155,7 @@ export function getPricingItems(lang: Lang): PricingItem[] {
           "Automatically generated reports",
         ],
       ),
-      price: { from: true, amount: "150 000 FCFA" },
+      price: { from: true, amount: formatFcfa(PRICE_FCFA.automatisation) },
       delay: t("1 à 3 semaines", "1 to 3 weeks"),
     },
     {
@@ -159,7 +195,7 @@ export function getPricingItems(lang: Lang): PricingItem[] {
         ["Hébergement", "Mises à jour", "Sécurité", "Ajustements de l'assistant"],
         ["Hosting", "Updates", "Security", "Assistant tweaks"],
       ),
-      price: { from: true, amount: "25 000 FCFA", period: t("/ mois", "/ month") },
+      price: { from: true, amount: formatFcfa(PRICE_FCFA.suiviMensuel), period: t("/ mois", "/ month") },
       delay: t("Sans engagement long", "No long-term commitment"),
     },
   ];

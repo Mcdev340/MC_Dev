@@ -37,7 +37,6 @@ const testimonialSources: TestimonialSource[] = [
     role: "CEO",
     company: "Bigitalis",
     companyUrl: "https://bigitalis.com/",
-    projectSlug: "bigitalis",
   },
 ];
 

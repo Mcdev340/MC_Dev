@@ -28,9 +28,9 @@ export function ProjectImage({
       sizes={sizes}
       priority={priority}
       loading={priority ? "eager" : "lazy"}
-      // Pour les nombreuses captures d'écran de projets, on évite
-      // l'optimisation et le blur pour réduire le travail côté serveur.
-      unoptimized={isProjectImage}
+      // Les captures sont optimisées par Next.js (redimensionnées à la taille
+      // affichée, en WebP/AVIF) : un PNG de 1 Mo devient quelques dizaines de Ko.
+      // Pas de flou d'attente pour elles (il faudrait une miniature par image).
       placeholder={isProjectImage ? "empty" : "blur"}
     />
   );

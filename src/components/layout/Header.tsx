@@ -22,12 +22,10 @@ export async function Header() {
         >
           <span className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full dark:bg-white">
             <Image
-              src="/logo1.png"
+              src="/logo-192.png"
               alt="MC Dev"
-              width={224}
-              height={224}
-              quality={100}
-              unoptimized
+              width={192}
+              height={192}
               className="h-full w-full object-contain"
               priority
               sizes="48px"

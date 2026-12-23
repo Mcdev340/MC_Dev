@@ -14,20 +14,21 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { HeroFacts, PageHero } from "@/components/ui/PageHero";
 import { getT } from "@/lib/i18n-server";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import type { Lang, Translator } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
-    title: t(
-      "Processus – Comment nous allons travailler ensemble",
-      "Process – How we will work together",
-    ),
+  const { lang, t } = await getT();
+  return pageMetadata({
+    lang,
+    path: "/processus",
+    title: t("Processus – Comment nous allons travailler ensemble", "Process – How we will work together"),
     description: t(
       "7 étapes claires, de l'échange découverte au suivi : vous validez chaque étape, un point chaque semaine sur WhatsApp, 30 jours de corrections offertes.",
       "7 clear steps, from the discovery call to ongoing support: you approve every step, a weekly update on WhatsApp, 30 days of free fixes.",
     ),
-  };
+  });
 }
 
 /** Les phases avec leurs étapes, dans l'ordre. */
@@ -201,6 +202,7 @@ export default async function ProcessusPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd lang={lang} trail={[{ name: t("Processus", "Process"), path: "/processus" }]} />
       <PageHero
         icon="trending-up"
         eyebrow={t("Processus", "Process")}

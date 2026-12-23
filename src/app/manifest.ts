@@ -1,7 +1,5 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
-
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "MC Dev – Moussa Kathieuness Corréa",
@@ -15,13 +13,13 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "fr",
     icons: [
       {
-        src: "/logo1.png",
+        src: "/logo-192.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/logo1.png",
+        src: "/logo-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",

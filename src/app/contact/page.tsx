@@ -12,16 +12,20 @@ import {
   whatsappLink,
 } from "@/lib/constants";
 import { getT } from "@/lib/i18n-server";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
-    title: t("Contact – Parlons de votre projet", "Contact – Let's talk about your project"),
+  const { lang, t } = await getT();
+  return pageMetadata({
+    lang,
+    path: "/contact",
+    title: t("Contact – Devis gratuit pour votre projet web", "Contact – Free quote for your web project"),
     description: t(
       "Une question, une idée, un besoin précis ? Écrivez-moi sur WhatsApp ou via le formulaire : réponse sous 24 h, devis sous 48 h, sans engagement.",
       "A question, an idea, a specific need? Message me on WhatsApp or through the form: reply within 24 h, quote within 48 h, no commitment.",
     ),
-  };
+  });
 }
 
 type ContactLine = {
@@ -87,6 +91,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd lang={lang} trail={[{ name: "Contact", path: "/contact" }]} />
       <PageHero
         icon="message"
         eyebrow={t("Contact · réponse sous 24 h", "Contact · reply within 24 h")}

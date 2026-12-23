@@ -20,6 +20,8 @@ import { ProjectGallery } from "@/components/portfolio/ProjectGallery";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,15 +34,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, t } = await getT();
   const project = getProjectBySlug(slug, lang);
   if (!project) return { title: t("Projet non trouvé", "Project not found") };
-  return {
-    title: `${project.title} – ${t("Réalisation", "Project")}`,
+  return pageMetadata({
+    lang,
+    path: `/portfolio/${project.slug}`,
+    title: `${project.title} – ${categoryLabel(project.category, lang)}`,
     description: project.tagline,
-    openGraph: {
-      title: `${project.title} | MC Dev`,
-      description: project.tagline,
-      images: [project.hero],
-    },
-  };
+    image: project.shareImage
+      ? { url: project.shareImage, width: 1200, height: 630, alt: project.title }
+      : undefined,
+  });
 }
 
 /** Haut de page bleu nuit : retour, nature du projet, titre et actions. */
@@ -384,6 +386,13 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        lang={lang}
+        trail={[
+          { name: t("Réalisations", "Work"), path: "/portfolio" },
+          { name: project.title, path: `/portfolio/${project.slug}` },
+        ]}
+      />
       <ProjectHero project={project} ctx={ctx} />
       <HeroScreenshot project={project} address={address} t={t} />
       <ProjectFacts project={project} domain={domain} ctx={ctx} />

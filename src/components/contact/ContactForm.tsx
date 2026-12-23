@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
+import emailjs, { EmailJSResponseStatus } from "@emailjs/browser";
 import { EMAIL, getWhatsappMessages, whatsappLink } from "@/lib/constants";
 import { getServices } from "@/data/services";
 import { useLang } from "@/components/i18n/LangProvider";
@@ -131,7 +131,10 @@ export function ContactForm() {
       setState("success");
       form.reset();
     } catch (err) {
-      console.error("[Contact] Erreur EmailJS:", err);
+      // EmailJS renvoie un objet { status, text } : on l'affiche en clair
+      // (ex. « 400 The service ID not found » si l'identifiant est faux).
+      const detail = err instanceof EmailJSResponseStatus ? `${err.status} ${err.text}` : err;
+      console.error("[Contact] Erreur EmailJS :", detail);
       setState("error");
     }
   }

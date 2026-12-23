@@ -12,18 +12,20 @@ import { ProjectBadge } from "@/components/portfolio/ProjectBadge";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { getSiteDescription, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
-    title: {
-      absolute: t(
-        "MC Dev – Votre business mérite d'être vu, trouvé et choisi",
-        "MC Dev – Your business deserves to be seen, found and chosen",
-      ),
-    },
-    alternates: { canonical: "/" },
-  };
+  const { lang, t } = await getT();
+  return pageMetadata({
+    lang,
+    path: "/",
+    absoluteTitle: true,
+    title: t(
+      "Création de sites web et applications à Dakar | MC Dev",
+      "Website and app development in Dakar | MC Dev",
+    ),
+    description: getSiteDescription(t),
+  });
 }
 
 const FEATURED_PROJECT_COUNT = 3;
@@ -40,7 +42,7 @@ export default async function HomePage() {
     { icon: "map-pin", label: t("Basé à Dakar", "Based in Dakar") },
     { icon: "file-text", label: t("Devis gratuit", "Free quote") },
     { icon: "wallet", label: t("Paiement Wave et Orange Money", "Wave and Orange Money payments") },
-    { icon: "shield", label: t("Le site vous appartient à 100 %", "The website is 100% yours") },
+    { icon: "shield", label: t("Le site vous appartient à 100\u00a0%", "The website is 100% yours") },
   ];
 
   const painPoints: { icon: IconName; text: string }[] = [
@@ -128,7 +130,7 @@ export default async function HomePage() {
               <div className="rounded-2xl bg-surface px-4 py-3 text-slate-900 shadow-lift motion-safe:animate-float motion-safe:[animation-delay:-2.5s]">
                 <p className="flex items-center gap-2 text-sm font-semibold">
                   <Icon name="shield" className="h-5 w-5 text-accent" />
-                  {t("Tout vous appartient", "Everything is yours")}
+                  {t("Le site vous appartient à 100\u00a0%", "The website is 100% yours")}
                 </p>
               </div>
             </div>

@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
 import { EMAIL } from "@/lib/constants";
 import { getT } from "@/lib/i18n-server";
+import { Icon } from "@/components/ui/Icon";
+import { LEGAL_TEXT_LINK, LegalPage, LegalSection } from "@/components/legal/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
+  const { lang, t } = await getT();
+  return pageMetadata({
+    lang,
+    path: "/politique-de-confidentialite",
+    noindex: true,
     title: t("Politique de confidentialité", "Privacy policy"),
-    robots: { index: false, follow: true },
-  };
+    description: t(
+      "Ce que MC Dev fait des informations envoyées par le formulaire de contact : données collectées, durée de conservation et vos droits.",
+      "What MC Dev does with the information sent through the contact form: data collected, retention period and your rights.",
+    ),
+  });
 }
 
 export default async function PolitiqueConfidentialitePage() {
-  const { t } = await getT();
+  const { lang, t } = await getT();
 
   const collectedFields = t(
     [
@@ -33,70 +42,77 @@ export default async function PolitiqueConfidentialitePage() {
   );
 
   return (
-    <article className="container-page max-w-3xl py-12 sm:py-16 space-y-8 text-slate-700 leading-relaxed">
-      <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-        {t("Politique de confidentialité", "Privacy policy")}
-      </h1>
-
-      <section className="space-y-2">
-        <h2 className="font-display text-xl font-bold text-slate-900">
-          {t("Ce que je collecte", "What I collect")}
-        </h2>
+    <LegalPage
+      lang={lang}
+      t={t}
+      href="/politique-de-confidentialite"
+      icon="shield"
+      title={t(
+        <>
+          Politique de <span className="text-gold">confidentialité</span>
+        </>,
+        <>
+          Privacy <span className="text-gold">policy</span>
+        </>,
+      )}
+      lead={t(
+        "Ce que je fais des informations que vous m'envoyez, expliqué simplement.",
+        "What I do with the information you send me, explained simply.",
+      )}
+    >
+      <LegalSection icon="file-text" title={t("Ce que je collecte", "What I collect")}>
         <p>
           {t(
             "Quand vous remplissez le formulaire de contact, je reçois :",
             "When you fill in the contact form, I receive:",
           )}
         </p>
-        <ul className="list-disc pl-6 space-y-1">
+        <ul className="grid gap-2.5 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-100 sm:grid-cols-2 sm:p-5">
           {collectedFields.map((field) => (
-            <li key={field}>{field}</li>
+            <li key={field} className="flex gap-3">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
+                <Icon name="check" className="h-3.5 w-3.5" />
+              </span>
+              {field}
+            </li>
           ))}
         </ul>
-      </section>
+      </LegalSection>
 
-      <section className="space-y-2">
-        <h2 className="font-display text-xl font-bold text-slate-900">{t("Pourquoi", "Why")}</h2>
+      <LegalSection icon="help-circle" title={t("Pourquoi", "Why")}>
         <p>
           {t(
             "Uniquement pour vous recontacter et préparer votre devis, avec votre accord (la case à cocher du formulaire). Vos informations ne sont ni vendues ni partagées à des fins commerciales.",
             "Only to get back to you and prepare your quote, with your consent (the checkbox on the form). Your information is never sold or shared for commercial purposes.",
           )}
         </p>
-      </section>
+      </LegalSection>
 
-      <section className="space-y-2">
-        <h2 className="font-display text-xl font-bold text-slate-900">
-          {t("Comment elles circulent", "How it is transmitted")}
-        </h2>
+      <LegalSection icon="mail" title={t("Comment elles circulent", "How it is transmitted")}>
         <p>
           {t(
             "Le formulaire est transmis par e-mail grâce au service EmailJS. Si vous m'écrivez sur WhatsApp, l'échange passe par WhatsApp. Le site peut aussi mesurer les visites de façon statistique (Google Analytics, Meta Pixel) lorsque ces outils sont activés.",
             "The form is sent by email through the EmailJS service. If you write to me on WhatsApp, the conversation goes through WhatsApp. The website may also measure visits statistically (Google Analytics, Meta Pixel) when these tools are enabled.",
           )}
         </p>
-      </section>
+      </LegalSection>
 
-      <section className="space-y-2">
-        <h2 className="font-display text-xl font-bold text-slate-900">
-          {t("Combien de temps", "How long")}
-        </h2>
+      <LegalSection icon="clock" title={t("Combien de temps", "How long")}>
         <p>
           {t(
             "Vos informations sont conservées le temps de notre échange, puis au plus 3 ans après notre dernier contact, sauf si vous devenez client (elles suivent alors la durée de notre collaboration).",
             "Your information is kept for the duration of our exchange, then for at most 3 years after our last contact, unless you become a client (it then follows the length of our collaboration).",
           )}
         </p>
-      </section>
+      </LegalSection>
 
-      <section className="space-y-2">
-        <h2 className="font-display text-xl font-bold text-slate-900">{t("Vos droits", "Your rights")}</h2>
+      <LegalSection icon="check-circle" title={t("Vos droits", "Your rights")}>
         <p>
           {t(
             "Conformément à la loi sénégalaise n° 2008-12 sur la protection des données à caractère personnel, vous pouvez demander à consulter, corriger ou supprimer vos informations à tout moment en écrivant à",
             "In accordance with Senegalese law no. 2008-12 on the protection of personal data, you can ask to view, correct or delete your information at any time by writing to",
           )}{" "}
-          <a href={`mailto:${EMAIL}`} className="text-accent underline">
+          <a href={`mailto:${EMAIL}`} className={`${LEGAL_TEXT_LINK} [overflow-wrap:anywhere]`}>
             {EMAIL}
           </a>
           .{" "}
@@ -105,7 +121,7 @@ export default async function PolitiqueConfidentialitePage() {
             "You can also contact the Personal Data Protection Commission (CDP).",
           )}
         </p>
-      </section>
-    </article>
+      </LegalSection>
+    </LegalPage>
   );
 }

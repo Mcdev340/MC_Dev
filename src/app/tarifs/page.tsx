@@ -7,19 +7,24 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { SavingBadge } from "@/components/ui/SavingBadge";
 import { HeroFacts, PageHero, type HeroFact } from "@/components/ui/PageHero";
 import { getT } from "@/lib/i18n-server";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { tr, type Lang, type Translator } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
-    title: t("Tarifs – Des prix clairs, sans surprise", "Pricing – Clear prices, no surprises"),
+  const { lang, t } = await getT();
+  return pageMetadata({
+    lang,
+    path: "/tarifs",
+    title: t("Tarifs site web, application et IA au Sénégal", "Pricing – Websites, apps and AI in Senegal"),
     description: t(
-      "Site vitrine à partir de 250 000 FCFA, assistant WhatsApp IA, automatisation, applications web et mobiles. Devis gratuit sous 48 h, paiement en 2 fois par Wave ou Orange Money.",
-      "Business websites from 250,000 FCFA, AI WhatsApp assistant, automation, web and mobile apps. Free quote within 48 h, pay in 2 installments by Wave or Orange Money.",
+      "Site vitrine dès 250 000 FCFA, assistant WhatsApp IA, applications web et mobiles. Devis gratuit sous 48 h, paiement en 2 fois par Wave ou Orange Money.",
+      "Business websites from 250,000 FCFA, AI WhatsApp assistant, web and mobile apps. Free quote within 48 h, pay in 2 installments via Wave or Orange Money.",
     ),
-  };
+  });
 }
 
 /** Comment afficher les offres d'un groupe. */
@@ -144,6 +149,7 @@ function OfferCard({ item, ctx }: { item: PricingItem; ctx: CardContext }) {
       )}
       <h3 className={`font-display text-xl font-bold ${featured ? "text-white" : "text-slate-900"}`}>{item.title}</h3>
       <PriceTag price={item.price} t={t} inverted={featured} />
+      {item.saving && <SavingBadge saving={item.saving} inverted={featured} className="mt-3" />}
       <p className={`mt-3 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-sm ${featured ? "bg-white/10 text-blue-50" : "bg-accent/5 text-accent"}`}>
         <Icon name="clock" className="h-4 w-4" />
         {item.delay}
@@ -323,6 +329,7 @@ export default async function TarifsPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd lang={lang} trail={[{ name: t("Tarifs", "Pricing"), path: "/tarifs" }]} />
       <PageHero
         icon="wallet"
         eyebrow={t("Tarifs", "Pricing")}

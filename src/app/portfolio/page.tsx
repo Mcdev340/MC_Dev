@@ -8,19 +8,21 @@ import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { ProjectBadge } from "@/components/portfolio/ProjectBadge";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { HeroFacts, PageHero, type HeroFact } from "@/components/ui/PageHero";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
-  return {
-    title: t(
-      "Réalisations – Sites, applications et automatisations",
-      "Work – Websites, apps and automations",
-    ),
+  const { lang, t } = await getT();
+  // URL canonique sans « ?domaine= » : les vues filtrées comptent comme la même page
+  return pageMetadata({
+    lang,
+    path: "/portfolio",
+    title: t("Réalisations – Sites web et applications à Dakar", "Work – Websites and apps built in Dakar"),
     description: t(
       "Sites web, applications et automatisations réalisés par MC Dev à Dakar. Chaque projet indique s'il s'agit d'un projet client, pilote ou personnel.",
       "Websites, apps and automations built by MC Dev in Dakar. Each project states whether it's a client, pilot or personal project.",
     ),
-  };
+  });
 }
 
 /** Ce que veut dire chaque badge, affiché sous le haut de page. */
@@ -101,6 +103,7 @@ export default async function PortfolioPage({ searchParams }: Props) {
 
   return (
     <>
+      <BreadcrumbJsonLd lang={lang} trail={[{ name: t("Réalisations", "Work"), path: "/portfolio" }]} />
       <PageHero
         icon="briefcase"
         eyebrow={t("Réalisations", "Work")}
