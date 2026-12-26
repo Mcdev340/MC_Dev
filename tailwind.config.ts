@@ -15,10 +15,15 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        /* Ordinateur à écran bas (portables 1366×768, 1280×720) : on resserre
+           les pièces de l'accueil pour qu'elles tiennent à l'écran. */
+        short: { raw: "(min-width: 768px) and (max-height: 820px)" },
+      },
       colors: {
         background: v("c-bg"),
         foreground: v("c-fg"),
-        /* Fond des cartes et bandeaux (blanc en clair, bleu ardoise en sombre) */
+        /* Fond des cartes et bandeaux */
         surface: v("c-surface"),
         primary: {
           DEFAULT: v("c-surface"),
@@ -26,23 +31,22 @@ const config: Config = {
         },
         /* Gris : l'échelle s'inverse en mode sombre (textes clairs, bordures foncées) */
         slate: Object.fromEntries(SLATE_SHADES.map((shade) => [shade, v(`slate-${shade}`)])),
-        /* Bleu nuit : confiance (titres, liens, icônes) ; bleu clair en mode sombre */
+        /* Couleur de confiance (titres, liens, icônes) : indigo en clair, cyan en sombre */
         accent: v("c-accent"),
-        /* Orange soleil : réservé aux boutons d'action */
+        /* Violet électrique : réservé aux boutons d'action */
         cta: {
-          DEFAULT: "#F97316",
-          dark: "#EA580C",
-          /* Texte posé sur l'orange : bleu nuit fixe, il ne s'inverse pas en
-             mode sombre (6,4:1 ; le blanc n'atteignait que 2,8:1) */
-          ink: "#0F172A",
-          /* Orange pour du texte ou une icône sur fond clair ou sombre : plus
-             foncé en mode clair pour rester lisible (voir globals.css) */
+          DEFAULT: "#7C3AED",
+          dark: "#6D28D9",
+          /* Texte posé sur le violet : blanc (5,7:1) */
+          ink: "#FFFFFF",
+          /* Violet pour du texte ou une icône : plus foncé en clair, plus vif
+             en sombre, pour rester lisible (voir globals.css) */
           strong: v("c-cta-strong")
         },
-        /* Vert émeraude : croissance, succès */
+        /* Vert émeraude : succès */
         success: "#10B981",
-        /* Jaune doré : badges, détails */
-        gold: "#FBBF24"
+        /* Cyan néon : détails lumineux, mots mis en avant sur fond sombre */
+        neon: "#22D3EE"
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -50,7 +54,8 @@ const config: Config = {
       },
       boxShadow: {
         soft: "0 18px 45px rgba(15,23,42,0.08)",
-        lift: "0 24px 50px -12px rgba(30,58,138,0.25)",
+        lift: "0 24px 50px -12px rgba(124,58,237,0.35)",
+        neon: "0 0 0 1px rgba(34,211,238,0.25), 0 0 32px -4px rgba(34,211,238,0.45)",
         "card-photo": "0 25px 50px -12px rgba(15,23,42,0.18), 0 0 0 1px rgba(15,23,42,0.05)"
       },
       keyframes: {
@@ -61,6 +66,11 @@ const config: Config = {
         /* Apparition en montant (textes et boutons du haut de page) */
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "none" }
+        },
+        /* Arrivée en 3D : bascule depuis l'arrière */
+        "flip-in": {
+          "0%": { opacity: "0", transform: "perspective(900px) rotateX(-40deg) translateY(30px)" },
           "100%": { opacity: "1", transform: "none" }
         },
         /* Arrivée de la photo par la droite */
@@ -79,19 +89,39 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" }
         },
-        /* Halo lumineux qui respire derrière la photo */
+        /* Halo lumineux qui respire */
         glow: {
           "0%, 100%": { opacity: "0.45", transform: "scale(1)" },
           "50%": { opacity: "0.8", transform: "scale(1.08)" }
+        },
+        /* Bandeau de technologies qui défile sans fin */
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" }
+        },
+        /* Indicateur « faites défiler » */
+        "scroll-dot": {
+          "0%": { opacity: "0", transform: "translateY(0)" },
+          "30%": { opacity: "1" },
+          "100%": { opacity: "0", transform: "translateY(12px)" }
+        },
+        /* Rotation lente des anneaux décoratifs */
+        "spin-slow": {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" }
         }
       },
       animation: {
         "wa-pulse": "wa-pulse 4s ease-out infinite",
         "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "flip-in": "flip-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
         "slide-in-right": "slide-in-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
         "pop-in": "pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both",
         float: "float 5s ease-in-out infinite",
-        glow: "glow 6s ease-in-out infinite"
+        glow: "glow 6s ease-in-out infinite",
+        marquee: "marquee 40s linear infinite",
+        "scroll-dot": "scroll-dot 1.8s ease-out infinite",
+        "spin-slow": "spin-slow 24s linear infinite"
       }
     }
   },

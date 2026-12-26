@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactForm, type ContactReason } from "@/components/contact/ContactForm";
+import { DakarTime } from "@/components/contact/DakarTime";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { HeroFacts, PageHero, type HeroFact } from "@/components/ui/PageHero";
+import { PageHero } from "@/components/ui/PageHero";
 import {
   EMAIL,
   FACEBOOK_URL,
@@ -16,10 +17,10 @@ import { getT } from "@/lib/i18n-server";
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
   return {
-    title: t("Contact – Parlons de votre projet", "Contact – Let's talk about your project"),
+    title: t("Contact – Parlons de votre projet ou d'une opportunité", "Contact – Let's talk about your project or an opportunity"),
     description: t(
-      "Une question, une idée, un besoin précis ? Écrivez-moi sur WhatsApp ou via le formulaire : réponse sous 24 h, devis sous 48 h, sans engagement.",
-      "A question, an idea, a specific need? Message me on WhatsApp or through the form: reply within 24 h, quote within 48 h, no commitment.",
+      "Un projet web, mobile ou IA, ou une offre d'emploi ? Écrivez-moi sur WhatsApp ou via le formulaire : réponse sous 24 h.",
+      "A web, mobile or AI project, or a job offer? Message me on WhatsApp or through the form: reply within 24 hours.",
     ),
   };
 }
@@ -32,20 +33,19 @@ type ContactLine = {
   external?: boolean;
 };
 
-export default async function ContactPage() {
+type Props = { searchParams: Promise<{ sujet?: string }> };
+
+export default async function ContactPage({ searchParams }: Props) {
+  const { sujet } = await searchParams;
+  // Lien direct vers le mode recruteur : /contact?sujet=recrutement
+  const initialReason: ContactReason = sujet === "recrutement" ? "recrutement" : "projet";
   const { lang, t } = await getT();
   const whatsappMessage = getWhatsappMessages(lang).contact;
 
-  const heroFacts: HeroFact[] = [
-    { value: "24 h", label: t("pour une première réponse", "for a first reply") },
-    { value: "48 h", label: t("pour recevoir votre devis", "to receive your quote") },
-    { value: t("Gratuit", "Free"), label: t("le devis, sans engagement", "quote, with no commitment") },
-  ];
-
   const nextSteps = [
-    t("Je lis votre demande", "I read your request"),
-    t("On échange 30 minutes", "We talk for 30 minutes"),
-    t("Vous recevez votre devis", "You receive your quote"),
+    t("Je lis votre message", "I read your message"),
+    t("Je vous réponds sous 24 h", "I reply within 24 hours"),
+    t("On échange de vive voix", "We talk it through"),
   ];
 
   const contactLines: ContactLine[] = [
@@ -81,7 +81,7 @@ export default async function ContactPage() {
     {
       icon: "clock",
       label: t("Délai de réponse", "Response time"),
-      value: t("Réponse sous 24 h, devis sous 48 h", "Reply within 24 h, quote within 48 h"),
+      value: t("Réponse sous 24 h, du lundi au samedi", "Reply within 24 hours, Monday to Saturday"),
     },
   ];
 
@@ -92,18 +92,37 @@ export default async function ContactPage() {
         eyebrow={t("Contact · réponse sous 24 h", "Contact · reply within 24 h")}
         title={t(
           <>
-            Parlons de <span className="text-gold">votre projet.</span>
+            Parlons de votre projet <span className="text-gradient">ou d&apos;une opportunité.</span>
           </>,
           <>
-            Let&apos;s talk about <span className="text-gold">your project.</span>
+            Let&apos;s talk about your project <span className="text-gradient">or an opportunity.</span>
           </>,
         )}
         lead={t(
-          "Une question, une idée, un besoin précis ? Écrivez-moi : je vous réponds avec une proposition claire, sans engagement.",
-          "A question, an idea, a specific need? Write to me: I'll reply with a clear proposal, with no commitment.",
+          "Un projet web, mobile ou IA, une offre d'emploi ou une simple question ? Écrivez-moi : je vous réponds sous 24 h.",
+          "A web, mobile or AI project, a job offer or just a question? Write to me: I'll reply within 24 hours.",
         )}
       >
         <div className="space-y-8">
+          {/* Disponibilité et heure locale */}
+          <div className="mx-auto flex max-w-2xl flex-col items-stretch justify-center gap-3 sm:flex-row">
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-left backdrop-blur">
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15">
+                <span className="relative flex h-2.5 w-2.5" aria-hidden>
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                </span>
+              </span>
+              <div>
+                <p className="font-display text-base font-bold text-white">{t("Disponible", "Available")}</p>
+                <p className="text-xs text-blue-100/90">
+                  {t("pour des projets et des opportunités", "for projects and opportunities")}
+                </p>
+              </div>
+            </div>
+            <DakarTime />
+          </div>
+
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href={whatsappLink(whatsappMessage)}
@@ -119,7 +138,6 @@ export default async function ContactPage() {
               {t("Remplir le formulaire", "Fill in the form")}
             </a>
           </div>
-          <HeroFacts items={heroFacts} />
         </div>
       </PageHero>
 
@@ -132,7 +150,7 @@ export default async function ContactPage() {
                 <p className="flex flex-wrap items-center gap-2 font-display text-lg font-bold text-slate-900">
                   <Icon name="message" className="h-6 w-6 text-[#128C4A] dark:text-[#25D366]" />
                   WhatsApp
-                  <span className="rounded-full bg-[#25D366] px-2.5 py-0.5 text-xs font-semibold text-white">
+                  <span className="rounded-full bg-[#25D366] px-2.5 py-0.5 text-xs font-semibold text-[#052e16]">
                     {t("le plus rapide", "fastest")}
                   </span>
                 </p>
@@ -176,7 +194,7 @@ export default async function ContactPage() {
             <div id="formulaire" className="min-w-0 scroll-mt-24 flex flex-col">
               <div className="contact-form-card flex-1">
                 <h2 className="font-display text-2xl font-bold text-slate-900">
-                  {t("Décrivez votre projet", "Describe your project")}
+                  {t("Écrivez-moi", "Write to me")}
                 </h2>
                 <p className="mt-1 mb-6 text-slate-500">
                   {t(
@@ -184,7 +202,7 @@ export default async function ContactPage() {
                     "It only takes 2 minutes. Fields marked * are required.",
                   )}
                 </p>
-                <ContactForm />
+                <ContactForm initialReason={initialReason} />
               </div>
             </div>
           </div>
