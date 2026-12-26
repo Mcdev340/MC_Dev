@@ -2,15 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Thème « sombre tech néon ». Le site s'ouvre en sombre (voir lib/theme.ts) ;
+ * le mode clair garde les mêmes accents indigo / violet / cyan, en plus doux.
+ * Couleurs au format « R G B » (voir tailwind.config.ts).
+ */
 :root {
   color-scheme: light;
-  /* Couleurs au format « R G B » (voir tailwind.config.ts) */
-  --c-bg: 250 250 247;
+  --c-bg: 248 248 252;
   --c-fg: 15 23 42;
   --c-surface: 255 255 255;
-  --c-accent: 30 58 138;
-  /* Orange des sur-titres et icônes : #C2410C, lisible sur fond clair */
-  --c-cta-strong: 194 65 12;
+  /* Indigo #4F46E5 : 6,3:1 sur blanc */
+  --c-accent: 79 70 229;
+  /* Violet #6D28D9 des sur-titres et icônes : 7:1 sur blanc */
+  --c-cta-strong: 109 40 217;
   --slate-50: 248 250 252;
   --slate-100: 241 245 249;
   --slate-200: 226 232 240;
@@ -24,21 +29,23 @@
   --slate-950: 2 6 23;
 }
 
-/* Mode sombre : fond bleu nuit profond, échelle de gris inversée */
+/* Mode sombre : nuit profonde teintée de violet, échelle de gris inversée */
 .dark {
   color-scheme: dark;
-  --c-bg: 8 13 26;
+  --c-bg: 5 7 18;
   --c-fg: 226 232 240;
-  --c-surface: 16 24 42;
-  --c-accent: 147 197 253;
-  --c-cta-strong: 249 115 22;
-  --slate-50: 13 20 36;
-  --slate-100: 27 37 58;
-  --slate-200: 39 51 74;
-  --slate-300: 60 74 99;
-  --slate-400: 100 116 139;
-  --slate-500: 148 163 184;
-  --slate-600: 170 182 200;
+  --c-surface: 12 15 33;
+  /* Cyan #67E8F9 : 14:1 sur le fond */
+  --c-accent: 103 232 249;
+  /* Violet #C084FC : 7,5:1 sur le fond */
+  --c-cta-strong: 192 132 252;
+  --slate-50: 10 13 28;
+  --slate-100: 22 26 50;
+  --slate-200: 35 40 70;
+  --slate-300: 56 62 96;
+  --slate-400: 100 110 140;
+  --slate-500: 148 158 184;
+  --slate-600: 172 182 204;
   --slate-700: 203 213 225;
   --slate-800: 226 232 240;
   --slate-900: 241 245 249;
@@ -47,6 +54,11 @@
 
 html {
   @apply overflow-x-hidden scroll-smooth;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+  color: inherit;
 }
 
 /* Safe area pour encoche / barre de statut (mobile) */
@@ -68,15 +80,24 @@ body {
 }
 
 .section {
-  @apply py-12 sm:py-16 md:py-20;
+  @apply py-16 sm:py-20 md:py-28;
 }
 
 .section-title {
-  @apply font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900;
+  @apply font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900;
 }
 
 .section-lead {
   @apply text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl;
+}
+
+/* Petit sur-titre en capitales, précédé d'un trait lumineux */
+.eyebrow {
+  @apply inline-flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-cta-strong;
+}
+.eyebrow::before {
+  content: "";
+  @apply h-px w-8 bg-gradient-to-r from-cta-strong to-transparent;
 }
 
 .card {
@@ -88,50 +109,615 @@ body {
   @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lift;
 }
 
+/* Carte « verre » : fond translucide et flou, bordure fine */
+.glass {
+  @apply rounded-2xl border border-slate-200/80 bg-surface/70 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.03];
+}
+
+/* Bordure en dégradé néon qui s'allume au survol (à poser sur un parent .group) */
+.neon-border {
+  position: relative;
+}
+.neon-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(34, 211, 238, 0.9));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.group:hover .neon-border::before,
+.neon-border:hover::before,
+.neon-border:focus-within::before {
+  opacity: 1;
+}
+
+/* Texte en dégradé violet → cyan */
+.text-gradient {
+  background-image: linear-gradient(100deg, #4f46e5 0%, #7c3aed 45%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .text-gradient,
+.on-dark .text-gradient {
+  background-image: linear-gradient(100deg, #a78bfa 0%, #c084fc 35%, #22d3ee 100%);
+}
+
+/* Grille lumineuse en fond, qui s'efface vers les bords */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+
 .badge {
   @apply inline-flex items-center rounded-full border border-slate-200 px-4 py-2 text-sm font-medium uppercase tracking-wide;
 }
 
-/* Bouton principal : orange, réservé aux actions ; texte bleu nuit (lisible) */
+/* Bouton principal : dégradé violet → bleu, texte blanc (5,2:1 au plus clair) */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm sm:text-base font-semibold text-cta-ink shadow-soft transition hover:bg-cta-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 min-h-[44px];
+  @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-semibold text-white transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon focus-visible:ring-offset-2 focus-visible:ring-offset-background min-h-[44px];
+  background-image: linear-gradient(110deg, #7c3aed 0%, #6d28d9 40%, #2563eb 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.7);
+}
+.btn-primary:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 14px 40px -10px rgba(34, 211, 238, 0.55);
+  transform: translateY(-2px);
 }
 
-/* Bouton secondaire : contour bleu nuit */
+/* Bouton secondaire : contour */
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-accent/20 px-6 py-3 text-sm sm:text-base font-semibold text-accent transition hover:border-accent hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 min-h-[44px];
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-accent/30 px-6 py-3 text-sm sm:text-base font-semibold text-accent transition hover:border-accent hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 min-h-[44px];
 }
 
-/* Variante sur fond bleu nuit */
+/* Variante sur fond sombre */
 .btn-ghost-light {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/40 px-6 py-3 text-sm sm:text-base font-semibold text-white transition hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white min-h-[44px];
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm sm:text-base font-semibold text-white backdrop-blur transition hover:border-neon/70 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon min-h-[44px];
 }
 
 /* Bouton WhatsApp */
 .btn-whatsapp {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-soft transition hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 min-h-[44px];
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm sm:text-base font-semibold text-[#052e16] shadow-soft transition hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 min-h-[44px];
 }
 
-/* Dégradé bleu nuit du haut de la page principale */
-/* Fin en #2563eb (et non #3b82f6) : le texte jaune et bleu pâle y reste lisible */
+/* Fond sombre des hauts de page et bandeaux : toujours sombre, même en
+   mode clair, pour que le néon et la 3D ressortent. */
 .hero-gradient {
-  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 45%, #2563eb 100%);
-}
-.dark .hero-gradient {
-  background: linear-gradient(135deg, #0b1a3a 0%, #1e3a8a 50%, #1d4ed8 100%);
+  background:
+    radial-gradient(ellipse 60% 70% at 15% 0%, rgba(124, 58, 237, 0.38), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 25%, rgba(34, 211, 238, 0.2), transparent 60%),
+    linear-gradient(160deg, #070a1f 0%, #0b0f2e 55%, #140b33 100%);
 }
 
-/* Apparition douce au défilement (voir components/ui/Reveal.tsx) */
+/* ---------- Fond animé du site (voir components/background/SiteBackground.tsx) ---------- */
+
+.site-bg {
+  --mx: -9999px;
+  --my: -9999px;
+  --sy: 0;
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Aurore : grandes nappes de lumière qui dérivent, avec un léger parallaxe au défilement */
+.site-bg__aurora {
+  position: absolute;
+  inset: -25%;
+  transform: translate3d(0, calc(var(--sy) * -0.05px), 0);
+}
+.aurora-blob {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 9999px;
+  opacity: 0.6;
+  will-change: transform;
+  animation: aurora-drift 28s ease-in-out infinite alternate;
+}
+.aurora-blob--violet {
+  top: 0;
+  left: 5%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.55) 0%, rgba(124, 58, 237, 0.18) 38%, transparent 66%);
+}
+.aurora-blob--cyan {
+  top: 22%;
+  right: 0;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.36) 0%, rgba(34, 211, 238, 0.1) 40%, transparent 66%);
+  animation-duration: 34s;
+  animation-delay: -9s;
+}
+.aurora-blob--blue {
+  bottom: 0;
+  left: 30%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.42) 0%, rgba(37, 99, 235, 0.12) 40%, transparent 66%);
+  animation-duration: 40s;
+  animation-delay: -18s;
+}
+.aurora-blob--pink {
+  top: 48%;
+  left: 0;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.3) 0%, rgba(217, 70, 239, 0.08) 40%, transparent 66%);
+  animation-duration: 31s;
+  animation-delay: -4s;
+}
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(9vw, 7vh, 0) scale(1.18) rotate(30deg);
+  }
+  66% {
+    transform: translate3d(-7vw, 11vh, 0) scale(0.88) rotate(-18deg);
+  }
+  100% {
+    transform: translate3d(5vw, -9vh, 0) scale(1.1) rotate(12deg);
+  }
+}
+
+/* Grille très fine, qui s'efface vers le bas */
+.site-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 55%, transparent 100%);
+}
+
+.site-bg__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Halo qui suit le curseur et allume la grille en cyan à cet endroit */
+.site-bg__spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 560px;
+  opacity: 0;
+  transform: translate3d(calc(var(--mx) - 280px), calc(var(--my) - 280px), 0);
+  transition: opacity 0.5s ease;
+  background:
+    radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(124, 58, 237, 0.1) 35%, transparent 65%),
+    linear-gradient(to right, rgba(34, 211, 238, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.28) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  /* Garde la grille du halo alignée sur la grille de fond */
+  background-position: 0 0, calc(280px - var(--mx)) calc(280px - var(--my)), calc(280px - var(--mx)) calc(280px - var(--my));
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 35%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 35%, transparent 68%);
+}
+.site-bg.has-pointer .site-bg__spot {
+  opacity: 1;
+}
+
+/* Étoiles filantes, de temps en temps */
+.shooting-star {
+  position: absolute;
+  width: 160px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #fff 0%, rgba(165, 243, 252, 0.8) 18%, transparent 100%);
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.9));
+  opacity: 0;
+  transform: rotate(-32deg) translateX(0);
+  animation: shooting-star 14s linear infinite;
+}
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(0);
+  }
+  1.5% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(-720px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(-720px);
+  }
+}
+
+/* Grain de film, pour donner de la matière aux aplats */
+.site-bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Vignette : assombrit les bords pour garder le texte lisible */
+.site-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 45%, rgb(var(--c-bg) / 0.75) 100%);
+}
+
+/* Mode clair : même ambiance, beaucoup plus douce */
+:root:not(.dark) .aurora-blob {
+  opacity: 0.22;
+}
+:root:not(.dark) .site-bg__grain {
+  opacity: 0.035;
+}
+:root:not(.dark) .shooting-star {
+  display: none;
+}
+
+/* Écrans tactiles : pas de curseur, donc pas de halo */
+@media (hover: none) {
+  .site-bg__spot {
+    display: none;
+  }
+}
+
+/* ---------- Défilement doux (Lenis, voir components/motion/SmoothScroll.tsx) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+/* Le défilement « smooth » natif se battrait avec Lenis */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Visite de l'accueil (voir components/tour/HomeTour.tsx) ---------- */
+
+/* Lumière du passage : on sort de la sphère par un tunnel lumineux */
+.tour-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #ffffff 0%, #cffafe 10%, rgba(34, 211, 238, 0.85) 22%, rgba(168, 85, 247, 0.85) 42%, #1e1b4b 70%, #070a1f 100%);
+}
+
+/* Calques des autres passages : cachés tant que la visite ne les pilote pas */
+.tour-door,
+.tour-tunnel,
+.tour-iris,
+.tour-exit {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Porte : elle arrive vers nous, puis ses deux battants pivotent */
+.tour-door {
+  --door-scale: 0.16;
+  --door-open: 0;
+  perspective: 1600px;
+}
+.tour-door__inner {
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--door-scale));
+  border-radius: calc((1 - var(--door-scale)) * 48px);
+  transform-style: preserve-3d;
+}
+.tour-door__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    linear-gradient(180deg, rgba(124, 58, 237, 0.22), transparent 30%, transparent 70%, rgba(34, 211, 238, 0.16)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 64px),
+    linear-gradient(160deg, #0b0f2e 0%, #070a1f 60%, #140b33 100%);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.tour-door__panel--left {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(calc(var(--door-open) * -112deg));
+  border-radius: inherit;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: inset -2px 0 0 rgba(34, 211, 238, 0.9), inset -24px 0 40px -20px rgba(34, 211, 238, 0.45);
+}
+.tour-door__panel--right {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(calc(var(--door-open) * 112deg));
+  border-radius: inherit;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  box-shadow: inset 2px 0 0 rgba(168, 85, 247, 0.9), inset 24px 0 40px -20px rgba(168, 85, 247, 0.45);
+}
+/* Poignées lumineuses */
+.tour-door__panel--left::after,
+.tour-door__panel--right::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 18%;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #a855f7, #22d3ee);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.8);
+}
+.tour-door__panel--left::after {
+  right: 6%;
+}
+.tour-door__panel--right::after {
+  left: 6%;
+}
+/* Encadrement néon de la porte */
+.tour-door__frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 2px rgba(34, 211, 238, 0.85),
+    0 0 60px 8px rgba(124, 58, 237, 0.55);
+  opacity: calc(1 - var(--door-open));
+}
+
+/* Tunnel : un disque sombre couvre l'écran, puis on file à travers des anneaux */
+.tour-tunnel {
+  --hole: 0px;
+  --zoom: 1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #070a1f 45%, #03040c 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 2px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 2px));
+}
+.tour-tunnel__rings {
+  position: absolute;
+  inset: -60%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(207, 250, 254, 0.55) 0%, rgba(34, 211, 238, 0.18) 6%, transparent 18%),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 46px,
+      rgba(34, 211, 238, 0.4) 47px 48px,
+      transparent 49px 94px,
+      rgba(168, 85, 247, 0.4) 95px 96px
+    );
+  transform: scale(var(--zoom));
+  will-change: transform;
+}
+
+/* Iris : un diaphragme se ferme sur la pièce, puis se rouvre sur la suivante */
+.tour-iris {
+  --hole: 0px;
+  background: radial-gradient(circle at 50% 50%, #140b33 0%, #070a1f 60%, #03040c 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+}
+.tour-iris__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--hole) * 2);
+  height: calc(var(--hole) * 2);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 2px rgba(34, 211, 238, 0.95),
+    0 0 36px 10px rgba(168, 85, 247, 0.6),
+    0 0 120px 30px rgba(124, 58, 237, 0.35);
+}
+
+/* Sortie : une fente de lumière s'élargit jusqu'à remplir l'écran */
+.tour-exit {
+  --slit: 0;
+}
+.tour-exit__beam {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(var(--slit));
+  background: linear-gradient(90deg, #4c1d95 0%, #a855f7 18%, #22d3ee 38%, #ffffff 50%, #22d3ee 62%, #a855f7 82%, #4c1d95 100%);
+  box-shadow: 0 0 80px 20px rgba(34, 211, 238, 0.6);
+  will-change: transform;
+}
+
+/* Galerie de projets : défilement tactile, figée et pilotée par la visite sur grand écran */
+.tour-track-wrap {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.tour-track-wrap::-webkit-scrollbar {
+  display: none;
+}
+.tour-desktop .tour-track-wrap {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+/* ---------- Rideau des transitions de page (voir components/motion/PageTransition.tsx) ---------- */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  visibility: hidden;
+}
+.page-curtain[data-state="active"] {
+  visibility: visible;
+  pointer-events: auto; /* pas de double clic pendant le passage */
+}
+.page-curtain__layer {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0% 0% 0%);
+  will-change: clip-path;
+}
+/* Premier calque : une lame de lumière qui précède le rideau */
+.page-curtain__layer--glow {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.75) 0%, rgba(124, 58, 237, 0.7) 50%, rgba(76, 29, 149, 0.85) 100%);
+}
+/* Rideau principal : sombre, grille fine, liseré néon */
+.page-curtain__layer--main {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 55%, rgba(124, 58, 237, 0.35), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 72px),
+    linear-gradient(180deg, #0b0f2e 0%, #070a1f 100%);
+  box-shadow: inset 0 2px 0 rgba(34, 211, 238, 0.9);
+}
+.page-curtain__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.page-curtain.is-covering .page-curtain__mark {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.18s;
+}
+.page-curtain__logo {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  padding: 0.08em 0.1em 0.14em;
+  background: linear-gradient(90deg, #a855f7, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.45));
+}
+/* Barre de chargement qui file sous le logo */
+.page-curtain__bar {
+  position: relative;
+  width: clamp(120px, 30vw, 180px);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.page-curtain__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, transparent);
+  animation: curtain-bar 0.9s ease-in-out infinite;
+}
+@keyframes curtain-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* Barre de progression de lecture, en haut de l'écran (navigateurs récents) */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #7c3aed, #22d3ee);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Apparition 3D au défilement (voir components/ui/Reveal.tsx) */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: perspective(1000px) translateY(36px) rotateX(12deg);
+  transform-origin: 50% 100%;
   transition:
-    opacity 0.5s ease-out,
-    transform 0.5s ease-out;
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Carte qui s'incline vers la souris (voir components/ui/TiltCard.tsx) */
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.tilt.is-tilting {
+  transition: transform 0.1s linear;
+}
+/* Élément qui « sort » de la carte inclinée */
+.tilt-pop {
+  transform: translateZ(40px);
+}
+/* Reflet lumineux qui suit la souris */
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.18),
+    transparent 55%
+  );
+}
+.tilt.is-tilting .tilt-glare {
+  opacity: 1;
 }
 
 /* Respecte le réglage « réduire les animations » */
@@ -145,11 +731,25 @@ body {
     transition: none;
   }
   .card-hover,
-  .card-hover:hover {
+  .card-hover:hover,
+  .btn-primary:hover {
     transform: none;
   }
-  .animate-wa-pulse {
+  .tilt,
+  .tilt-pop {
+    transform: none !important;
+  }
+  .animate-wa-pulse,
+  .animate-marquee,
+  .aurora-blob {
     animation: none;
+  }
+  .shooting-star,
+  .site-bg__spot {
+    display: none;
+  }
+  .scroll-progress {
+    display: none;
   }
 }
 
@@ -177,6 +777,9 @@ body {
   border-radius: 18px;
   border: 1px solid rgb(var(--slate-200));
   box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+.dark .contact-form-card {
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.15), 0 30px 80px -30px rgba(124, 58, 237, 0.45);
 }
 @media (max-width: 639px) {
   .contact-form-card {
@@ -254,17 +857,19 @@ select.contact-input option {
   width: 100%;
   border: none;
   cursor: pointer;
-  background: theme("colors.cta.DEFAULT");
-  color: theme("colors.cta.ink");
+  color: #fff;
+  background-image: linear-gradient(110deg, #7c3aed 0%, #6d28d9 40%, #2563eb 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
-    background-color 0.2s ease;
+    background-position 0.3s ease;
 }
 .contact-submit:hover:not(:disabled) {
-  background: #ea580c;
+  background-position: 100% 50%;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
 }
 .contact-submit:disabled {
   opacity: 0.7;

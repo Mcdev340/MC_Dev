@@ -6,9 +6,9 @@ export function JsonLd() {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: "Moussa Kathieuness Corréa",
-    jobTitle: "Développeur web et mobile, spécialiste IA et automatisation",
+    jobTitle: "Développeur full stack et mobile, spécialiste IA et automatisation",
     description:
-      "Fondateur de MC Dev à Dakar : sites web, applications mobiles, automatisation et intelligence artificielle pour les entreprises du Sénégal.",
+      "Développeur full stack et mobile à Dakar, spécialiste en intelligence artificielle et automatisation : applications web, mobiles et solutions d'IA.",
     url: SITE_URL,
     image: `${SITE_URL}/logo1.png`,
     address: {
@@ -20,13 +20,14 @@ export function JsonLd() {
     areaServed: { "@type": "Country", name: "Sénégal" },
     knowsAbout: [
       "Développement web",
+      "Développement mobile",
       "Next.js",
       "React",
+      "TypeScript",
       "Django",
+      "Flutter",
+      "Intelligence artificielle",
       "Automatisation",
-      "Solutions digitales",
-      "Sites vitrines",
-      "E-commerce",
     ],
   };
 

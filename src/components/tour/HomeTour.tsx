@@ -1,0 +1,636 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getLenis } from "@/components/motion/SmoothScroll";
+import { tourState } from "./tourState";
+
+/** Hauteur de l'en-tête fixe : les pièces s'arrêtent juste dessous. */
+const HEADER_OFFSET = 64;
+/** Longueur de défilement (en hauteurs d'écran) pour une unité de timeline. */
+const SCROLL_PER_UNIT = 0.95;
+/** En dessous de cette largeur, les pièces ne sont jamais figées. */
+const STAGE_MIN_WIDTH = 768;
+
+export type TourStop = { id: string; label: string };
+
+type Mode = "stage" | "flow" | "none";
+type OverlayState = { in: number; out: number };
+type Overlay = { el: HTMLElement; state: OverlayState; run: () => void };
+type OverlayName = "flash" | "door" | "tunnel" | "iris" | "exit";
+type TourUi = {
+  setActive: (index: number) => void;
+  setMapOn: (on: boolean) => void;
+  stopTargets: { current: (() => number)[] };
+};
+
+/**
+ * Visite de l'accueil, pilotée par le défilement (GSAP ScrollTrigger).
+ *
+ * Entrée (data-tour-entry) puis pièces (data-tour-room, dans l'ordre).
+ * Chaque pièce nomme son passage d'entrée (data-tour-enter) : un calque plein
+ * écran couvre ce qu'on quitte, puis s'ouvre sur la pièce suivante :
+ *   flash  → tunnel de lumière (sortie de la sphère)
+ *   door   → une porte arrive, ses deux battants s'ouvrent
+ *   tunnel → un disque sombre puis des anneaux qui filent
+ *   iris   → un diaphragme se ferme puis se rouvre
+ *   exit   → une fente de lumière s'élargit
+ *
+ * Deux mises en scène, choisies selon la place réelle (et revues quand la
+ * fenêtre change de taille) :
+ *   stage → chaque pièce tient à l'écran : elle est figée le temps de la
+ *           visiter, les pièces s'échangent derrière le calque.
+ *   flow  → téléphone, tablette en hauteur, petit écran : les pièces défilent,
+ *           le passage se joue à chaque frontière, puis le contenu arrive
+ *           élément par élément quand il entre à l'écran.
+ * Sans animations (réglage du visiteur), rien n'est appliqué.
+ *
+ * Repères dans une pièce : data-tour-stage (le contenu), data-tour-text,
+ * data-tour-card, data-tour-fade, data-tour-photo, data-tour-figure +
+ * data-count, data-tour-cta, data-tour-track(-wrap), data-tour-line,
+ * data-tour-step.
+ */
+export function HomeTour({ children, stops }: { children: ReactNode; stops: TourStop[] }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(-1);
+  const [mapOn, setMapOn] = useState(false);
+  /** Pour le plan : où se trouve chaque pièce une fois son contenu arrivé. */
+  const stopTargets = useRef<(() => number)[]>([]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const ui: TourUi = { setActive, setMapOn, stopTargets };
+    let mode: Mode | null = null;
+    let teardown: (() => void) | null = null;
+
+    const apply = () => {
+      const next = pickMode(root, reduce.matches);
+      if (next === mode) return;
+      teardown?.();
+      teardown = null;
+      mode = next;
+      if (next !== "none") teardown = buildTour(root, next, ui);
+      ScrollTrigger.refresh();
+    };
+
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(apply, 250);
+    };
+
+    apply();
+    window.addEventListener("resize", onResize);
+    reduce.addEventListener("change", apply);
+    // Les polices changent la hauteur des blocs : on revoit le mode puis les positions.
+    document.fonts?.ready.then(() => {
+      apply();
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
+      reduce.removeEventListener("change", apply);
+      teardown?.();
+    };
+  }, []);
+
+  const goTo = (index: number) => {
+    const target = stopTargets.current[index]?.();
+    if (target === undefined) return;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(target, { duration: 1.8 });
+    else window.scrollTo({ top: target, behavior: "smooth" });
+  };
+
+  return (
+    <div ref={rootRef}>
+      {children}
+
+      {/* Calques de passage entre les pièces (décoratifs) */}
+      <div data-overlay="flash" className="tour-flash" aria-hidden />
+      <div data-overlay="door" className="tour-door" aria-hidden>
+        <div className="tour-door__inner">
+          <div className="tour-door__panel tour-door__panel--left" />
+          <div className="tour-door__panel tour-door__panel--right" />
+          <div className="tour-door__frame" />
+        </div>
+      </div>
+      <div data-overlay="tunnel" className="tour-tunnel" aria-hidden>
+        <div className="tour-tunnel__rings" />
+      </div>
+      <div data-overlay="iris" className="tour-iris" aria-hidden>
+        <div className="tour-iris__ring" />
+      </div>
+      <div data-overlay="exit" className="tour-exit" aria-hidden>
+        <div className="tour-exit__beam" />
+      </div>
+
+      {/* Plan de la visite (grand écran, pièces figées) */}
+      {mapOn && (
+        <nav
+          aria-label="Plan de la visite"
+          className={`tour-map fixed right-3 top-1/2 z-[45] hidden -translate-y-1/2 transition-opacity duration-500 lg:block 2xl:right-8 ${
+            active >= 0 ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+        >
+          <ol className="flex flex-col items-end gap-4">
+            {stops.map((stop, index) => {
+              const current = index === active;
+              return (
+                <li key={stop.id}>
+                  <button
+                    type="button"
+                    onClick={() => goTo(index)}
+                    aria-current={current ? "step" : undefined}
+                    className="group relative -m-1.5 flex items-center p-1.5 focus-visible:outline-none"
+                  >
+                    {/* Étiquette verticale le long du point (la marge est étroite sur
+                        portable), horizontale sur très grand écran */}
+                    <span
+                      className={`pointer-events-none absolute right-full top-1/2 mr-1.5 -translate-y-1/2 rotate-180 whitespace-nowrap rounded-full bg-[#0b0f2e]/80 px-1 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur transition duration-300 [writing-mode:vertical-rl] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100 2xl:mr-2 2xl:rotate-0 2xl:px-2.5 2xl:py-1 2xl:text-xs 2xl:normal-case 2xl:tracking-normal 2xl:[writing-mode:horizontal-tb] ${
+                        current ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"
+                      }`}
+                    >
+                      {stop.label}
+                    </span>
+                    <span
+                      className={`block rounded-full transition-all duration-500 group-focus-visible:ring-2 group-focus-visible:ring-neon ${
+                        current
+                          ? "h-7 w-2.5 bg-gradient-to-b from-cta to-neon shadow-neon"
+                          : "h-2.5 w-2.5 bg-slate-400/60 group-hover:bg-neon"
+                      }`}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Choisit la mise en scène : pièces figées seulement si chacune tient
+ * entièrement sous l'en-tête, sinon défilement libre avec passages.
+ */
+function pickMode(root: HTMLElement, reducedMotion: boolean): Mode {
+  if (reducedMotion) return "none";
+  if (window.innerWidth < STAGE_MIN_WIDTH) return "flow";
+  const visible = window.innerHeight - HEADER_OFFSET;
+  const rooms = Array.from(root.querySelectorAll<HTMLElement>("[data-tour-room]"));
+  const fits = rooms.every((room) => {
+    const stage = room.querySelector<HTMLElement>("[data-tour-stage]");
+    if (!stage) return false;
+    const style = getComputedStyle(room);
+    return stage.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) <= visible + 2;
+  });
+  return fits ? "stage" : "flow";
+}
+
+/** Met la visite en place dans le mode donné ; renvoie de quoi tout défaire. */
+function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () => void {
+  const all = (selector: string, scope: ParentNode = root) => Array.from(scope.querySelectorAll<HTMLElement>(selector));
+  const one = (selector: string, scope: ParentNode = root) => scope.querySelector<HTMLElement>(selector);
+
+  const entry = one("[data-tour-entry]");
+  const rooms = all("[data-tour-room]");
+  if (!entry || rooms.length === 0) return () => undefined;
+
+  const stage = mode === "stage";
+  const counters = all("[data-count]").map((el) => ({ el, text: el.textContent ?? "" }));
+  /** Appels différés et tweens créés hors du contexte (à tuer au démontage). */
+  const loose: (gsap.core.Tween | gsap.core.Timeline)[] = [];
+  let alive = true;
+  let overlapped: HTMLElement[] = [];
+  let overlays: Partial<Record<OverlayName, Overlay | null>> = {};
+  let overlap = () => undefined as void;
+
+  tourState.enabled = true;
+  root.classList.add("tour-on");
+  if (stage) root.classList.add("tour-desktop");
+  ui.setMapOn(stage);
+  ui.stopTargets.current = [];
+
+  const ctx = gsap.context(() => {
+    const visibleHeight = () => window.innerHeight - HEADER_OFFSET;
+    const entryTooTall = () => entry.offsetHeight > visibleHeight();
+    const maxRadius = () => Math.hypot(window.innerWidth, window.innerHeight) / 2 + 40;
+
+    /* ---------- Calques de passage ---------- */
+    const makeOverlay = (name: OverlayName, paint: (el: HTMLElement, s: OverlayState) => void): Overlay | null => {
+      const el = one(`[data-overlay='${name}']`);
+      if (!el) return null;
+      const state = { in: 0, out: 0 };
+      const run = () => paint(el, state);
+      run();
+      return { el, state, run };
+    };
+    const show = (el: HTMLElement, s: OverlayState) => {
+      const visible = s.in > 0.001 && s.out < 0.999;
+      el.style.visibility = visible ? "visible" : "hidden";
+      return visible;
+    };
+
+    overlays = {
+      flash: makeOverlay("flash", (el, s) => {
+        el.style.opacity = String(s.in * (1 - s.out));
+      }),
+      door: makeOverlay("door", (el, s) => {
+        if (!show(el, s)) return;
+        // La porte arrive vers nous (petite → plein écran), puis ses battants s'ouvrent
+        el.style.setProperty("--door-scale", (0.16 + 0.84 * s.in * s.in).toFixed(4));
+        el.style.setProperty("--door-open", s.out.toFixed(4));
+      }),
+      tunnel: makeOverlay("tunnel", (el, s) => {
+        if (!show(el, s)) return;
+        el.style.clipPath = s.in < 1 ? `circle(${(s.in * 75).toFixed(2)}% at 50% 50%)` : "none";
+        el.style.setProperty("--hole", `${(s.out * maxRadius()).toFixed(1)}px`);
+        el.style.setProperty("--zoom", (1 + s.in * 0.5 + s.out * 3.5).toFixed(3));
+      }),
+      iris: makeOverlay("iris", (el, s) => {
+        if (!show(el, s)) return;
+        const radius = s.in < 1 ? (1 - s.in) * maxRadius() : s.out * maxRadius();
+        el.style.setProperty("--hole", `${radius.toFixed(1)}px`);
+      }),
+      exit: makeOverlay("exit", (el, s) => {
+        if (!show(el, s)) return;
+        el.style.setProperty("--slit", Math.max(0.004, s.in).toFixed(4));
+        el.style.opacity = String(1 - s.out);
+      }),
+    };
+    const overlayOf = (room: HTMLElement | undefined) =>
+      room ? (overlays[(room.dataset.tourEnter ?? "") as OverlayName] ?? null) : null;
+
+    /* ---------- Pièces superposées ---------- */
+    // Pièces figées : chacune se glisse sous la précédente, l'échange se fait
+    // derrière le calque. Défilement libre : seule la première (sous l'entrée).
+    overlapped = stage ? rooms : rooms.slice(0, 1);
+    overlap = () => {
+      overlapped.forEach((room, i) => {
+        const previous = i === 0 ? entry : rooms[i - 1];
+        const height = i === 0 ? Math.min(previous.offsetHeight, visibleHeight()) : previous.offsetHeight;
+        room.style.marginTop = `-${height}px`;
+      });
+    };
+    overlap();
+    ScrollTrigger.addEventListener("refreshInit", overlap);
+    gsap.set(overlapped, { autoAlpha: 0 });
+
+    /* ---------- Entrée : plongée dans la sphère ---------- */
+    const firstEnter = overlayOf(rooms[0]);
+    const dive = { value: 0 };
+    const entryTl = gsap
+      .timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: entry,
+          start: () => (entryTooTall() ? "bottom bottom" : `top ${HEADER_OFFSET}px`),
+          end: () => `+=${window.innerHeight * (stage ? 1.7 : 1.2)}`,
+          pin: true,
+          scrub: 0.6,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onToggle: (self) => self.isActive && ui.setActive(-1),
+        },
+      })
+      .to(all("[data-tour-cue]", entry), { autoAlpha: 0, duration: 0.08 }, 0)
+      .to(
+        all("[data-tour-hero]", entry),
+        { opacity: 0, y: -110, scale: 0.9, rotateX: 18, filter: "blur(10px)", duration: 0.34, ease: "power1.in" },
+        0.02,
+      )
+      .to(dive, { value: 1, duration: 1, onUpdate: () => void (tourState.dive = dive.value) }, 0);
+    if (firstEnter) entryTl.to(firstEnter.state, { in: 1, duration: 0.26, ease: "power1.in", onUpdate: firstEnter.run }, 0.74);
+    entryTl.set(entry, { autoAlpha: 0 }, 1).set(rooms[0], { autoAlpha: 1 }, 1);
+
+    if (stage) buildStageRooms();
+    else buildFlowRooms();
+
+    /* ---------- Pièces figées (tout tient à l'écran) ---------- */
+    function buildStageRooms() {
+      rooms.forEach((room, i) => {
+        const kind = room.dataset.tourRoom ?? "";
+        const next = rooms[i + 1];
+        const enter = overlayOf(room);
+        const leave = next ? overlayOf(next) : null;
+
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" }, paused: true });
+        if (enter) tl.to(enter.state, { out: 1, duration: 0.25, ease: "power1.out", onUpdate: enter.run }, 0);
+        const settled = animateRoom(tl, room, kind);
+        tl.to({}, { duration: 0.25 });
+
+        if (leave && next) {
+          const at = tl.duration();
+          const content = one("[data-tour-stage]", room);
+          if (content) tl.to(content, { scale: 0.86, opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power2.in" }, at);
+          tl.to(leave.state, { in: 1, duration: 0.32, ease: "power1.in", onUpdate: leave.run }, at)
+            .set(room, { autoAlpha: 0 }, at + 0.32)
+            .set(next, { autoAlpha: 1 }, at + 0.32);
+        }
+
+        const trigger = ScrollTrigger.create({
+          trigger: room,
+          animation: tl,
+          start: `top ${HEADER_OFFSET}px`,
+          end: () => `+=${window.innerHeight * SCROLL_PER_UNIT * tl.duration()}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          onToggle: (self) => {
+            if (self.isActive) ui.setActive(i);
+            else if (i === rooms.length - 1 && self.direction > 0) ui.setActive(-1);
+          },
+        });
+
+        const ratio = settled / Math.max(tl.duration(), 0.001);
+        ui.stopTargets.current[i] = () => trigger.start + (trigger.end - trigger.start) * ratio;
+      });
+    }
+
+    /* ---------- Défilement libre (téléphone, tablette, petit écran) ---------- */
+    function buildFlowRooms() {
+      rooms.forEach((room, i) => {
+        const gate = makeGate();
+        const overlay = overlayOf(room);
+        const tl = gsap.timeline({ paused: true });
+
+        if (i === 0) {
+          // On sort de la sphère : la lumière se dissipe sur la première pièce
+          if (overlay) tl.to(overlay.state, { out: 1, duration: 1, ease: "power1.out", onUpdate: overlay.run });
+          else tl.to({}, { duration: 1 });
+          ScrollTrigger.create({
+            trigger: room,
+            animation: tl,
+            start: `top ${HEADER_OFFSET}px`,
+            end: "+=40%",
+            scrub: 0.5,
+            onUpdate: (self) => self.progress > 0.04 && gate.open(),
+            onLeave: gate.open,
+          });
+        } else {
+          // Passage à la frontière : le calque couvre la fin de la pièce
+          // précédente, puis s'ouvre sur le haut de celle-ci, sous l'en-tête.
+          if (overlay) {
+            tl.to(overlay.state, { in: 1, duration: 0.42, ease: "power1.in", onUpdate: overlay.run }, 0).to(
+              overlay.state,
+              { out: 1, duration: 0.42, ease: "power1.out", onUpdate: overlay.run },
+              0.58,
+            );
+          } else {
+            tl.to({}, { duration: 1 });
+          }
+          ScrollTrigger.create({
+            trigger: room,
+            animation: tl,
+            start: "top 88%",
+            end: `top ${HEADER_OFFSET}px`,
+            scrub: 0.5,
+            onUpdate: (self) => self.progress >= 0.56 && gate.open(),
+            onLeave: gate.open,
+          });
+        }
+
+        revealFlow(room, room.dataset.tourRoom ?? "", gate);
+        ui.stopTargets.current[i] = () => room.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+      });
+    }
+
+    /**
+     * Porte d'une pièce : tant que le passage la couvre, les éléments qui
+     * entrent à l'écran attendent ; ensuite ils arrivent l'un après l'autre.
+     */
+    function makeGate() {
+      let open = false;
+      let waiting: (() => void)[] = [];
+      let queue: (() => void)[] = [];
+      let scheduled = false;
+      const flush = () => {
+        scheduled = false;
+        if (!alive) return;
+        queue.forEach((play, index) => loose.push(gsap.delayedCall(index * 0.09, play)));
+        queue = [];
+      };
+      const run = (play: () => void) => {
+        queue.push(play);
+        if (!scheduled) {
+          scheduled = true;
+          requestAnimationFrame(flush);
+        }
+      };
+      return {
+        open: () => {
+          if (open) return;
+          open = true;
+          waiting.forEach(run);
+          waiting = [];
+        },
+        add: (play: () => void) => (open ? run(play) : waiting.push(play)),
+      };
+    }
+
+    /** Contenu d'une pièce en défilement libre : chaque élément arrive en entrant à l'écran. */
+    function revealFlow(room: HTMLElement, kind: string, gate: ReturnType<typeof makeGate>) {
+      const pick = (selector: string) => all(selector, room);
+      const reveal = (
+        targets: HTMLElement[],
+        from: gsap.TweenVars,
+        options: { trigger?: HTMLElement; stagger?: number; duration?: number; onPlay?: () => void } = {},
+      ) => {
+        if (targets.length === 0) return;
+        const tween = gsap.from(targets, {
+          ...from,
+          duration: options.duration ?? 0.85,
+          ease: "power3.out",
+          stagger: options.stagger ?? 0,
+          paused: true,
+        });
+        ScrollTrigger.create({
+          trigger: options.trigger ?? targets[0],
+          start: "top 90%",
+          once: true,
+          onEnter: () =>
+            gate.add(() => {
+              tween.play();
+              options.onPlay?.();
+            }),
+        });
+      };
+      const each = (selector: string, from: gsap.TweenVars, duration?: number) =>
+        pick(selector).forEach((el) => reveal([el], from, { duration }));
+
+      each("[data-tour-text]", { opacity: 0, y: 44, rotateX: -28 });
+
+      if (kind === "about") {
+        each("[data-tour-photo]", { opacity: 0, scale: 0.82, rotateY: -18, y: 30 }, 1.1);
+        const figures = pick("[data-tour-figure]");
+        const roomCounters = pick("[data-count]");
+        roomCounters.forEach((el) => (el.textContent = `${el.dataset.prefix ?? ""}0${el.dataset.suffix ?? ""}`));
+        reveal(figures, { opacity: 0, y: 34, scale: 0.9 }, { stagger: 0.1, onPlay: () => countUp(roomCounters) });
+        each("[data-tour-cta]", { opacity: 0, y: 24 }, 0.6);
+      }
+
+      if (kind === "skills") {
+        each("[data-tour-card]", { opacity: 0, y: 70, rotateX: 24, scale: 0.94 }, 0.95);
+      }
+
+      if (kind === "projects") {
+        const wrap = one("[data-tour-track-wrap]", room) ?? undefined;
+        reveal(pick("[data-tour-card]"), { opacity: 0, x: 90, rotateY: -18 }, { trigger: wrap, stagger: 0.1, duration: 0.9 });
+      }
+
+      if (kind === "journey") {
+        const line = one("[data-tour-line]", room);
+        const vertical = line ? line.offsetHeight >= line.offsetWidth : true;
+        if (line) {
+          // La ligne du temps se dessine au rythme du défilement
+          gsap.fromTo(
+            line,
+            vertical ? { scaleY: 0 } : { scaleX: 0 },
+            {
+              ...(vertical ? { scaleY: 1 } : { scaleX: 1 }),
+              ease: "none",
+              scrollTrigger: { trigger: line.parentElement ?? line, start: "top 75%", end: "bottom 70%", scrub: 0.5 },
+            },
+          );
+        }
+        each("[data-tour-step]", vertical ? { opacity: 0, x: -36 } : { opacity: 0, y: 40 }, 0.75);
+      }
+
+      if (kind === "contact") {
+        reveal(pick("[data-tour-cta]"), { opacity: 0, y: 30, scale: 0.94 }, { stagger: 0.1, duration: 0.7 });
+      }
+
+      each("[data-tour-fade]", { opacity: 0, y: 16 }, 0.7);
+    }
+
+    function countUp(targets: HTMLElement[]) {
+      targets.forEach((el) => {
+        const counter = { value: 0 };
+        loose.push(
+          gsap.to(counter, {
+            value: Number(el.dataset.count),
+            duration: 1.3,
+            ease: "power2.out",
+            onUpdate: () => void (el.textContent = `${el.dataset.prefix ?? ""}${Math.round(counter.value)}${el.dataset.suffix ?? ""}`),
+          }),
+        );
+      });
+    }
+  }, root);
+
+  return () => {
+    alive = false;
+    loose.forEach((tween) => tween.kill());
+    ctx.revert();
+    ScrollTrigger.removeEventListener("refreshInit", overlap);
+    overlapped.forEach((room) => (room.style.marginTop = ""));
+    Object.values(overlays).forEach((overlay) => overlay?.el.removeAttribute("style"));
+    counters.forEach(({ el, text }) => (el.textContent = text));
+    tourState.enabled = false;
+    tourState.dive = 0;
+    root.classList.remove("tour-on", "tour-desktop");
+    ui.stopTargets.current = [];
+    ui.setMapOn(false);
+    ui.setActive(-1);
+  };
+}
+
+/**
+ * Pièces figées : anime le contenu d'une pièce dans sa timeline et renvoie le
+ * moment où tout est arrivé (pour le plan de la visite).
+ */
+function animateRoom(tl: gsap.core.Timeline, room: HTMLElement, kind: string): number {
+  const all = (selector: string) => Array.from(room.querySelectorAll<HTMLElement>(selector));
+  const texts = all("[data-tour-text]");
+
+  // Titres : ils basculent en place, depuis le bas et la profondeur
+  if (texts.length) {
+    tl.from(texts, { opacity: 0, y: 70, rotateX: -35, filter: "blur(6px)", stagger: 0.07, duration: 0.35 }, 0.12);
+  }
+
+  if (kind === "about") {
+    tl.from(all("[data-tour-photo]"), { opacity: 0, scale: 0.55, rotateY: -40, z: -320, filter: "blur(14px)", duration: 0.45 }, 0.04)
+      .from(all("[data-tour-figure]"), { opacity: 0, y: 50, scale: 0.8, stagger: 0.07, duration: 0.3 }, 0.4)
+      .from(all("[data-tour-cta]"), { opacity: 0, y: 30, duration: 0.2 }, 0.62);
+    // Les chiffres comptent pendant leur arrivée
+    all("[data-count]").forEach((el) => {
+      const end = Number(el.dataset.count);
+      const prefix = el.dataset.prefix ?? "";
+      const suffix = el.dataset.suffix ?? "";
+      const counter = { value: 0 };
+      tl.to(
+        counter,
+        {
+          value: end,
+          duration: 0.32,
+          ease: "power2.out",
+          onUpdate: () => void (el.textContent = `${prefix}${Math.round(counter.value)}${suffix}`),
+        },
+        0.42,
+      );
+    });
+    return 0.82;
+  }
+
+  if (kind === "skills") {
+    // Les cartes surgissent du fond de la pièce, l'une après l'autre
+    tl.from(
+      all("[data-tour-card]"),
+      { opacity: 0, z: -700, y: 120, rotateX: 40, scale: 0.7, filter: "blur(10px)", stagger: 0.12, duration: 0.5 },
+      0.3,
+    ).from(all("[data-tour-fade]"), { opacity: 0, y: 30, duration: 0.3 }, 0.7);
+    return 1;
+  }
+
+  if (kind === "projects") {
+    tl.from(
+      all("[data-tour-card]"),
+      { opacity: 0, x: 240, rotateY: -35, z: -200, stagger: 0.08, duration: 0.45 },
+      0.25,
+    ).from(all("[data-tour-fade]"), { opacity: 0, duration: 0.3 }, 0.3);
+    const settled = tl.duration();
+    // La galerie défile de côté au rythme de la molette, si elle dépasse vraiment
+    const track = room.querySelector<HTMLElement>("[data-tour-track]");
+    const wrap = room.querySelector<HTMLElement>("[data-tour-track-wrap]");
+    if (track && wrap) {
+      const distance = () => Math.max(0, track.scrollWidth - wrap.clientWidth);
+      const overflow = distance() / Math.max(wrap.clientWidth, 1);
+      if (overflow > 0.05) {
+        tl.to(track, { x: () => -distance(), duration: Math.min(1.6, 0.3 + overflow * 1.4), ease: "none" });
+      }
+    }
+    return settled;
+  }
+
+  if (kind === "journey") {
+    // La ligne du temps se dessine, les étapes s'allument à son passage
+    const steps = all("[data-tour-step]");
+    tl.from(all("[data-tour-line]"), { scaleX: 0, scaleY: 0, duration: 0.8, ease: "none" }, 0.3).from(
+      steps,
+      { opacity: 0, y: 60, scale: 0.85, filter: "blur(6px)", stagger: 0.8 / Math.max(steps.length, 1), duration: 0.3 },
+      0.35,
+    );
+    tl.from(all("[data-tour-fade]"), { opacity: 0, y: 20, duration: 0.25 }, 1.05);
+    return 1.3;
+  }
+
+  if (kind === "contact") {
+    tl.from(all("[data-tour-cta]"), { opacity: 0, y: 40, scale: 0.9, stagger: 0.08, duration: 0.35 }, 0.4).from(
+      all("[data-tour-fade]"),
+      { opacity: 0, duration: 0.3 },
+      0.6,
+    );
+    return 0.95;
+  }
+
+  return tl.duration();
+}

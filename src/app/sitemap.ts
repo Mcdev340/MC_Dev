@@ -6,11 +6,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mcdev.vercel.app";
 const staticPages = [
   "",
   "/a-propos",
-  "/services",
-  "/tarifs",
+  "/competences",
+  "/parcours",
   "/portfolio",
-  "/processus",
-  "/faq",
   "/contact",
   "/mentions-legales",
   "/politique-de-confidentialite",

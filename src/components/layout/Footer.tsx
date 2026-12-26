@@ -2,23 +2,22 @@ import Link from "next/link";
 import Image from "next/image";
 import { EMAIL, FACEBOOK_URL, LINKEDIN_URL, getLocation } from "@/lib/constants";
 import { Icon } from "@/components/ui/Icon";
-import { getServices } from "@/data/services";
+import { getProfile } from "@/data/profile";
 import { getT } from "@/lib/i18n-server";
 import { getNavItems } from "./navigation";
 import { Wordmark } from "./Wordmark";
 
 const LINK_CLASS = "hover:text-accent transition";
 
-/** Pages présentes dans le menu principal mais pas dans le menu du footer. */
-const FOOTER_HIDDEN_HREFS = new Set(["/tarifs", "/faq"]);
-
 export async function Footer() {
   const { lang, t } = await getT();
-  const footerNavItems = getNavItems(lang).filter((item) => !FOOTER_HIDDEN_HREFS.has(item.href));
-  const services = getServices(lang);
+  const footerNavItems = getNavItems(lang);
+  const { expertise } = getProfile(lang);
 
   return (
-    <footer className="border-t border-slate-200 bg-surface">
+    <footer className="relative border-t border-slate-200 bg-surface dark:border-white/5 dark:bg-[#03040c]">
+      {/* Fin trait lumineux en haut du footer */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cta/60 to-transparent" aria-hidden />
       <div className="container-page py-12 space-y-10 text-[15px] text-slate-600">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Présentation */}
@@ -40,8 +39,8 @@ export async function Footer() {
             </Link>
             <p>
               {t(
-                "Des outils numériques simples qui font gagner du temps et des clients, avec un interlocuteur qui reste là après la livraison.",
-                "Simple digital tools that save you time and win you customers, with one point of contact who stays around after delivery.",
+                "Portfolio de Moussa Kathieuness Corréa, développeur full stack, mobile et spécialiste en IA et automatisation.",
+                "Portfolio of Moussa Kathieuness Corréa, full stack and mobile developer, AI and automation specialist.",
               )}
             </p>
             <p className="flex items-center gap-2 text-slate-500">
@@ -66,16 +65,16 @@ export async function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Expertise */}
           <div className="space-y-3">
             <p className="text-sm font-semibold uppercase tracking-wide text-slate-900">
-              Services
+              {t("Expertise", "Expertise")}
             </p>
             <ul className="space-y-2">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <Link href={`/services#${service.id}`} className={LINK_CLASS}>
-                    {service.name}
+              {expertise.map((item) => (
+                <li key={item.number}>
+                  <Link href="/competences" className={LINK_CLASS}>
+                    {item.title}
                   </Link>
                 </li>
               ))}

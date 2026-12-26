@@ -72,7 +72,7 @@ function buildFacts(projects: ProjectData[], t: Translator): HeroFact[] {
 
 function BadgeLegend({ lang, t }: { lang: Lang; t: Translator }) {
   return (
-    <section aria-label={t("Comment lire les badges", "How to read the badges")} className="border-b border-slate-200 bg-surface">
+    <section aria-label={t("Comment lire les badges", "How to read the badges")} className="border-b border-slate-200 bg-surface/60 dark:bg-surface/40 dark:backdrop-blur-sm">
       <div className="container-page flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:gap-8">
         <p className="shrink-0 text-sm font-semibold text-slate-900">
           {t("Comment lire les badges :", "How to read the badges:")}
@@ -106,10 +106,10 @@ export default async function PortfolioPage({ searchParams }: Props) {
         eyebrow={t("Réalisations", "Work")}
         title={t(
           <>
-            Des projets concrets, <span className="text-gold">que vous pouvez vérifier.</span>
+            Des projets concrets, <span className="text-neon">que vous pouvez vérifier.</span>
           </>,
           <>
-            Real projects, <span className="text-gold">that you can check.</span>
+            Real projects, <span className="text-neon">that you can check.</span>
           </>,
         )}
         lead={t(
