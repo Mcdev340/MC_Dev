@@ -16,6 +16,10 @@ const DIVE_SCREENS = { stage: 1.2, flow: 0.9 } as const;
 const HOLD = 0.7;
 /** Fin de la plongée (part de sa longueur) : la lumière se dissipe pendant que « À propos » monte. */
 const FLASH_REVEAL = 0.4;
+/** Pièces figées : le calque attend que le titre soit en place avant de s'ouvrir (pas d'écran vide). */
+const OPEN_DELAY = 0.18;
+/** Part d'écran dont une pièce remonte sous la précédente : le passage est d'autant plus court. */
+const TUCK = 0.3;
 /** Bandes du passage « vague », et décalage entre deux bandes voisines. */
 const WAVE_BANDS = 6;
 const WAVE_STAGGER = 0.12;
@@ -283,15 +287,19 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
       room ? (overlays[(room.dataset.tourEnter ?? "") as OverlayName] ?? null) : null;
 
     /* ---------- Pièces superposées ---------- */
-    // Pièces figées : chacune se glisse sous la précédente, l'échange se fait
-    // derrière le calque. La première se glisse sous l'entrée ; la deuxième suit
-    // normalement, puisque la première défile librement.
-    overlapped = stage ? rooms.filter((_, i) => i !== 1) : rooms.slice(0, 1);
+    // La première pièce se glisse sous l'entrée. Pièces figées : les suivantes se
+    // glissent sous la précédente, l'échange se fait derrière le calque. Après une
+    // pièce qui défile, la suivante remonte seulement un peu (TUCK), pour que le
+    // passage soit court. Toutes restent cachées jusqu'à ce que le calque couvre.
+    overlapped = rooms;
     overlap = () => {
-      overlapped.forEach((room) => {
-        const i = rooms.indexOf(room);
-        const previous = i === 0 ? entry : rooms[i - 1];
-        const height = i === 0 ? Math.min(previous.offsetHeight, visibleHeight()) : previous.offsetHeight;
+      rooms.forEach((room, i) => {
+        const height =
+          i === 0
+            ? Math.min(entry.offsetHeight, visibleHeight())
+            : stage && i > 1
+              ? rooms[i - 1].offsetHeight
+              : window.innerHeight * TUCK;
         room.style.marginTop = `-${height}px`;
       });
     };
@@ -370,16 +378,20 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
 
         // La première pièce défile : le calque la couvre pendant que celle-ci monte
         if (i === 1 && enter) {
-          gsap.to(enter.state, {
-            in: 1,
-            ease: "none",
-            onUpdate: enter.run,
-            scrollTrigger: { trigger: room, start: "top 60%", end: `top ${HEADER_OFFSET}px`, scrub: 0.3 },
-          });
+          gsap
+            .timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: { trigger: room, start: "top 35%", end: `top ${HEADER_OFFSET}px`, scrub: 0.15 },
+            })
+            // Elle s'efface d'abord : rien d'elle ne reste visible autour du calque
+            .to(all("[data-tour-stage]", rooms[0]), { autoAlpha: 0, duration: 0.15 }, 0)
+            .to(enter.state, { in: 1, duration: 0.8, onUpdate: enter.run }, 0.15)
+            .set(room, { autoAlpha: 1 }, 0.96)
+            .to({}, { duration: 0.04 }, 0.96);
         }
 
         const tl = gsap.timeline({ defaults: { ease: "power3.out" }, paused: true });
-        if (enter) tl.to(enter.state, { out: 1, duration: 0.25, ease: "power1.out", onUpdate: enter.run }, 0);
+        if (enter) tl.to(enter.state, { out: 1, duration: 0.24, ease: "none", onUpdate: enter.run }, OPEN_DELAY);
         const settled = animateRoom(tl, room, kind);
         // Tout est en place : on laisse le temps de voir la pièce complète
         tl.to({}, { duration: HOLD });
@@ -387,10 +399,11 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
         if (leave && next) {
           const at = tl.duration();
           const content = one("[data-tour-stage]", room);
-          if (content) tl.to(content, { scale: 0.86, opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power2.in" }, at);
-          tl.to(leave.state, { in: 1, duration: 0.32, ease: "power1.in", onUpdate: leave.run }, at)
-            .set(room, { autoAlpha: 0 }, at + 0.32)
-            .set(next, { autoAlpha: 1 }, at + 0.32);
+          if (content) tl.to(content, { scale: 0.86, opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "none" }, at);
+          // Le calque n'arrive qu'une fois le contenu effacé
+          tl.to(leave.state, { in: 1, duration: 0.24, ease: "none", onUpdate: leave.run }, at + 0.1)
+            .set(room, { autoAlpha: 0 }, at + 0.34)
+            .set(next, { autoAlpha: 1 }, at + 0.34);
         }
 
         const trigger = ScrollTrigger.create({
@@ -399,7 +412,7 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
           start: `top ${HEADER_OFFSET}px`,
           end: () => `+=${window.innerHeight * SCROLL_PER_UNIT * tl.duration()}`,
           pin: true,
-          scrub: 0.6,
+          scrub: 0.25,
           invalidateOnRefresh: true,
           onToggle: (self) => {
             if (self.isActive) ui.setActive(i);
@@ -420,13 +433,15 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
         const overlay = overlayOf(room);
         const tl = gsap.timeline({ paused: true });
 
-        // Passage à la frontière : le calque couvre la fin de la pièce
-        // précédente, puis s'ouvre sur le haut de celle-ci, sous l'en-tête.
+        // Passage à la frontière : la pièce précédente s'efface, le calque couvre
+        // l'écran et y reste le temps que celle-ci monte à sa place, puis s'ouvre :
+        // ni l'ancienne pièce ni un espace vide ne se voient.
+        tl.to(all("[data-tour-stage]", rooms[i - 1]), { autoAlpha: 0, duration: 0.1, ease: "none" }, 0).set(room, { autoAlpha: 1 }, 0.5);
         if (overlay) {
-          tl.to(overlay.state, { in: 1, duration: 0.42, ease: "power1.in", onUpdate: overlay.run }, 0).to(
+          tl.to(overlay.state, { in: 1, duration: 0.4, ease: "none", onUpdate: overlay.run }, 0.1).to(
             overlay.state,
-            { out: 1, duration: 0.42, ease: "power1.out", onUpdate: overlay.run },
-            0.58,
+            { out: 1, duration: 0.4, ease: "none", onUpdate: overlay.run },
+            0.6,
           );
         } else {
           tl.to({}, { duration: 1 });
@@ -435,10 +450,11 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
           trigger: room,
           animation: tl,
           // Assez tard pour que la fin de la pièce précédente ait été vue
-          start: "top 60%",
-          end: `top ${HEADER_OFFSET}px`,
-          scrub: 0.5,
-          onUpdate: (self) => self.progress >= 0.56 && gate.open(),
+          start: "top 35%",
+          end: () => `top ${HEADER_OFFSET - window.innerHeight * 0.06}px`,
+          invalidateOnRefresh: true,
+          scrub: 0.2,
+          onUpdate: (self) => self.progress >= 0.48 && gate.open(),
           onLeave: gate.open,
         });
 
@@ -597,25 +613,25 @@ function animateRoom(tl: gsap.core.Timeline, room: HTMLElement, kind: string): n
 
   // Titres : ils basculent en place, depuis le bas et la profondeur
   if (texts.length) {
-    tl.from(texts, { opacity: 0, y: 70, rotateX: -35, filter: "blur(6px)", stagger: 0.07, duration: 0.35 }, 0.12);
+    tl.from(texts, { opacity: 0, y: 70, rotateX: -35, filter: "blur(6px)", stagger: 0.03, duration: 0.18 }, 0);
   }
 
   if (kind === "skills") {
     // Les cartes surgissent du fond de la pièce, l'une après l'autre
     tl.from(
       all("[data-tour-card]"),
-      { opacity: 0, z: -700, y: 120, rotateX: 40, scale: 0.7, filter: "blur(10px)", stagger: 0.12, duration: 0.5 },
-      0.3,
-    ).from(all("[data-tour-fade]"), { opacity: 0, y: 30, duration: 0.3 }, 0.7);
-    return 1;
+      { opacity: 0, z: -700, y: 120, rotateX: 40, scale: 0.7, filter: "blur(10px)", stagger: 0.05, duration: 0.26 },
+      0.04,
+    ).from(all("[data-tour-fade]"), { opacity: 0, y: 30, duration: 0.2 }, 0.15);
+    return 0.45;
   }
 
   if (kind === "projects") {
     tl.from(
       all("[data-tour-card]"),
-      { opacity: 0, x: 240, rotateY: -35, z: -200, stagger: 0.08, duration: 0.45 },
-      0.25,
-    ).from(all("[data-tour-fade]"), { opacity: 0, duration: 0.3 }, 0.3);
+      { opacity: 0, x: 240, rotateY: -35, z: -200, stagger: 0.04, duration: 0.26 },
+      0.04,
+    ).from(all("[data-tour-fade]"), { opacity: 0, duration: 0.2 }, 0.1);
     const settled = tl.duration();
     // La galerie défile de côté au rythme de la molette, si elle dépasse vraiment
     const track = room.querySelector<HTMLElement>("[data-tour-track]");
@@ -633,22 +649,22 @@ function animateRoom(tl: gsap.core.Timeline, room: HTMLElement, kind: string): n
   if (kind === "journey") {
     // La ligne du temps se dessine, les étapes s'allument à son passage
     const steps = all("[data-tour-step]");
-    tl.from(all("[data-tour-line]"), { scaleX: 0, scaleY: 0, duration: 0.8, ease: "none" }, 0.3).from(
+    tl.from(all("[data-tour-line]"), { scaleX: 0, scaleY: 0, duration: 0.5, ease: "none" }, 0.05).from(
       steps,
-      { opacity: 0, y: 60, scale: 0.85, filter: "blur(6px)", stagger: 0.8 / Math.max(steps.length, 1), duration: 0.3 },
-      0.35,
+      { opacity: 0, y: 60, scale: 0.85, filter: "blur(6px)", stagger: 0.4 / Math.max(steps.length, 1), duration: 0.2 },
+      0.05,
     );
-    tl.from(all("[data-tour-fade]"), { opacity: 0, y: 20, duration: 0.25 }, 1.05);
-    return 1.3;
+    tl.from(all("[data-tour-fade]"), { opacity: 0, y: 20, duration: 0.2 }, 0.45);
+    return 0.65;
   }
 
   if (kind === "contact") {
-    tl.from(all("[data-tour-cta]"), { opacity: 0, y: 40, scale: 0.9, stagger: 0.08, duration: 0.35 }, 0.4).from(
+    tl.from(all("[data-tour-cta]"), { opacity: 0, y: 40, scale: 0.9, stagger: 0.04, duration: 0.22 }, 0.06).from(
       all("[data-tour-fade]"),
-      { opacity: 0, duration: 0.3 },
-      0.6,
+      { opacity: 0, duration: 0.2 },
+      0.15,
     );
-    return 0.95;
+    return 0.42;
   }
 
   return tl.duration();

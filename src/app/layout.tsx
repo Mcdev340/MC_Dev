@@ -97,6 +97,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang={lang}
+      data-scroll-behavior="smooth"
       className={`dark ${inter.variable} ${display.variable}`}
       suppressHydrationWarning
     >

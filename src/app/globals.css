@@ -569,7 +569,8 @@ html.lenis body {
 .page-curtain.is-covering .page-curtain__mark {
   opacity: 1;
   transform: none;
-  transition-delay: 0.18s;
+  /* Seulement si la page tarde : un passage rapide ne montre pas de chargement */
+  transition-delay: 0.45s;
 }
 .page-curtain__logo {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
