@@ -406,7 +406,7 @@ html.lenis body {
 }
 
 /* Calques des autres passages : cachés tant que la visite ne les pilote pas */
-.tour-wave,
+.tour-door,
 .tour-tunnel,
 .tour-iris,
 .tour-exit {
@@ -417,36 +417,77 @@ html.lenis body {
   visibility: hidden;
 }
 
-/* Vague : des bandes aux couleurs du site montent en décalé, puis s'envolent */
-.tour-wave {
-  display: flex;
-  overflow: hidden;
+/* Porte : elle arrive vers nous, puis ses deux battants pivotent */
+.tour-door {
+  --door-scale: 0.16;
+  --door-open: 0;
+  perspective: 1600px;
 }
-.tour-wave__band {
-  flex: 1;
-  /* Léger chevauchement : aucun filet de la page entre deux bandes */
-  margin-right: -1px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 35%, rgba(30, 27, 75, 0.28)) var(--band);
-  transform: translate3d(0, 103%, 0);
+.tour-door__inner {
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--door-scale));
+  border-radius: calc((1 - var(--door-scale)) * 48px);
+  transform-style: preserve-3d;
+}
+.tour-door__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    linear-gradient(180deg, rgba(124, 58, 237, 0.22), transparent 30%, transparent 70%, rgba(34, 211, 238, 0.16)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 64px),
+    linear-gradient(160deg, #0b0f2e 0%, #070a1f 60%, #140b33 100%);
+  backface-visibility: hidden;
   will-change: transform;
 }
-.tour-wave__band:nth-child(1) {
-  --band: #6d28d9;
+.tour-door__panel--left {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(calc(var(--door-open) * -112deg));
+  border-radius: inherit;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: inset -2px 0 0 rgba(34, 211, 238, 0.9), inset -24px 0 40px -20px rgba(34, 211, 238, 0.45);
 }
-.tour-wave__band:nth-child(2) {
-  --band: #7c3aed;
+.tour-door__panel--right {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(calc(var(--door-open) * 112deg));
+  border-radius: inherit;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  box-shadow: inset 2px 0 0 rgba(168, 85, 247, 0.9), inset 24px 0 40px -20px rgba(168, 85, 247, 0.45);
 }
-.tour-wave__band:nth-child(3) {
-  --band: #6366f1;
+/* Poignées lumineuses */
+.tour-door__panel--left::after,
+.tour-door__panel--right::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 18%;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #a855f7, #22d3ee);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.8);
 }
-.tour-wave__band:nth-child(4) {
-  --band: #3b82f6;
+.tour-door__panel--left::after {
+  right: 6%;
 }
-.tour-wave__band:nth-child(5) {
-  --band: #0ea5e9;
+.tour-door__panel--right::after {
+  left: 6%;
 }
-.tour-wave__band:nth-child(6) {
-  --band: #22d3ee;
+/* Encadrement néon de la porte */
+.tour-door__frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 2px rgba(34, 211, 238, 0.85),
+    0 0 60px 8px rgba(124, 58, 237, 0.55);
+  opacity: calc(1 - var(--door-open));
 }
 
 /* Tunnel : un disque sombre couvre l'écran, puis on file à travers des anneaux */

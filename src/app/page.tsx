@@ -215,10 +215,10 @@ function AboutRoom({ figures, t }: { figures: Figure[]; t: Translator }) {
 /** Classes communes des pièces : une pièce occupe l'écran, sous l'en-tête. */
 const ROOM_CLASS = "relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-16 md:py-10";
 
-/** Pièce 2 : Compétences. On y entre par une vague de bandes colorées. */
+/** Pièce 2 : Compétences. On y entre par une porte à deux battants. */
 function SkillsRoom({ expertise, stack, t }: { expertise: Expertise[]; stack: string[]; t: Translator }) {
   return (
-    <section id="visite-competences" data-tour-room="skills" data-tour-enter="wave" className={ROOM_CLASS}>
+    <section id="visite-competences" data-tour-room="skills" data-tour-enter="door" className={ROOM_CLASS}>
       <div className="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-cta/10 blur-3xl dark:bg-cta/20" aria-hidden />
       <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-neon/10 blur-3xl" aria-hidden />
 
