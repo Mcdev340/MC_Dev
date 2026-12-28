@@ -53,7 +53,7 @@ function ProjectHero({ project, ctx }: { project: ProjectData; ctx: Ctx }) {
   const { lang, t } = ctx;
   return (
     <section className="hero-gradient relative overflow-hidden text-white">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl motion-safe:animate-glow" aria-hidden />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-neon/20 blur-3xl motion-safe:animate-glow" aria-hidden />
       <div className="pointer-events-none absolute -left-20 top-1/2 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" aria-hidden />
 
       <div className="container-page relative pb-40 pt-10 sm:pb-56 sm:pt-14">
@@ -223,12 +223,12 @@ function TestimonialCard({ testimonial, t }: { testimonial: Testimonial; t: Tran
       <span className="pointer-events-none absolute -top-6 right-6 font-display text-[9rem] leading-none text-white/10" aria-hidden>
         “
       </span>
-      <p className="relative text-xs font-semibold uppercase tracking-wider text-gold">{t("Ce qu'en dit le client", "What the client says")}</p>
+      <p className="relative text-xs font-semibold uppercase tracking-wider text-neon">{t("Ce qu'en dit le client", "What the client says")}</p>
       <blockquote className="relative mt-4 text-lg font-medium leading-relaxed sm:text-xl">
         {t(`« ${testimonial.quote} »`, `“${testimonial.quote}”`)}
       </blockquote>
       <figcaption className="relative mt-8 flex items-center gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold font-display font-bold text-[#0f172a]" aria-hidden>
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-neon font-display font-bold text-[#0f172a]" aria-hidden>
           {initials(testimonial.author)}
         </span>
         <span>
@@ -253,7 +253,7 @@ function ProjectResults({
   t: Translator;
 }) {
   return (
-    <section className="section border-y border-slate-200 bg-surface" aria-labelledby="resultats-heading">
+    <section className="section border-y border-slate-200 bg-surface/60 dark:bg-surface/40" aria-labelledby="resultats-heading">
       <div className="container-page">
         <div className={`mx-auto grid max-w-5xl gap-10 ${testimonial ? "lg:grid-cols-2 lg:items-center" : ""}`}>
           <div className="space-y-6">

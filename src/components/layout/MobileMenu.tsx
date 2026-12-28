@@ -14,12 +14,10 @@ const DESKTOP_BREAKPOINT_PX = 1024;
 /** Icône affichée devant chaque lien du menu, selon l'adresse de la page. */
 const NAV_ICONS: Record<string, IconName> = {
   "/": "home",
-  "/services": "briefcase",
+  "/competences": "code",
   "/portfolio": "monitor",
-  "/tarifs": "wallet",
-  "/processus": "check-circle",
   "/a-propos": "user",
-  "/faq": "help-circle",
+  "/parcours": "briefcase",
   "/contact": "mail",
 };
 
@@ -149,7 +147,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
     
             {/* Panneau latéral bleu nuit, qui arrive par la gauche */}
             <aside
-              className={`fixed top-0 left-0 h-[100dvh] w-64 max-w-[80vw] bg-[#0B1A3A] border-r border-white/10 shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${
+              className={`fixed top-0 left-0 h-[100dvh] w-64 max-w-[80vw] bg-[#0a0b1e] border-r border-white/10 shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${
                 open ? "translate-x-0" : "-translate-x-full"
               }`}
             >

@@ -55,10 +55,10 @@ export default async function MentionsLegalesPage() {
       icon="file-text"
       title={t(
         <>
-          Mentions <span className="text-gold">légales</span>
+          Mentions <span className="text-gradient">légales</span>
         </>,
         <>
-          Legal <span className="text-gold">notice</span>
+          Legal <span className="text-gradient">notice</span>
         </>,
       )}
       lead={t(

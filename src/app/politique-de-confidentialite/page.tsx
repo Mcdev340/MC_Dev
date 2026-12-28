@@ -26,17 +26,17 @@ export default async function PolitiqueConfidentialitePage() {
     [
       "nom et prénom",
       "entreprise ou activité",
-      "numéro WhatsApp",
+      "numéro WhatsApp (si vous le donnez)",
       "adresse e-mail (si vous la donnez)",
-      "service souhaité, budget et délai",
+      "poste proposé et type de contrat (pour une offre d'emploi)",
       "votre message",
     ],
     [
       "full name",
       "company or business",
-      "WhatsApp number",
+      "WhatsApp number (if you provide it)",
       "email address (if you provide it)",
-      "service needed, budget and timeline",
+      "position and contract type (for a job offer)",
       "your message",
     ],
   );
@@ -49,10 +49,10 @@ export default async function PolitiqueConfidentialitePage() {
       icon="shield"
       title={t(
         <>
-          Politique de <span className="text-gold">confidentialité</span>
+          Politique de <span className="text-gradient">confidentialité</span>
         </>,
         <>
-          Privacy <span className="text-gold">policy</span>
+          Privacy <span className="text-gradient">policy</span>
         </>,
       )}
       lead={t(

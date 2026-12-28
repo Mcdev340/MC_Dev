@@ -31,7 +31,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:border-accent hover:text-accent ${className}`}
     >
       <Icon name="moon" className="h-[18px] w-[18px] dark:hidden" />
-      <Icon name="sun" className="hidden h-[18px] w-[18px] text-gold dark:block" />
+      <Icon name="sun" className="hidden h-[18px] w-[18px] text-neon dark:block" />
     </button>
   );
 }

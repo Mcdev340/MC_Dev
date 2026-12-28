@@ -15,7 +15,7 @@ type LegalPageProps = {
   /** Adresse de la page affichée, pour la marquer dans le sélecteur. */
   href: string;
   icon: IconName;
-  /** Titre ; mettre la fin en `text-gold` pour la faire ressortir. */
+  /** Titre ; mettre la fin en `text-gradient` pour la faire ressortir. */
   title: ReactNode;
   lead: string;
   children: ReactNode;
@@ -39,7 +39,7 @@ function LegalSwitcher({ lang, t, href }: { lang: Lang; t: Translator; href: str
                     : "text-blue-50 ring-1 ring-white/30 hover:bg-white/10 hover:ring-white/60"
                 }`}
               >
-                <Icon name={link.icon} className={`h-4 w-4 ${isCurrent ? "" : "text-gold"}`} />
+                <Icon name={link.icon} className={`h-4 w-4 ${isCurrent ? "" : "text-neon"}`} />
                 {link.label}
               </Link>
             </li>

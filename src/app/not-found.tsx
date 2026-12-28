@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getNavItems } from "@/components/layout/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { getCta, getWhatsappMessages, whatsappLink } from "@/lib/constants";
 import { getT } from "@/lib/i18n-server";
@@ -16,9 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NotFound() {
   const { lang, t } = await getT();
   const links = [
-    { href: "/services", label: "Services" },
-    { href: "/portfolio", label: t("Réalisations", "Work") },
-    { href: "/tarifs", label: t("Tarifs", "Pricing") },
+    ...getNavItems(lang),
     { href: "/contact", label: "Contact" },
   ];
 

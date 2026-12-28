@@ -12,6 +12,12 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/favicon.ico", destination: "/icon", permanent: false },
+      // Pages retirées lors du passage en portfolio : les anciens liens
+      // (Google, favoris, partages) mènent vers la page la plus proche.
+      { source: "/services", destination: "/competences", permanent: true },
+      { source: "/processus", destination: "/a-propos", permanent: true },
+      { source: "/tarifs", destination: "/contact", permanent: true },
+      { source: "/faq", destination: "/contact", permanent: true },
     ];
   },
   // Génération statique des pages pour un chargement plus rapide

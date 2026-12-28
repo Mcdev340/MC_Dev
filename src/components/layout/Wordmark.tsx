@@ -31,7 +31,7 @@ export function Wordmark({ withTagline = false, size = "md", tone = "dark", lang
     <span className="flex flex-col justify-center leading-none min-w-0">
       <span className={`font-display font-extrabold tracking-tight ${NAME_SIZE[size]}`}>
         <span className={light ? "text-white" : "text-accent"}>MC</span>{" "}
-        <span className={light ? "text-sky-400" : "text-sky-600 dark:text-sky-400"}>Dev</span>
+        <span className={light ? "text-cyan-300" : "text-violet-600 dark:text-violet-400"}>Dev</span>
       </span>
       {withTagline && (
         <span

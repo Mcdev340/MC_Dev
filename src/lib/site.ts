@@ -30,7 +30,7 @@ export const SITE_URL = resolveSiteUrl();
 
 export const SITE_NAME = "MC Dev";
 
-/** Adresse complète d'une page ou d'un fichier du site (ex. « /services »). */
+/** Adresse complète d'une page ou d'un fichier du site (ex. « /portfolio »). */
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();
 }

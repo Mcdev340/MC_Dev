@@ -2,11 +2,19 @@ import type { Metadata } from "next";
 import type { Lang, Translator } from "./i18n";
 import { SITE_NAME } from "./site";
 
-/** Description par défaut : page d'accueil et pages sans description propre (155 caractères au plus). */
+/** Titre par défaut : page d'accueil et pages sans titre propre. */
+export function getSiteTitle(t: Translator): string {
+  return t(
+    "Moussa Kathieuness Corréa – Développeur Full Stack, Mobile & IA",
+    "Moussa Kathieuness Corréa – Full Stack, Mobile & AI Developer",
+  );
+}
+
+/** Description par défaut : page d'accueil et pages sans description propre. */
 export function getSiteDescription(t: Translator): string {
   return t(
-    "Sites web, applications mobiles et automatisation avec l'IA pour les entreprises du Sénégal. Devis gratuit, prix clairs et suivi après la livraison.",
-    "Websites, mobile apps and AI automation for businesses in Senegal. Free quote, clear prices and support after delivery.",
+    "Portfolio de Moussa Kathieuness Corréa, développeur full stack et mobile à Dakar, spécialiste en intelligence artificielle et automatisation. Projets, parcours et contact.",
+    "Portfolio of Moussa Kathieuness Corréa, full stack and mobile developer in Dakar, specialised in artificial intelligence and automation. Projects, journey and contact.",
   );
 }
 
@@ -33,7 +41,7 @@ type PageMetadataInput = {
   /** Titre de la page, sans la marque : « | MC Dev » est ajouté automatiquement. */
   title: string;
   description: string;
-  /** Adresse de la page, ex. « /services » : sert d'URL canonique et d'adresse de partage. */
+  /** Adresse de la page, ex. « /portfolio » : sert d'URL canonique et d'adresse de partage. */
   path: string;
   /** Titre complet, affiché tel quel (page d'accueil). */
   absoluteTitle?: boolean;

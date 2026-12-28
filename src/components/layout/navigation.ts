@@ -25,11 +25,9 @@ export function getLegalLinks(lang: Lang): LegalLink[] {
 export function getNavItems(lang: Lang): NavItem[] {
   const t = tr(lang);
   return [
-    { href: "/services", label: "Services" },
-    { href: "/portfolio", label: t("Réalisations", "Work") },
-    { href: "/tarifs", label: t("Tarifs", "Pricing") },
-    { href: "/processus", label: t("Processus", "Process") },
+    { href: "/competences", label: t("Compétences", "Skills") },
+    { href: "/portfolio", label: t("Projets", "Projects") },
     { href: "/a-propos", label: t("À propos", "About") },
-    { href: "/faq", label: "FAQ" },
+    { href: "/parcours", label: t("Parcours", "Journey") },
   ];
 }

@@ -14,7 +14,7 @@ type ProjectGalleryProps = {
 };
 
 const NAV_BUTTON =
-  "flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+  "flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon";
 
 type ThumbnailsProps = {
   images: string[];

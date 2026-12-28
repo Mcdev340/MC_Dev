@@ -9,12 +9,10 @@ import { absoluteUrl } from "@/lib/site";
  */
 const INDEXED_PAGES = [
   "/",
-  "/services",
-  "/portfolio",
-  "/tarifs",
-  "/processus",
   "/a-propos",
-  "/faq",
+  "/competences",
+  "/parcours",
+  "/portfolio",
   "/contact",
 ];
 

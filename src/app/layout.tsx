@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ReactNode } from "react";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/whatsapp/WhatsAppFloat";
@@ -12,7 +12,11 @@ import { getLang } from "@/lib/i18n-server";
 import { tr } from "@/lib/i18n";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { getSiteDescription, ogLocale } from "@/lib/seo";
+import { getSiteDescription, getSiteTitle, ogLocale } from "@/lib/seo";
+import { SiteBackground } from "@/components/background/SiteBackground";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { PageTransition } from "@/components/motion/PageTransition";
+import { MagneticButtons } from "@/components/motion/MagneticButtons";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,9 +25,10 @@ const inter = Inter({
   variable: "--font-sans",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+/* Police des titres : géométrique et « tech », dans l'esprit du thème néon */
+const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
   display: "swap",
   variable: "--font-display",
 });
@@ -35,7 +40,7 @@ const jakarta = Plus_Jakarta_Sans({
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   const t = tr(lang);
-  const siteTitle = t("MC Dev – Sites web, applications et IA à Dakar", "MC Dev – Websites, apps and AI in Dakar");
+  const siteTitle = getSiteTitle(t);
   const siteDescription = getSiteDescription(t);
 
   return {
@@ -81,8 +86,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1E3A8A" },
-    { media: "(prefers-color-scheme: dark)", color: "#080D1A" },
+    { media: "(prefers-color-scheme: light)", color: "#070A1F" },
+    { media: "(prefers-color-scheme: dark)", color: "#050712" },
   ],
 };
 
@@ -92,7 +97,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang={lang}
-      className={`${inter.variable} ${jakarta.variable}`}
+      className={`dark ${inter.variable} ${display.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -106,7 +111,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           </noscript>
           <JsonLd />
           <AnalyticsScripts />
-          <div className="min-h-screen flex flex-col bg-background text-foreground overflow-x-hidden w-full min-w-0">
+          <div className="scroll-progress" aria-hidden />
+          <SiteBackground />
+          <SmoothScroll />
+          <PageTransition />
+          <MagneticButtons />
+          {/* Transparent : le fond animé (fixe, derrière) reste visible */}
+          <div className="min-h-screen flex flex-col text-foreground overflow-x-hidden w-full min-w-0">
             <Header />
             <main className="flex-1 pt-16 pb-[env(safe-area-inset-bottom)]">
               {children}
