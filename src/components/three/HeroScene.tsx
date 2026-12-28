@@ -200,6 +200,26 @@ function Orbits() {
   );
 }
 
+/** Taille maximale d'une étoile à l'écran (en pixels du canvas), même tout près de la caméra. */
+const MAX_STAR_SIZE = "9.0";
+
+/**
+ * Par défaut, three.js dessine chaque point en carré, sans limite de taille.
+ * On retouche son shader : étoiles rondes au bord doux, et taille plafonnée.
+ */
+function roundStars(shader: THREE.WebGLProgramParametersWithUniforms) {
+  shader.vertexShader = shader.vertexShader.replace(
+    "#include <logdepthbuf_vertex>",
+    `gl_PointSize = min(gl_PointSize, ${MAX_STAR_SIZE});
+    #include <logdepthbuf_vertex>`,
+  );
+  shader.fragmentShader = shader.fragmentShader.replace(
+    "vec4 diffuseColor = vec4( diffuse, opacity );",
+    `vec4 diffuseColor = vec4( diffuse, opacity );
+    diffuseColor.a *= 1.0 - smoothstep(0.25, 0.5, length(gl_PointCoord - 0.5));`,
+  );
+}
+
 /** Nuage de particules réparties dans une coquille autour de la sphère. */
 function Particles({ count }: { count: number }) {
   const points = useRef<THREE.Points>(null);
@@ -239,6 +259,7 @@ function Particles({ count }: { count: number }) {
         opacity={0.75}
         depthWrite={false}
         blending={THREE.AdditiveBlending}
+        onBeforeCompile={roundStars}
       />
     </points>
   );

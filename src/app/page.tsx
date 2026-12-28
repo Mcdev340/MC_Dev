@@ -8,6 +8,7 @@ import { getT } from "@/lib/i18n-server";
 import type { Lang, Translator } from "@/lib/i18n";
 import { ProjectImage } from "@/components/portfolio/ProjectImage";
 import { ProjectBadge } from "@/components/portfolio/ProjectBadge";
+import { FeaturedProjectCard } from "@/components/portfolio/FeaturedProjectCard";
 import { Icon } from "@/components/ui/Icon";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { Marquee } from "@/components/ui/Marquee";
@@ -159,7 +160,7 @@ function AboutRoom({ figures, t }: { figures: Figure[]; t: Translator }) {
                 />
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#070a1f]/70 to-transparent" aria-hidden />
               </div>
-              <p className="tilt-pop absolute -left-4 bottom-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0f2e]/85 px-4 py-2.5 text-sm font-semibold text-white shadow-lift backdrop-blur">
+              <p className="tilt-pop absolute bottom-10 left-4 lg:-left-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0f2e]/85 px-4 py-2.5 text-sm font-semibold text-white shadow-lift backdrop-blur">
                 <Icon name="map-pin" className="h-4 w-4 text-neon" />
                 {t("Dakar, Sénégal", "Dakar, Senegal")}
               </p>
@@ -271,46 +272,54 @@ function ProjectsRoom({ projects, lang, t }: { projects: ProjectData[]; lang: La
           </div>
         </div>
 
-        <div data-tour-track-wrap className="tour-track-wrap -mx-4 px-4 pb-2 sm:mx-0 sm:px-0">
-          <ul data-tour-track className="flex w-max gap-6 [perspective:1400px]">
-            {projects.map((project) => (
-              <li key={project.id} data-tour-card className="w-[min(80vw,22rem)] shrink-0 snap-start lg:w-[23rem]">
-                <TiltCard className="neon-border h-full rounded-3xl" max={6}>
-                  <Link
-                    href={`/portfolio/${project.slug}`}
-                    className="glass group flex h-full flex-col overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon"
-                  >
-                    <div className="relative aspect-[16/10] short:aspect-[16/8] overflow-hidden bg-slate-100">
-                      <ProjectImage
-                        src={project.cover}
-                        alt={project.title}
-                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                        sizes="(max-width: 1024px) 80vw, 368px"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#070a1f]/60 via-transparent to-transparent" aria-hidden />
-                    </div>
-                    <div className="flex flex-1 flex-col gap-3 p-6">
-                      <ProjectBadge badge={project.badge} lang={lang} />
-                      <h3 className="font-display text-xl font-bold text-slate-900">{project.title}</h3>
-                      <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{project.tagline}</p>
-                      <ul className="flex flex-1 flex-wrap content-start gap-1.5 pt-1">
-                        {project.stack.slice(0, PROJECT_STACK_PREVIEW).map((tech) => (
-                          <li key={tech} className="rounded-md bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">
-                            {tech}
-                          </li>
-                        ))}
-                      </ul>
-                      <span className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-accent">
-                        {t("Voir le projet", "View project")}
-                        <Icon name="arrow-right" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </Link>
-                </TiltCard>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {projects.length === 1 ? (
+          <div className="[perspective:1400px]">
+            <div data-tour-card>
+              <FeaturedProjectCard project={projects[0]} lang={lang} />
+            </div>
+          </div>
+        ) : (
+          <div data-tour-track-wrap className="tour-track-wrap -mx-4 px-4 pb-2 sm:mx-0 sm:px-0">
+            <ul data-tour-track className="flex w-max gap-6 [perspective:1400px]">
+              {projects.map((project) => (
+                <li key={project.id} data-tour-card className="w-[min(80vw,22rem)] shrink-0 snap-start lg:w-[23rem]">
+                  <TiltCard className="neon-border h-full rounded-3xl" max={6}>
+                    <Link
+                      href={`/portfolio/${project.slug}`}
+                      className="glass group flex h-full flex-col overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon"
+                    >
+                      <div className="relative aspect-[16/10] short:aspect-[16/8] overflow-hidden bg-slate-100">
+                        <ProjectImage
+                          src={project.cover}
+                          alt={project.title}
+                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                          sizes="(max-width: 1024px) 80vw, 368px"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#070a1f]/60 via-transparent to-transparent" aria-hidden />
+                      </div>
+                      <div className="flex flex-1 flex-col gap-3 p-6">
+                        <ProjectBadge badge={project.badge} lang={lang} />
+                        <h3 className="font-display text-xl font-bold text-slate-900">{project.title}</h3>
+                        <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{project.tagline}</p>
+                        <ul className="flex flex-1 flex-wrap content-start gap-1.5 pt-1">
+                          {project.stack.slice(0, PROJECT_STACK_PREVIEW).map((tech) => (
+                            <li key={tech} className="rounded-md bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+                        <span className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-accent">
+                          {t("Voir le projet", "View project")}
+                          <Icon name="arrow-right" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
+                    </Link>
+                  </TiltCard>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

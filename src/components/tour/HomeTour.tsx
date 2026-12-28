@@ -9,7 +9,9 @@ import { tourState } from "./tourState";
 /** Hauteur de l'en-tête fixe : les pièces s'arrêtent juste dessous. */
 const HEADER_OFFSET = 64;
 /** Longueur de défilement (en hauteurs d'écran) pour une unité de timeline. */
-const SCROLL_PER_UNIT = 0.95;
+const SCROLL_PER_UNIT = 0.65;
+/** Longueur (en hauteurs d'écran) de la plongée dans la sphère, selon la mise en scène. */
+const DIVE_SCREENS = { stage: 1.2, flow: 0.9 } as const;
 /** En dessous de cette largeur, les pièces ne sont jamais figées. */
 const STAGE_MIN_WIDTH = 768;
 
@@ -294,7 +296,7 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
         scrollTrigger: {
           trigger: entry,
           start: () => (entryTooTall() ? "bottom bottom" : `top ${HEADER_OFFSET}px`),
-          end: () => `+=${window.innerHeight * (stage ? 1.7 : 1.2)}`,
+          end: () => `+=${window.innerHeight * DIVE_SCREENS[mode]}`,
           pin: true,
           scrub: 0.6,
           anticipatePin: 1,
