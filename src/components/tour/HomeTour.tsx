@@ -12,6 +12,13 @@ const HEADER_OFFSET = 64;
 const SCROLL_PER_UNIT = 0.65;
 /** Longueur (en hauteurs d'écran) de la plongée dans la sphère, selon la mise en scène. */
 const DIVE_SCREENS = { stage: 1.2, flow: 0.9 } as const;
+/** Pause (en unités de timeline) une fois une pièce figée arrivée, pour la voir en entier. */
+const HOLD = 0.7;
+/** Fin de la plongée (part de sa longueur) : la lumière se dissipe pendant que « À propos » monte. */
+const FLASH_REVEAL = 0.4;
+/** Bandes du passage « vague », et décalage entre deux bandes voisines. */
+const WAVE_BANDS = 6;
+const WAVE_STAGGER = 0.12;
 /** En dessous de cette largeur, les pièces ne sont jamais figées. */
 const STAGE_MIN_WIDTH = 768;
 
@@ -20,7 +27,7 @@ export type TourStop = { id: string; label: string };
 type Mode = "stage" | "flow" | "none";
 type OverlayState = { in: number; out: number };
 type Overlay = { el: HTMLElement; state: OverlayState; run: () => void };
-type OverlayName = "flash" | "door" | "tunnel" | "iris" | "exit";
+type OverlayName = "flash" | "wave" | "tunnel" | "iris" | "exit";
 type TourUi = {
   setActive: (index: number) => void;
   setMapOn: (on: boolean) => void;
@@ -34,14 +41,15 @@ type TourUi = {
  * Chaque pièce nomme son passage d'entrée (data-tour-enter) : un calque plein
  * écran couvre ce qu'on quitte, puis s'ouvre sur la pièce suivante :
  *   flash  → tunnel de lumière (sortie de la sphère)
- *   door   → une porte arrive, ses deux battants s'ouvrent
+ *   wave   → des bandes de couleur montent l'une après l'autre, puis s'envolent
  *   tunnel → un disque sombre puis des anneaux qui filent
  *   iris   → un diaphragme se ferme puis se rouvre
  *   exit   → une fente de lumière s'élargit
  *
  * Deux mises en scène, choisies selon la place réelle (et revues quand la
- * fenêtre change de taille) :
- *   stage → chaque pièce tient à l'écran : elle est figée le temps de la
+ * fenêtre change de taille). Dans les deux, la première pièce (À propos) n'est
+ * jamais figée : elle défile normalement.
+ *   stage → chaque pièce tient à l'écran : les suivantes sont figées le temps de la
  *           visiter, les pièces s'échangent derrière le calque.
  *   flow  → téléphone, tablette en hauteur, petit écran : les pièces défilent,
  *           le passage se joue à chaque frontière, puis le contenu arrive
@@ -117,12 +125,10 @@ export function HomeTour({ children, stops }: { children: ReactNode; stops: Tour
 
       {/* Calques de passage entre les pièces (décoratifs) */}
       <div data-overlay="flash" className="tour-flash" aria-hidden />
-      <div data-overlay="door" className="tour-door" aria-hidden>
-        <div className="tour-door__inner">
-          <div className="tour-door__panel tour-door__panel--left" />
-          <div className="tour-door__panel tour-door__panel--right" />
-          <div className="tour-door__frame" />
-        </div>
+      <div data-overlay="wave" className="tour-wave" aria-hidden>
+        {Array.from({ length: WAVE_BANDS }, (_, index) => (
+          <div key={index} className="tour-wave__band" />
+        ))}
       </div>
       <div data-overlay="tunnel" className="tour-tunnel" aria-hidden>
         <div className="tour-tunnel__rings" />
@@ -246,11 +252,15 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
       flash: makeOverlay("flash", (el, s) => {
         el.style.opacity = String(s.in * (1 - s.out));
       }),
-      door: makeOverlay("door", (el, s) => {
+      wave: makeOverlay("wave", (el, s) => {
         if (!show(el, s)) return;
-        // La porte arrive vers nous (petite → plein écran), puis ses battants s'ouvrent
-        el.style.setProperty("--door-scale", (0.16 + 0.84 * s.in * s.in).toFixed(4));
-        el.style.setProperty("--door-open", s.out.toFixed(4));
+        // Chaque bande part un peu après sa voisine : elle monte du bas, puis sort par le haut
+        const span = 1 - WAVE_STAGGER * (WAVE_BANDS - 1);
+        const local = (progress: number, index: number) => gsap.utils.clamp(0, 1, (progress - index * WAVE_STAGGER) / span);
+        Array.from(el.children).forEach((band, index) => {
+          const y = (1 - local(s.in, index) - local(s.out, index)) * 103;
+          (band as HTMLElement).style.transform = `translate3d(0, ${y.toFixed(2)}%, 0)`;
+        });
       }),
       tunnel: makeOverlay("tunnel", (el, s) => {
         if (!show(el, s)) return;
@@ -274,10 +284,12 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
 
     /* ---------- Pièces superposées ---------- */
     // Pièces figées : chacune se glisse sous la précédente, l'échange se fait
-    // derrière le calque. Défilement libre : seule la première (sous l'entrée).
-    overlapped = stage ? rooms : rooms.slice(0, 1);
+    // derrière le calque. La première se glisse sous l'entrée ; la deuxième suit
+    // normalement, puisque la première défile librement.
+    overlapped = stage ? rooms.filter((_, i) => i !== 1) : rooms.slice(0, 1);
     overlap = () => {
-      overlapped.forEach((room, i) => {
+      overlapped.forEach((room) => {
+        const i = rooms.indexOf(room);
         const previous = i === 0 ? entry : rooms[i - 1];
         const height = i === 0 ? Math.min(previous.offsetHeight, visibleHeight()) : previous.offsetHeight;
         room.style.marginTop = `-${height}px`;
@@ -289,6 +301,7 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
 
     /* ---------- Entrée : plongée dans la sphère ---------- */
     const firstEnter = overlayOf(rooms[0]);
+    const firstGate = makeGate();
     const dive = { value: 0 };
     const entryTl = gsap
       .timeline({
@@ -296,12 +309,13 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
         scrollTrigger: {
           trigger: entry,
           start: () => (entryTooTall() ? "bottom bottom" : `top ${HEADER_OFFSET}px`),
-          end: () => `+=${window.innerHeight * DIVE_SCREENS[mode]}`,
+          end: () => `+=${window.innerHeight * DIVE_SCREENS[mode] * (1 + FLASH_REVEAL)}`,
           pin: true,
           scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onToggle: (self) => self.isActive && ui.setActive(-1),
+          onLeave: firstGate.open,
         },
       })
       .to(all("[data-tour-cue]", entry), { autoAlpha: 0, duration: 0.08 }, 0)
@@ -313,6 +327,34 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
       .to(dive, { value: 1, duration: 1, onUpdate: () => void (tourState.dive = dive.value) }, 0);
     if (firstEnter) entryTl.to(firstEnter.state, { in: 1, duration: 0.26, ease: "power1.in", onUpdate: firstEnter.run }, 0.74);
     entryTl.set(entry, { autoAlpha: 0 }, 1).set(rooms[0], { autoAlpha: 1 }, 1);
+    // On sort de la sphère : la lumière se dissipe pendant que la première pièce
+    // monte à sa place ; elle y arrive nette, puis continue de défiler.
+    if (firstEnter) {
+      entryTl.to(
+        firstEnter.state,
+        {
+          out: 1,
+          duration: FLASH_REVEAL,
+          ease: "power1.out",
+          onUpdate: () => {
+            firstEnter.run();
+            if (firstEnter.state.out > 0.3) firstGate.open();
+          },
+        },
+        1,
+      );
+    } else {
+      entryTl.to({}, { duration: FLASH_REVEAL }, 1);
+    }
+
+    revealFlow(rooms[0], rooms[0].dataset.tourRoom ?? "", firstGate);
+    ui.stopTargets.current[0] = () => rooms[0].getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+    ScrollTrigger.create({
+      trigger: rooms[0],
+      start: `top ${HEADER_OFFSET + 4}px`,
+      end: `bottom ${HEADER_OFFSET}px`,
+      onToggle: (self) => self.isActive && ui.setActive(0),
+    });
 
     if (stage) buildStageRooms();
     else buildFlowRooms();
@@ -320,15 +362,27 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
     /* ---------- Pièces figées (tout tient à l'écran) ---------- */
     function buildStageRooms() {
       rooms.forEach((room, i) => {
+        if (i === 0) return;
         const kind = room.dataset.tourRoom ?? "";
         const next = rooms[i + 1];
         const enter = overlayOf(room);
         const leave = next ? overlayOf(next) : null;
 
+        // La première pièce défile : le calque la couvre pendant que celle-ci monte
+        if (i === 1 && enter) {
+          gsap.to(enter.state, {
+            in: 1,
+            ease: "none",
+            onUpdate: enter.run,
+            scrollTrigger: { trigger: room, start: "top 60%", end: `top ${HEADER_OFFSET}px`, scrub: 0.3 },
+          });
+        }
+
         const tl = gsap.timeline({ defaults: { ease: "power3.out" }, paused: true });
         if (enter) tl.to(enter.state, { out: 1, duration: 0.25, ease: "power1.out", onUpdate: enter.run }, 0);
         const settled = animateRoom(tl, room, kind);
-        tl.to({}, { duration: 0.25 });
+        // Tout est en place : on laisse le temps de voir la pièce complète
+        tl.to({}, { duration: HOLD });
 
         if (leave && next) {
           const at = tl.duration();
@@ -361,45 +415,32 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
     /* ---------- Défilement libre (téléphone, tablette, petit écran) ---------- */
     function buildFlowRooms() {
       rooms.forEach((room, i) => {
+        if (i === 0) return;
         const gate = makeGate();
         const overlay = overlayOf(room);
         const tl = gsap.timeline({ paused: true });
 
-        if (i === 0) {
-          // On sort de la sphère : la lumière se dissipe sur la première pièce
-          if (overlay) tl.to(overlay.state, { out: 1, duration: 1, ease: "power1.out", onUpdate: overlay.run });
-          else tl.to({}, { duration: 1 });
-          ScrollTrigger.create({
-            trigger: room,
-            animation: tl,
-            start: `top ${HEADER_OFFSET}px`,
-            end: "+=40%",
-            scrub: 0.5,
-            onUpdate: (self) => self.progress > 0.04 && gate.open(),
-            onLeave: gate.open,
-          });
+        // Passage à la frontière : le calque couvre la fin de la pièce
+        // précédente, puis s'ouvre sur le haut de celle-ci, sous l'en-tête.
+        if (overlay) {
+          tl.to(overlay.state, { in: 1, duration: 0.42, ease: "power1.in", onUpdate: overlay.run }, 0).to(
+            overlay.state,
+            { out: 1, duration: 0.42, ease: "power1.out", onUpdate: overlay.run },
+            0.58,
+          );
         } else {
-          // Passage à la frontière : le calque couvre la fin de la pièce
-          // précédente, puis s'ouvre sur le haut de celle-ci, sous l'en-tête.
-          if (overlay) {
-            tl.to(overlay.state, { in: 1, duration: 0.42, ease: "power1.in", onUpdate: overlay.run }, 0).to(
-              overlay.state,
-              { out: 1, duration: 0.42, ease: "power1.out", onUpdate: overlay.run },
-              0.58,
-            );
-          } else {
-            tl.to({}, { duration: 1 });
-          }
-          ScrollTrigger.create({
-            trigger: room,
-            animation: tl,
-            start: "top 88%",
-            end: `top ${HEADER_OFFSET}px`,
-            scrub: 0.5,
-            onUpdate: (self) => self.progress >= 0.56 && gate.open(),
-            onLeave: gate.open,
-          });
+          tl.to({}, { duration: 1 });
         }
+        ScrollTrigger.create({
+          trigger: room,
+          animation: tl,
+          // Assez tard pour que la fin de la pièce précédente ait été vue
+          start: "top 60%",
+          end: `top ${HEADER_OFFSET}px`,
+          scrub: 0.5,
+          onUpdate: (self) => self.progress >= 0.56 && gate.open(),
+          onLeave: gate.open,
+        });
 
         revealFlow(room, room.dataset.tourRoom ?? "", gate);
         ui.stopTargets.current[i] = () => room.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
@@ -557,30 +598,6 @@ function animateRoom(tl: gsap.core.Timeline, room: HTMLElement, kind: string): n
   // Titres : ils basculent en place, depuis le bas et la profondeur
   if (texts.length) {
     tl.from(texts, { opacity: 0, y: 70, rotateX: -35, filter: "blur(6px)", stagger: 0.07, duration: 0.35 }, 0.12);
-  }
-
-  if (kind === "about") {
-    tl.from(all("[data-tour-photo]"), { opacity: 0, scale: 0.55, rotateY: -40, z: -320, filter: "blur(14px)", duration: 0.45 }, 0.04)
-      .from(all("[data-tour-figure]"), { opacity: 0, y: 50, scale: 0.8, stagger: 0.07, duration: 0.3 }, 0.4)
-      .from(all("[data-tour-cta]"), { opacity: 0, y: 30, duration: 0.2 }, 0.62);
-    // Les chiffres comptent pendant leur arrivée
-    all("[data-count]").forEach((el) => {
-      const end = Number(el.dataset.count);
-      const prefix = el.dataset.prefix ?? "";
-      const suffix = el.dataset.suffix ?? "";
-      const counter = { value: 0 };
-      tl.to(
-        counter,
-        {
-          value: end,
-          duration: 0.32,
-          ease: "power2.out",
-          onUpdate: () => void (el.textContent = `${prefix}${Math.round(counter.value)}${suffix}`),
-        },
-        0.42,
-      );
-    });
-    return 0.82;
   }
 
   if (kind === "skills") {
