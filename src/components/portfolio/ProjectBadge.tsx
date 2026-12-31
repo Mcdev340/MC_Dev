@@ -2,8 +2,8 @@ import { badgeLabel, type ProjectData } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
 const BADGE_STYLES: Record<ProjectData["badge"], string> = {
-  "Projet client": "bg-success/10 text-emerald-700 ring-success/30 dark:text-emerald-400",
-  "Projet pilote": "bg-neon/15 text-cyan-800 ring-neon/40 dark:text-cyan-300",
+  "Projet client": "bg-success/10 text-success-ink ring-success/30",
+  "Projet pilote": "bg-accent/10 text-accent ring-accent/40",
   "Projet personnel": "bg-slate-100 text-slate-600 ring-slate-300",
 };
 

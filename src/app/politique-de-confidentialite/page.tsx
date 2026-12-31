@@ -46,15 +46,8 @@ export default async function PolitiqueConfidentialitePage() {
       lang={lang}
       t={t}
       href="/politique-de-confidentialite"
-      icon="shield"
-      title={t(
-        <>
-          Politique de <span className="text-gradient">confidentialité</span>
-        </>,
-        <>
-          Privacy <span className="text-gradient">policy</span>
-        </>,
-      )}
+      title={t("Politique de", "Privacy")}
+      accent={t("confidentialité", "policy")}
       lead={t(
         "Ce que je fais des informations que vous m'envoyez, expliqué simplement.",
         "What I do with the information you send me, explained simply.",

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Fond animé de tout le site, en couches superposées (de l'arrière vers l'avant) :
- * aurore néon qui dérive, grille fine, constellation de particules reliées
+ * aurore bleu nuit qui dérive, grille fine, constellation de particules reliées
  * (réagit à la souris, au clic et au défilement), halo qui révèle la grille
  * sous le curseur, étoiles filantes, grain et vignette.
  *
@@ -28,7 +28,7 @@ type Particle = {
 
 type Ripple = { x: number; y: number; r: number; life: number };
 
-const LINK_DISTANCE = 135;
+const LINK_DISTANCE = 120;
 const POINTER_DISTANCE = 190;
 const REPEL_RADIUS = 120;
 const MAX_DPR = 1.5;
@@ -40,7 +40,8 @@ const SHOOTING_STARS = [
 ];
 
 function particleCount(width: number, height: number): number {
-  return Math.round(Math.min(120, Math.max(36, (width * height) / 13000)));
+  // Peu nombreuses : le fond accompagne le texte, il ne le concurrence pas
+  return Math.round(Math.min(64, Math.max(22, (width * height) / 24000)));
 }
 
 function createParticle(width: number, height: number): Particle {
@@ -122,8 +123,8 @@ export function SiteBackground() {
 
     function draw() {
       ctx!.clearRect(0, 0, width, height);
-      const lineRgb = dark ? "139, 140, 248" : "79, 70, 229";
-      const lineAlpha = dark ? 0.32 : 0.2;
+      const lineRgb = dark ? "103, 232, 249" : "14, 116, 144";
+      const lineAlpha = dark ? 0.18 : 0.14;
 
       // Liens entre particules proches
       ctx!.lineWidth = 1;
@@ -166,7 +167,7 @@ export function SiteBackground() {
         ctx!.beginPath();
         ctx!.arc(p.x, p.y, radius * 3.2, 0, Math.PI * 2);
         ctx!.fill();
-        ctx!.fillStyle = `rgba(${rgb}, ${(dark ? 0.55 : 0.45) + p.z * 0.4})`;
+        ctx!.fillStyle = `rgba(${rgb}, ${(dark ? 0.2 : 0.18) + p.z * 0.35})`;
         ctx!.beginPath();
         ctx!.arc(p.x, p.y, radius, 0, Math.PI * 2);
         ctx!.fill();
@@ -174,7 +175,7 @@ export function SiteBackground() {
 
       // Onde de choc des clics
       for (const ripple of ripples) {
-        ctx!.strokeStyle = dark ? `rgba(34, 211, 238, ${ripple.life * 0.6})` : `rgba(79, 70, 229, ${ripple.life * 0.45})`;
+        ctx!.strokeStyle = dark ? `rgba(34, 211, 238, ${ripple.life * 0.6})` : `rgba(14, 116, 144, ${ripple.life * 0.45})`;
         ctx!.lineWidth = 1.5;
         ctx!.beginPath();
         ctx!.arc(ripple.x, ripple.y, ripple.r, 0, Math.PI * 2);
@@ -294,7 +295,6 @@ export function SiteBackground() {
         <span className="aurora-blob aurora-blob--violet" />
         <span className="aurora-blob aurora-blob--cyan" />
         <span className="aurora-blob aurora-blob--blue" />
-        <span className="aurora-blob aurora-blob--pink" />
       </div>
       <div className="site-bg__grid" />
       <canvas ref={canvasRef} className="site-bg__canvas" />

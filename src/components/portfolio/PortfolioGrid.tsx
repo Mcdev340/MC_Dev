@@ -20,9 +20,9 @@ type Filter = ProjectData["category"] | "Tous";
 const ALL: Filter = "Tous";
 
 const filterClass = (active: boolean) =>
-  `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition min-h-[40px] ${
+  `shrink-0 rounded-xl border px-4 py-2 text-sm font-medium transition min-h-[44px] ${
     active
-      ? "border-accent bg-accent text-white shadow-soft dark:border-blue-600 dark:bg-blue-600"
+      ? "border-cta bg-cta text-cta-ink"
       : "border-slate-200 bg-surface text-slate-600 hover:border-accent/40 hover:text-accent"
   }`;
 
@@ -33,7 +33,7 @@ const countLabel = (n: number, lang: "fr" | "en") =>
 function EmptyCategory({ category, onShowAll }: { category: string; onShowAll: () => void }) {
   const { lang, t } = useLang();
   return (
-    <div className="rounded-3xl border-2 border-dashed border-slate-200 bg-surface px-6 py-12 text-center sm:py-16">
+    <div className="rounded-2xl border border-dashed border-slate-200 bg-surface px-6 py-12 text-center sm:py-16">
       <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 text-accent">
         <Icon name="sparkles" className="h-6 w-6" />
       </span>
@@ -42,8 +42,8 @@ function EmptyCategory({ category, onShowAll }: { category: string; onShowAll: (
       </h3>
       <p className="mx-auto mt-3 max-w-xl leading-relaxed text-slate-600">
         {t(
-          "C'est pourtant un service que je propose. Parlez-moi de votre projet : je vous explique comment je m'y prendrais, et je vous envoie un devis gratuit sous 48 h.",
-          "It's still a service I offer. Tell me about your project: I'll explain how I would approach it and send you a free quote within 48 h.",
+          "Je travaille aussi sur ce type de projet. Parlez-moi du vôtre : je vous explique comment je m'y prendrais.",
+          "I work on this kind of project too. Tell me about yours: I'll explain how I would approach it.",
         )}
       </p>
       <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">

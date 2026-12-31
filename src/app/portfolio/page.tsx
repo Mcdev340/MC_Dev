@@ -4,10 +4,13 @@ import { getCta, getWhatsappMessages, whatsappLink } from "@/lib/constants";
 import { getT } from "@/lib/i18n-server";
 import type { Lang, Translator } from "@/lib/i18n";
 import { getVisibleProjects, slugToCategory, type ProjectData } from "@/data/projects";
+import { FeaturedProjectCard } from "@/components/portfolio/FeaturedProjectCard";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { ProjectBadge } from "@/components/portfolio/ProjectBadge";
+import { Testimonials } from "@/components/portfolio/Testimonials";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { HeroFacts, PageHero, type HeroFact } from "@/components/ui/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,13 +20,19 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     lang,
     path: "/portfolio",
-    title: t("Réalisations – Sites web et applications à Dakar", "Work – Websites and apps built in Dakar"),
+    title: t("Projets – Études de cas de Moussa Kathieuness Corréa", "Projects – Case studies by Moussa Kathieuness Corréa"),
     description: t(
-      "Sites web, applications et automatisations réalisés par MC Dev à Dakar. Chaque projet indique s'il s'agit d'un projet client, pilote ou personnel.",
-      "Websites, apps and automations built by MC Dev in Dakar. Each project states whether it's a client, pilot or personal project.",
+      "Le problème, la solution, le résultat : les projets de Moussa Kathieuness Corréa, développeur full stack, mobile et IA à Dakar, avec les avis de ses clients.",
+      "The problem, the solution, the result: projects by Moussa Kathieuness Corréa, full stack, mobile and AI developer in Dakar, with client testimonials.",
     ),
   });
 }
+
+/**
+ * À partir de ce nombre de projets, la page passe à la grille avec filtres,
+ * compteurs et légende des badges. En dessous, chaque projet est montré en grand.
+ */
+const GRID_MIN_PROJECTS = 3;
 
 /** Ce que veut dire chaque badge, affiché sous le haut de page. */
 function getBadgeMeanings(t: Translator): { badge: ProjectData["badge"]; meaning: string }[] {
@@ -74,7 +83,7 @@ function buildFacts(projects: ProjectData[], t: Translator): HeroFact[] {
 
 function BadgeLegend({ lang, t }: { lang: Lang; t: Translator }) {
   return (
-    <section aria-label={t("Comment lire les badges", "How to read the badges")} className="border-b border-slate-200 bg-surface/60 dark:bg-surface/40 dark:backdrop-blur-sm">
+    <section aria-label={t("Comment lire les badges", "How to read the badges")} className="border-b border-slate-200 bg-surface/60 dark:bg-surface/40">
       <div className="container-page flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:gap-8">
         <p className="shrink-0 text-sm font-semibold text-slate-900">
           {t("Comment lire les badges :", "How to read the badges:")}
@@ -100,42 +109,49 @@ export default async function PortfolioPage({ searchParams }: Props) {
   const { lang, t } = await getT();
   const CTA = getCta(lang);
   const projects = getVisibleProjects(lang);
+  const showGrid = projects.length >= GRID_MIN_PROJECTS || initialCategory !== null;
 
   return (
     <>
-      <BreadcrumbJsonLd lang={lang} trail={[{ name: t("Réalisations", "Work"), path: "/portfolio" }]} />
+      <BreadcrumbJsonLd lang={lang} trail={[{ name: t("Projets", "Projects"), path: "/portfolio" }]} />
       <PageHero
-        icon="briefcase"
-        eyebrow={t("Réalisations", "Work")}
-        title={t(
-          <>
-            Des projets concrets, <span className="text-neon">que vous pouvez vérifier.</span>
-          </>,
-          <>
-            Real projects, <span className="text-neon">that you can check.</span>
-          </>,
-        )}
+        eyebrow={t("Projets", "Projects")}
+        title={t("Du concret,", "Real work,")}
+        accent={t("que vous pouvez vérifier.", "that you can check.")}
         lead={t(
-          "Chaque réalisation indique honnêtement s'il s'agit d'un projet client, d'un projet pilote ou d'un projet personnel. Les projets en ligne sont présentés en premier.",
-          "Each project honestly states whether it's a client project, a pilot project or a personal project. Live projects are shown first.",
+          "Chaque fiche raconte le problème, la solution et le résultat. Et dit franchement s'il s'agit d'un projet client, pilote ou personnel.",
+          "Each page covers the problem, the solution and the result. And says plainly whether it's a client, pilot or personal project.",
         )}
       >
-        <HeroFacts items={buildFacts(projects, t)} />
+        {showGrid && <HeroFacts items={buildFacts(projects, t)} />}
       </PageHero>
 
-      <BadgeLegend lang={lang} t={t} />
+      {showGrid && <BadgeLegend lang={lang} t={t} />}
 
       <section className="section">
         <div className="container-page">
-          <PortfolioGrid projects={projects} initialFilter={initialCategory ?? undefined} />
+          <h2 className="sr-only">{t("Les projets", "The projects")}</h2>
+          {showGrid ? (
+            <PortfolioGrid projects={projects} initialFilter={initialCategory ?? undefined} />
+          ) : (
+            <div className="space-y-8">
+              {projects.map((project) => (
+                <Reveal key={project.id}>
+                  <FeaturedProjectCard project={project} lang={lang} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
+      <Testimonials lang={lang} />
+
       <CtaBanner
-        title={t("Vous avez un projet similaire ?", "Have a similar project?")}
+        title={t("Le prochain projet de cette page peut être le vôtre.", "The next project on this page could be yours.")}
         text={t(
-          "Parlez-moi de votre activité : je vous propose une solution adaptée et un devis clair.",
-          "Tell me about your business: I'll suggest a suitable solution and a clear quote.",
+          "Parlez-moi de votre activité et de ce qui vous freine : je vous propose une solution adaptée.",
+          "Tell me about your business and what slows it down: I'll suggest a solution that fits.",
         )}
       >
         <Link href="/contact" className="btn-primary">

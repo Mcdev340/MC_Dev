@@ -3,7 +3,6 @@
  * français et en anglais. Utilisé par l'accueil, la page À propos et le footer.
  */
 
-import type { IconName } from "@/components/ui/Icon";
 import { tr, type Lang } from "@/lib/i18n";
 
 export type TimelineItem = {
@@ -16,24 +15,35 @@ export type TimelineItem = {
 };
 
 export type Expertise = {
-  number: string;
-  icon: IconName;
+  /** Choisit aussi la démo animée de la carte (voir ExpertiseCards). */
+  id: "web" | "mobile" | "ai";
   title: string;
+  /** Ce que le client y gagne, en une phrase. */
+  promise: string;
   text: string;
   skills: string[];
 };
+
+export type Step = { title: string; text: string };
 
 export type Formation = { title: string; school: string; period?: string };
 
 export type Figure = { value: number; prefix?: string; suffix?: string; label: string };
 
-export type Value = { icon: IconName; title: string; text: string; detail: string };
+export type Value = { title: string; text: string; detail: string };
 
 export function getProfile(lang: Lang) {
   const t = tr(lang);
 
-  /** Les trois métiers, affichés tour à tour dans le haut de l'accueil. */
-  const roles = ["Full Stack", "Mobile", t("IA & Automatisation", "AI & Automation")];
+  /** Accroche de l'accueil : « Je construis … qui travaillent pour vous. » */
+  const heroWords = [
+    t("des apps web", "web apps"),
+    t("des apps mobiles", "mobile apps"),
+    t("des agents IA", "AI agents"),
+  ];
+
+  /** Les trois métiers, dans le même ordre que l'accroche (étiquettes de la scène 3D). */
+  const trades = ["Web", "Mobile", t("IA", "AI")];
 
   /** Technologies du bandeau qui défile. */
   const stack = [
@@ -60,8 +70,8 @@ export function getProfile(lang: Lang) {
       company: "Tounka Express",
       current: true,
       text: t(
-        "Développement d'applications web et mobiles, intégration d'API et conception de solutions d'automatisation.",
-        "Web and mobile application development, API integration and automation solutions.",
+        "Je développe les applications web et mobiles, j'intègre les API et je conçois les solutions d'automatisation.",
+        "I build the web and mobile applications, integrate the APIs and design the automation solutions.",
       ),
     },
     {
@@ -69,8 +79,8 @@ export function getProfile(lang: Lang) {
       role: t("Développeur full stack", "Full stack developer"),
       company: "Kanate",
       text: t(
-        "Participation au développement d'une plateforme éducative avec React et Django, intégration front-end, back-end et base de données.",
-        "Contributed to an educational platform with React and Django, including front-end, back-end and database integration.",
+        "Une plateforme éducative en React et Django, sur laquelle j'ai relié le front-end, le back-end et la base de données.",
+        "An educational platform in React and Django, where I connected the front end, the back end and the database.",
       ),
     },
     {
@@ -78,48 +88,48 @@ export function getProfile(lang: Lang) {
       role: t("Développeur full stack", "Full stack developer"),
       company: "ATAABA",
       text: t(
-        "Réalisation d'un logiciel comptable professionnel intégrant des fonctionnalités d'automatisation et d'intelligence artificielle.",
-        "Built professional accounting software with automation and artificial intelligence features.",
+        "Un logiciel comptable professionnel, doté de fonctions d'automatisation et d'intelligence artificielle.",
+        "Professional accounting software with built-in automation and artificial intelligence features.",
       ),
     },
     {
       role: t("Développeur frontend", "Frontend developer"),
       company: "La Poste Sénégal",
       text: t(
-        "Conception d'une plateforme numérique de contrôle interne pour moderniser les outils de la Direction de l'Inspection et de l'Audit.",
-        "Designed a digital internal audit platform to modernize the tools of the Inspection and Audit Directorate.",
+        "Une plateforme de contrôle interne, pour moderniser les outils de la Direction de l'Inspection et de l'Audit.",
+        "An internal control platform to modernize the tools of the Inspection and Audit Directorate.",
       ),
     },
   ];
 
   const expertise: Expertise[] = [
     {
-      number: "01",
-      icon: "monitor",
-      title: t("Développement Web & Full Stack", "Web & Full Stack Development"),
+      id: "web",
+      title: t("Web full stack", "Full stack web"),
+      promise: t("Du premier écran à la base de données.", "From the first screen to the database."),
       text: t(
-        "Applications web modernes, plateformes métiers et solutions digitales conçues sur mesure.",
-        "Modern web applications, business platforms and tailored digital solutions.",
+        "Sites, plateformes métiers et API conçus sur mesure, rapides à charger et simples à faire évoluer.",
+        "Tailored websites, business platforms and APIs, quick to load and easy to grow.",
       ),
       skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Python", "Django"],
     },
     {
-      number: "02",
-      icon: "smartphone",
-      title: t("Développement Mobile", "Mobile Development"),
+      id: "mobile",
+      title: t("Applications mobiles", "Mobile apps"),
+      promise: t("Votre service, dans la poche de vos clients.", "Your service, in your customers' pocket."),
       text: t(
-        "Expériences mobiles utiles, connectées à vos services backend et pensées pour vos utilisateurs.",
-        "Useful mobile experiences connected to your backend services and designed around your users.",
+        "Des applications Flutter et des PWA reliées à votre back-end, avec paiement Wave et Orange Money.",
+        "Flutter apps and PWAs connected to your back end, with Wave and Orange Money payments.",
       ),
       skills: ["Flutter", "Dart", "PWA", "API REST", "Wave", "Orange Money"],
     },
     {
-      number: "03",
-      icon: "bot",
-      title: t("IA & Automatisation", "AI & Automation"),
+      id: "ai",
+      title: t("IA & automatisation", "AI & automation"),
+      promise: t("Vos tâches répétitives, en pilote automatique.", "Your repetitive tasks, on autopilot."),
       text: t(
-        "Agents intelligents et automatisations qui simplifient les opérations et font gagner du temps.",
-        "Intelligent agents and automations that simplify operations and save valuable time.",
+        "Des agents, des chatbots et des scénarios n8n qui répondent, trient et transmettent à votre place.",
+        "Agents, chatbots and n8n workflows that reply, sort and forward on your behalf.",
       ),
       skills: [t("Agents IA", "AI agents"), "Chatbots", "n8n", t("API IA générative", "Generative AI APIs")],
     },
@@ -145,26 +155,55 @@ export function getProfile(lang: Lang) {
 
   const values: Value[] = [
     {
-      icon: "eye",
       title: t("Clarté", "Clarity"),
-      text: t("Des objectifs définis et un périmètre compris dès le départ.", "Clear objectives and a well-defined scope from the start."),
-      detail: t("Objectifs, devis détaillé et étapes compréhensibles.", "Objectives, a detailed quote and understandable milestones."),
+      text: t("Un objectif et un périmètre fixés avant la première ligne de code.", "An objective and a scope set before the first line of code."),
+      detail: t("Des étapes compréhensibles, sans jargon.", "Understandable milestones, without jargon."),
     },
     {
-      icon: "check-circle",
       title: t("Fiabilité", "Reliability"),
       text: t("Des solutions bien construites, testées et pensées pour durer.", "Well-built, tested solutions designed to last."),
       detail: t("Suivi régulier et attention constante à la qualité.", "Regular updates and constant attention to quality."),
     },
     {
-      icon: "shield",
       title: t("Transparence", "Transparency"),
-      text: t("Une communication honnête à chaque décision importante.", "Honest communication at every important decision."),
+      text: t("Une réponse honnête à chaque décision importante.", "An honest answer at every important decision."),
       detail: t("Vous gardez la maîtrise de vos accès et de vos livrables.", "You retain control of your access and deliverables."),
     },
   ];
 
-  return { roles, stack, timeline, expertise, formations, figures, values };
+  /** La méthode, dans l'ordre où elle se déroule vraiment. */
+  const method: Step[] = [
+    {
+      title: t("Comprendre", "Understand"),
+      text: t(
+        "Quel problème cherche-t-on à résoudre, et pour qui ? Tout part de là.",
+        "What problem are we solving, and for whom? Everything starts there.",
+      ),
+    },
+    {
+      title: t("Concevoir", "Design"),
+      text: t(
+        "Le parcours, les écrans et la technologie adaptée au besoin.",
+        "The user journey, the screens and the technology that fits the need.",
+      ),
+    },
+    {
+      title: t("Développer", "Build"),
+      text: t(
+        "L'interface, l'API et la base de données, construites et testées ensemble.",
+        "The interface, the API and the database, built and tested together.",
+      ),
+    },
+    {
+      title: t("Mettre en ligne", "Launch"),
+      text: t(
+        "La mise en production, puis les évolutions quand le besoin grandit.",
+        "Going live, then improving as the need grows.",
+      ),
+    },
+  ];
+
+  return { heroWords, trades, stack, timeline, expertise, formations, figures, values, method };
 }
 
 export type Profile = ReturnType<typeof getProfile>;

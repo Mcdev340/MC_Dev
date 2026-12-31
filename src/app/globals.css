@@ -3,25 +3,36 @@
 @tailwind utilities;
 
 /*
- * Thème « sombre tech néon ». Le site s'ouvre en sombre (voir lib/theme.ts) ;
- * le mode clair garde les mêmes accents indigo / violet / cyan, en plus doux.
- * Couleurs au format « R G B » (voir tailwind.config.ts).
+ * Thème du site : bleu nuit et cyan, les deux couleurs du logo. Le violet est
+ * réservé à la profondeur (sphère 3D, passages entre les pièces).
+ * Le site s'ouvre en sombre (voir lib/theme.ts). Couleurs au format « R G B »
+ * (voir tailwind.config.ts). Règles complètes : docs/design-system/DESIGN.md.
  */
 :root {
   color-scheme: light;
-  --c-bg: 248 248 252;
+
+  /* Mouvement : une courbe, trois durées, un décalage */
+  --ease-site: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 360ms;
+  --dur-slow: 760ms;
+  --stagger: 45ms;
+  /* Largeur des titres (axe « wdth » d'Archivo, de 62 à 125) */
+  --wdth-display: 114;
+
+  --c-bg: 246 248 251;
   --c-fg: 15 23 42;
   --c-surface: 255 255 255;
-  /* Indigo #4F46E5 : 6,3:1 sur blanc */
-  --c-accent: 79 70 229;
-  /* Violet #6D28D9 des sur-titres et icônes : 7:1 sur blanc */
-  --c-cta-strong: 109 40 217;
+  /* Cyan foncé #0E7490 : 5:1 sur le fond */
+  --c-accent: 14 116 144;
+  /* Vert de texte (badges, « En ligne »), lisible sur le fond du thème */
+  --c-success-ink: 4 120 87;
   --slate-50: 248 250 252;
   --slate-100: 241 245 249;
   --slate-200: 226 232 240;
   --slate-300: 203 213 225;
   --slate-400: 148 163 184;
-  --slate-500: 100 116 139;
+  --slate-500: 88 103 126;
   --slate-600: 71 85 105;
   --slate-700: 51 65 85;
   --slate-800: 30 41 59;
@@ -29,23 +40,24 @@
   --slate-950: 2 6 23;
 }
 
-/* Mode sombre : nuit profonde teintée de violet, échelle de gris inversée */
-.dark {
+/* Mode sombre : bleu nuit, échelle de gris inversée. « on-dark » marque les
+   blocs qui restent sombres même en mode clair (hauts de page, bandeaux). */
+.dark,
+.on-dark {
   color-scheme: dark;
-  --c-bg: 5 7 18;
+  --c-bg: 5 8 16;
   --c-fg: 226 232 240;
-  --c-surface: 12 15 33;
+  --c-surface: 12 18 32;
   /* Cyan #67E8F9 : 14:1 sur le fond */
   --c-accent: 103 232 249;
-  /* Violet #C084FC : 7,5:1 sur le fond */
-  --c-cta-strong: 192 132 252;
-  --slate-50: 10 13 28;
-  --slate-100: 22 26 50;
-  --slate-200: 35 40 70;
-  --slate-300: 56 62 96;
-  --slate-400: 100 110 140;
-  --slate-500: 148 158 184;
-  --slate-600: 172 182 204;
+  --c-success-ink: 52 211 153;
+  --slate-50: 10 15 27;
+  --slate-100: 20 28 46;
+  --slate-200: 32 43 66;
+  --slate-300: 54 68 96;
+  --slate-400: 104 120 146;
+  --slate-500: 148 163 184;
+  --slate-600: 174 187 206;
   --slate-700: 203 213 225;
   --slate-800: 226 232 240;
   --slate-900: 241 245 249;
@@ -57,7 +69,7 @@ html {
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.35);
+  background: rgba(34, 211, 238, 0.3);
   color: inherit;
 }
 
@@ -84,24 +96,20 @@ body {
 }
 
 .section-title {
-  @apply font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900;
+  @apply font-display text-[1.75rem] sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] leading-[1.06] text-slate-900 text-balance;
 }
 
 .section-lead {
   @apply text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl;
 }
 
-/* Petit sur-titre en capitales, précédé d'un trait lumineux */
+/* Nom de la section, au-dessus du titre */
 .eyebrow {
-  @apply inline-flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-cta-strong;
-}
-.eyebrow::before {
-  content: "";
-  @apply h-px w-8 bg-gradient-to-r from-cta-strong to-transparent;
+  @apply text-sm sm:text-base font-semibold text-accent;
 }
 
 .card {
-  @apply bg-primary shadow-soft rounded-2xl border border-slate-200 dark:shadow-none;
+  @apply bg-surface shadow-soft rounded-2xl border border-slate-200 dark:shadow-none;
 }
 
 /* Carte qui se soulève légèrement au survol */
@@ -109,45 +117,14 @@ body {
   @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lift;
 }
 
-/* Carte « verre » : fond translucide et flou, bordure fine */
-.glass {
-  @apply rounded-2xl border border-slate-200/80 bg-surface/70 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.03];
+/* Panneau posé sur le fond animé. Presque opaque et sans flou : le texte reste
+   net, et le navigateur n'a pas à recalculer un flou à chaque image. */
+.panel {
+  @apply rounded-2xl border border-slate-200 bg-surface/90 transition-colors duration-300;
 }
-
-/* Bordure en dégradé néon qui s'allume au survol (à poser sur un parent .group) */
-.neon-border {
-  position: relative;
-}
-.neon-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(34, 211, 238, 0.9));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-.group:hover .neon-border::before,
-.neon-border:hover::before,
-.neon-border:focus-within::before {
-  opacity: 1;
-}
-
-/* Texte en dégradé violet → cyan */
-.text-gradient {
-  background-image: linear-gradient(100deg, #4f46e5 0%, #7c3aed 45%, #0891b2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.dark .text-gradient,
-.on-dark .text-gradient {
-  background-image: linear-gradient(100deg, #a78bfa 0%, #c084fc 35%, #22d3ee 100%);
+.panel-hover:hover,
+.panel-hover:focus-within {
+  border-color: rgb(var(--c-accent) / 0.55);
 }
 
 /* Grille lumineuse en fond, qui s'efface vers les bords */
@@ -160,46 +137,32 @@ body {
   mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 100%);
 }
 
-.badge {
-  @apply inline-flex items-center rounded-full border border-slate-200 px-4 py-2 text-sm font-medium uppercase tracking-wide;
-}
-
-/* Bouton principal : dégradé violet → bleu, texte blanc (5,2:1 au plus clair) */
+/* Bouton principal : cyan du logo, texte bleu nuit (10:1) */
 .btn-primary {
-  @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm sm:text-base font-semibold text-white transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon focus-visible:ring-offset-2 focus-visible:ring-offset-background min-h-[44px];
-  background-image: linear-gradient(110deg, #7c3aed 0%, #6d28d9 40%, #2563eb 100%);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.7);
-}
-.btn-primary:hover {
-  background-position: 100% 50%;
-  box-shadow: 0 14px 40px -10px rgba(34, 211, 238, 0.55);
-  transform: translateY(-2px);
+  @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-cta px-6 py-3 text-sm sm:text-base font-semibold text-cta-ink transition duration-300 ease-site hover:bg-[#67E8F9] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background min-h-[48px];
 }
 
 /* Bouton secondaire : contour */
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-accent/30 px-6 py-3 text-sm sm:text-base font-semibold text-accent transition hover:border-accent hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 min-h-[44px];
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm sm:text-base font-semibold text-slate-900 transition duration-300 ease-site hover:border-accent hover:text-accent active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background min-h-[48px];
 }
 
 /* Variante sur fond sombre */
 .btn-ghost-light {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm sm:text-base font-semibold text-white backdrop-blur transition hover:border-neon/70 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon min-h-[44px];
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 px-6 py-3 text-sm sm:text-base font-semibold text-white transition duration-300 ease-site hover:border-neon hover:text-neon active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon min-h-[48px];
 }
 
 /* Bouton WhatsApp */
 .btn-whatsapp {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm sm:text-base font-semibold text-[#052e16] shadow-soft transition hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 min-h-[44px];
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm sm:text-base font-semibold text-[#052e16] shadow-soft transition hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-background min-h-[48px];
 }
 
 /* Fond sombre des hauts de page et bandeaux : toujours sombre, même en
-   mode clair, pour que le néon et la 3D ressortent. */
+   mode clair, pour que la 3D ressorte. */
 .hero-gradient {
   background:
-    radial-gradient(ellipse 60% 70% at 15% 0%, rgba(124, 58, 237, 0.38), transparent 60%),
-    radial-gradient(ellipse 50% 60% at 90% 25%, rgba(34, 211, 238, 0.2), transparent 60%),
-    linear-gradient(160deg, #070a1f 0%, #0b0f2e 55%, #140b33 100%);
+    radial-gradient(ellipse 55% 75% at 82% 30%, rgba(14, 116, 144, 0.34), transparent 65%),
+    linear-gradient(165deg, #050a16 0%, #081426 60%, #0b1430 100%);
 }
 
 /* ---------- Fond animé du site (voir components/background/SiteBackground.tsx) ---------- */
@@ -226,7 +189,7 @@ body {
   width: 62vmax;
   height: 62vmax;
   border-radius: 9999px;
-  opacity: 0.6;
+  opacity: 0.38;
   will-change: transform;
   animation: aurora-drift 28s ease-in-out infinite alternate;
 }
@@ -248,15 +211,6 @@ body {
   background: radial-gradient(circle, rgba(37, 99, 235, 0.42) 0%, rgba(37, 99, 235, 0.12) 40%, transparent 66%);
   animation-duration: 40s;
   animation-delay: -18s;
-}
-.aurora-blob--pink {
-  top: 48%;
-  left: 0;
-  width: 46vmax;
-  height: 46vmax;
-  background: radial-gradient(circle, rgba(217, 70, 239, 0.3) 0%, rgba(217, 70, 239, 0.08) 40%, transparent 66%);
-  animation-duration: 31s;
-  animation-delay: -4s;
 }
 @keyframes aurora-drift {
   0% {
@@ -303,7 +257,7 @@ body {
   transform: translate3d(calc(var(--mx) - 280px), calc(var(--my) - 280px), 0);
   transition: opacity 0.5s ease;
   background:
-    radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(124, 58, 237, 0.1) 35%, transparent 65%),
+    radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0.05) 35%, transparent 65%),
     linear-gradient(to right, rgba(34, 211, 238, 0.28) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(34, 211, 238, 0.28) 1px, transparent 1px);
   background-size: 100% 100%, 64px 64px, 64px 64px;
@@ -363,7 +317,7 @@ body {
 
 /* Mode clair : même ambiance, beaucoup plus douce */
 :root:not(.dark) .aurora-blob {
-  opacity: 0.22;
+  opacity: 0.16;
 }
 :root:not(.dark) .site-bg__grain {
   opacity: 0.035;
@@ -542,17 +496,16 @@ html.lenis body {
 }
 /* Premier calque : une lame de lumière qui précède le rideau */
 .page-curtain__layer--glow {
-  background: linear-gradient(180deg, rgba(34, 211, 238, 0.75) 0%, rgba(124, 58, 237, 0.7) 50%, rgba(76, 29, 149, 0.85) 100%);
+  background: #22d3ee;
 }
 /* Rideau principal : sombre, grille fine, liseré néon */
 .page-curtain__layer--main {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 70% 50% at 50% 55%, rgba(124, 58, 237, 0.35), transparent 70%),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 72px),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 72px),
-    linear-gradient(180deg, #0b0f2e 0%, #070a1f 100%);
+    linear-gradient(180deg, #081426 0%, #050a16 100%);
   box-shadow: inset 0 2px 0 rgba(34, 211, 238, 0.9);
 }
 .page-curtain__mark {
@@ -573,17 +526,14 @@ html.lenis body {
   transition-delay: 0.45s;
 }
 .page-curtain__logo {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" var(--wdth-display);
   font-size: clamp(1.75rem, 6vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
   padding: 0.08em 0.1em 0.14em;
-  background: linear-gradient(90deg, #a855f7, #22d3ee);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.45));
+  color: #fff;
 }
 /* Barre de chargement qui file sous le logo */
 .page-curtain__bar {
@@ -600,7 +550,7 @@ html.lenis body {
   inset: 0;
   width: 40%;
   border-radius: inherit;
-  background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, transparent);
+  background: linear-gradient(90deg, transparent, #22d3ee, transparent);
   animation: curtain-bar 0.9s ease-in-out infinite;
 }
 @keyframes curtain-bar {
@@ -620,7 +570,7 @@ html.lenis body {
   z-index: 60;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #7c3aed, #22d3ee);
+  background: rgb(var(--c-accent));
   pointer-events: none;
 }
 @supports (animation-timeline: scroll()) {
@@ -691,8 +641,7 @@ html.lenis body {
     transition: none;
   }
   .card-hover,
-  .card-hover:hover,
-  .btn-primary:hover {
+  .card-hover:hover {
     transform: none;
   }
   .tilt,
@@ -739,7 +688,7 @@ html.lenis body {
   box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
 }
 .dark .contact-form-card {
-  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.15), 0 30px 80px -30px rgba(124, 58, 237, 0.45);
+  box-shadow: none;
 }
 @media (max-width: 639px) {
   .contact-form-card {
@@ -817,19 +766,12 @@ select.contact-input option {
   width: 100%;
   border: none;
   cursor: pointer;
-  color: #fff;
-  background-image: linear-gradient(110deg, #7c3aed 0%, #6d28d9 40%, #2563eb 100%);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background-position 0.3s ease;
+  color: #04131a;
+  background-color: #22d3ee;
+  transition: background-color var(--dur-base) var(--ease-site);
 }
 .contact-submit:hover:not(:disabled) {
-  background-position: 100% 50%;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
+  background-color: #67e8f9;
 }
 .contact-submit:disabled {
   opacity: 0.7;

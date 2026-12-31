@@ -12,7 +12,7 @@ export async function Header() {
   const navItems = getNavItems(lang);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/70 bg-background/75 backdrop-blur-xl safe-area-padding dark:border-white/5">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/70 bg-background/90 backdrop-blur-xl dark:bg-background/75 safe-area-padding dark:border-white/5">
       <div className="container-page flex h-16 items-center justify-between gap-3 min-w-0">
         {/* Le logo ramène toujours à la page principale */}
         <Link
@@ -46,9 +46,9 @@ export async function Header() {
               className="group relative whitespace-nowrap py-1 transition hover:text-accent"
             >
               {item.label}
-              {/* Soulignement néon qui s'étire au survol */}
+              {/* Soulignement qui s'étire au survol */}
               <span
-                className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-cta to-neon transition-transform duration-300 group-hover:scale-x-100"
+                className="absolute -bottom-0.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-accent transition-transform duration-300 ease-site group-hover:scale-x-100"
                 aria-hidden
               />
             </Link>

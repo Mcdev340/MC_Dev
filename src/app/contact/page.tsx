@@ -13,6 +13,7 @@ import {
   whatsappLink,
 } from "@/lib/constants";
 import { getT } from "@/lib/i18n-server";
+import { realProfileUrl } from "@/lib/profiles";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 
@@ -52,6 +53,8 @@ export default async function ContactPage({ searchParams }: Props) {
     t("On échange de vive voix", "We talk it through"),
   ];
 
+  const linkedinUrl = realProfileUrl(LINKEDIN_URL);
+
   const contactLines: ContactLine[] = [
     {
       icon: "phone",
@@ -60,13 +63,10 @@ export default async function ContactPage({ searchParams }: Props) {
       href: `tel:+${WHATSAPP_NUMBER}`,
     },
     { icon: "mail", label: t("E-mail", "Email"), value: EMAIL, href: `mailto:${EMAIL}` },
-    {
-      icon: "linkedin",
-      label: "LinkedIn",
-      value: t("Mon profil", "My profile"),
-      href: LINKEDIN_URL,
-      external: true,
-    },
+    // Affiché dès que le vrai profil est renseigné dans lib/constants.ts
+    ...(linkedinUrl
+      ? [{ icon: "linkedin" as const, label: "LinkedIn", value: t("Mon profil", "My profile"), href: linkedinUrl, external: true }]
+      : []),
     {
       icon: "facebook",
       label: "Facebook",
@@ -93,25 +93,18 @@ export default async function ContactPage({ searchParams }: Props) {
     <>
       <BreadcrumbJsonLd lang={lang} trail={[{ name: "Contact", path: "/contact" }]} />
       <PageHero
-        icon="message"
-        eyebrow={t("Contact · réponse sous 24 h", "Contact · reply within 24 h")}
-        title={t(
-          <>
-            Parlons de votre projet <span className="text-gradient">ou d&apos;une opportunité.</span>
-          </>,
-          <>
-            Let&apos;s talk about your project <span className="text-gradient">or an opportunity.</span>
-          </>,
-        )}
+        eyebrow="Contact"
+        title={t("Un message aujourd'hui,", "A message today,")}
+        accent={t("une réponse sous\u00a024\u00a0h.", "a reply within 24\u00a0hours.")}
         lead={t(
-          "Un projet web, mobile ou IA, une offre d'emploi ou une simple question ? Écrivez-moi : je vous réponds sous 24 h.",
-          "A web, mobile or AI project, a job offer or just a question? Write to me: I'll reply within 24 hours.",
+          "Un projet web, mobile ou IA, une offre d'emploi ou une simple question : dites-moi l'essentiel, je m'occupe de la suite.",
+          "A web, mobile or AI project, a job offer or just a question: tell me the essentials, I'll take it from there.",
         )}
       >
         <div className="space-y-8">
           {/* Disponibilité et heure locale */}
-          <div className="mx-auto flex max-w-2xl flex-col items-stretch justify-center gap-3 sm:flex-row">
-            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-left backdrop-blur">
+          <div className="flex max-w-2xl flex-col items-stretch gap-3 sm:flex-row">
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3">
               <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15">
                 <span className="relative flex h-2.5 w-2.5" aria-hidden>
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
@@ -128,7 +121,7 @@ export default async function ContactPage({ searchParams }: Props) {
             <DakarTime />
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <a
               href={whatsappLink(whatsappMessage)}
               target="_blank"
@@ -216,15 +209,13 @@ export default async function ContactPage({ searchParams }: Props) {
 
       {/* Ce qui se passe ensuite */}
       <section className="pb-16 sm:pb-20">
-        <div className="container-page max-w-4xl space-y-8">
-          <h2 className="section-title text-center">{t("Ce qui se passe ensuite", "What happens next")}</h2>
-          <ol className="grid gap-4 sm:grid-cols-3">
+        <div className="container-page max-w-[1200px] space-y-10">
+          <h2 className="section-title">{t("Ce qui se passe ensuite", "What happens next")}</h2>
+          <ol className="grid gap-8 sm:grid-cols-3">
             {nextSteps.map((step, i) => (
-              <li key={step} className="card p-6 text-center space-y-3">
-                <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-cta font-display font-bold text-cta-ink">
-                  {i + 1}
-                </span>
-                <p className="font-semibold text-slate-900">{step}</p>
+              <li key={step} className="border-t-2 border-accent pt-5">
+                <span className="font-display text-sm font-semibold text-slate-500">{i + 1}</span>
+                <p className="mt-1 font-display text-xl font-bold tracking-tight text-slate-900">{step}</p>
               </li>
             ))}
           </ol>

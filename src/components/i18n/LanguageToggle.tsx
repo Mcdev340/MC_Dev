@@ -33,9 +33,9 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
       <Icon name="globe" className={`h-[18px] w-[18px] ${pending ? "motion-safe:animate-spin" : ""}`} />
       <span aria-hidden className="sm:hidden">{lang.toUpperCase()}</span>
       <span aria-hidden className="hidden sm:inline">
-        <span className={lang === "fr" ? "text-accent" : "text-slate-400"}>FR</span>
+        <span className={lang === "fr" ? "text-accent" : "text-slate-500"}>FR</span>
         <span className="mx-0.5 text-slate-300">/</span>
-        <span className={lang === "en" ? "text-accent" : "text-slate-400"}>EN</span>
+        <span className={lang === "en" ? "text-accent" : "text-slate-500"}>EN</span>
       </span>
     </button>
   );

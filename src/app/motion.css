@@ -1,0 +1,184 @@
+/*
+ * Mouvement du site : textes qui se lèvent, accroche de l'accueil, démos des
+ * métiers. Les durées et la courbe viennent des variables de globals.css.
+ */
+
+/* ---------- Texte cinétique (components/ui/KineticText.tsx) ---------- */
+
+/* Chaque mot monte derrière un masque. Les marges négatives laissent la place
+   aux accents (É, Ç) et aux jambages sans changer l'interligne. */
+.kt {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.18em 0.05em 0.16em 0;
+  margin: -0.18em -0.05em -0.16em 0;
+}
+.kt__w {
+  display: inline-block;
+}
+
+/* Au chargement (hauts de page) */
+.kt-auto .kt__w,
+.hero-words__w.is-first {
+  animation: kt-rise var(--dur-slow) var(--ease-site) backwards;
+  animation-delay: calc(var(--kt-delay, 0ms) + var(--i, 0) * var(--stagger));
+}
+@keyframes kt-rise {
+  from {
+    transform: translateY(118%);
+  }
+}
+
+/* À l'entrée dans l'écran (dans un Reveal) */
+.reveal .kt__w {
+  transform: translateY(118%);
+  transition: transform var(--dur-slow) var(--ease-site);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.reveal.is-visible .kt__w {
+  transform: none;
+}
+
+/* ---------- Mot qui change dans l'accroche (components/hero/HeroWords.tsx) ---------- */
+.hero-words {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.18em 0.06em 0.16em 0;
+  margin: -0.18em -0.06em -0.16em 0;
+}
+/* En attente sous le masque, comprimé. Pas de transition : le retour en bas est invisible. */
+.hero-words__w {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transform: translateY(118%);
+  font-variation-settings: "wdth" 62;
+}
+/* La police s'élargit en montant, puis se resserre en sortant */
+.hero-words__w.is-in,
+.hero-words__w.is-out {
+  transition:
+    transform var(--dur-slow) var(--ease-site),
+    font-variation-settings var(--dur-slow) var(--ease-site);
+}
+.hero-words__w.is-in {
+  transform: none;
+  font-variation-settings: "wdth" var(--wdth-display);
+}
+.hero-words__w.is-out {
+  transform: translateY(-118%);
+}
+
+/* ---------- Démos des métiers (components/demos) ---------- */
+.demo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background-color: rgb(var(--slate-50));
+  background-image: radial-gradient(rgb(var(--slate-300) / 0.55) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.demo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.demo text {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: rgb(var(--slate-800));
+}
+.demo .d-box {
+  fill: rgb(var(--c-surface));
+  stroke: rgb(var(--slate-300));
+  stroke-width: 1;
+}
+.demo .d-soft {
+  fill: rgb(var(--slate-200));
+}
+.demo .d-mid {
+  fill: rgb(var(--slate-400));
+}
+.demo .d-accent {
+  fill: rgb(var(--c-accent));
+}
+.demo .d-cta {
+  fill: #22d3ee;
+}
+.demo .d-ok {
+  fill: #10b981;
+}
+.demo .d-wire {
+  fill: none;
+  stroke: rgb(var(--slate-300));
+  stroke-width: 1.25;
+}
+.demo .d-comet {
+  fill: none;
+  stroke: rgb(var(--c-accent));
+  stroke-width: 2.5;
+  stroke-dasharray: 14 100;
+  /* Hors du tracé : invisible tant que la démo ne le déplace pas */
+  stroke-dashoffset: 14;
+}
+.demo .d-stroke {
+  fill: none;
+  stroke: rgb(var(--c-accent));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.demo .d-on-cta {
+  fill: #04131a;
+}
+.demo .d-muted {
+  fill: rgb(var(--slate-600));
+  font-weight: 500;
+}
+
+/* ---------- Captures d'un projet qui se relaient (components/portfolio/ProjectReel.tsx) ---------- */
+.reel__frame {
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--dur-slow) ease,
+    transform 5s linear;
+}
+.reel__frame.is-current {
+  opacity: 1;
+  transform: none;
+}
+.reel__tick {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.reel__tick.is-done {
+  transform: none;
+}
+.reel__tick.is-running {
+  animation: reel-tick var(--reel-ms) linear forwards;
+}
+@keyframes reel-tick {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Respecte le réglage « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  .kt-auto .kt__w,
+  .hero-words__w.is-first,
+  .reel__tick.is-running {
+    animation: none;
+  }
+  .reveal .kt__w {
+    transform: none;
+    transition: none;
+  }
+  .reel__frame {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { EMAIL, FACEBOOK_URL, LINKEDIN_URL, WHATSAPP_NUMBER } from "@/lib/constants";
 import { tr, type Lang } from "@/lib/i18n";
+import { realProfileUrl } from "@/lib/profiles";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
 /**
@@ -11,7 +12,7 @@ const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 /** Profils publics. Le lien LinkedIn n'est ajouté qu'une fois le vrai profil renseigné dans constants.ts. */
-const PROFILE_URLS = [FACEBOOK_URL, LINKEDIN_URL].filter((url) => !/linkedin\.com\/in\/?$/.test(url));
+const PROFILE_URLS = [FACEBOOK_URL, LINKEDIN_URL].filter((url) => realProfileUrl(url));
 
 const ADDRESS = {
   "@type": "PostalAddress",

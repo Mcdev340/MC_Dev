@@ -131,7 +131,7 @@ function ReasonPicker({ reason, onChange }: { reason: ContactReason; onChange: (
               key={option.id}
               className={`flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-neon ${
                 active
-                  ? "bg-gradient-to-r from-cta to-blue-600 text-white shadow-lift"
+                  ? "bg-cta text-cta-ink"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
@@ -235,7 +235,7 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
 
   if (state === "success") {
     return (
-      <div className="space-y-4 rounded-2xl border border-success/30 bg-success/10 p-8 text-center motion-safe:animate-pop-in" role="status">
+      <div className="space-y-4 rounded-2xl border border-success/30 bg-success/10 p-8 text-center motion-safe:animate-fade-up" role="status">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success text-white">
           <Icon name="check" className="h-7 w-7" />
         </span>

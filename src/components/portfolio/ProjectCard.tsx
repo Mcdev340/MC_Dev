@@ -30,7 +30,7 @@ export function ProjectCard({ project, lang }: { project: ProjectData; lang: Lan
           <div className="flex flex-wrap items-center gap-2">
             <ProjectBadge badge={project.badge} lang={lang} />
             {project.liveUrl && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success-ink">
                 <span className="h-2 w-2 rounded-full bg-success" aria-hidden />
                 {t("En ligne", "Live")}
               </span>

@@ -25,11 +25,11 @@ export default async function NotFound() {
     <section className="section">
       <div className="container-page">
         <div className="mx-auto max-w-xl text-center">
-          <p className="font-display text-7xl font-extrabold text-accent/20 sm:text-8xl" aria-hidden>
+          <p className="font-display text-7xl font-extrabold text-accent sm:text-9xl" aria-hidden>
             404
           </p>
           <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            {t("Cette page n'existe pas", "This page doesn't exist")}
+            {t("Cette page n'est pas encore codée.", "This page hasn't been coded yet.")}
           </h1>
           <p className="mt-4 text-slate-600 leading-relaxed">
             {t(

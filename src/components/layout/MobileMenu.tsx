@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -34,7 +34,7 @@ type MenuLinkProps = {
   onClick: () => void;
 };
 
-/** Une ligne du menu : icône + libellé, surlignée en orange si c'est la page en cours. */
+/** Une ligne du menu : icône + libellé, surlignée si c'est la page en cours. */
 function MenuLink({ href, label, icon, active = false, onClick }: MenuLinkProps) {
   return (
     <Link
@@ -43,7 +43,7 @@ function MenuLink({ href, label, icon, active = false, onClick }: MenuLinkProps)
       aria-current={active ? "page" : undefined}
       className={`group flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] transition-colors ${
         active
-          ? "bg-cta font-semibold text-cta-ink shadow-lg shadow-cta/25"
+          ? "bg-cta font-semibold text-cta-ink"
           : "font-medium text-blue-100/75 hover:bg-white/5 hover:text-white"
       }`}
     >
@@ -58,7 +58,7 @@ function MenuLink({ href, label, icon, active = false, onClick }: MenuLinkProps)
 
 function SectionTitle({ children }: { children: string }) {
   return (
-    <p className="px-3.5 pb-2 pt-5 text-[11px] font-bold uppercase tracking-[0.14em] text-white">
+    <p className="px-3.5 pb-2 pt-5 text-sm font-semibold text-blue-100/75">
       {children}
     </p>
   );
@@ -68,6 +68,9 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
   const [open, setOpen] = useState(false);
   // Le portail a besoin de document.body : uniquement côté navigateur.
   const [mounted, setMounted] = useState(false);
+  const openButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const pathname = usePathname() ?? "/";
   const { lang, t } = useLang();
 
@@ -90,11 +93,29 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
     return () => window.removeEventListener("resize", handler);
   }, []);
 
-  // Fermer avec la touche Échap
+  // Au clavier : le focus entre dans le menu à l'ouverture et revient à l'onglet à la fermeture
+  useEffect(() => {
+    if (!open) return;
+    const opener = openButton.current;
+    const frame = requestAnimationFrame(() => closeButton.current?.focus());
+    return () => {
+      cancelAnimationFrame(frame);
+      opener?.focus({ preventScroll: true });
+    };
+  }, [open]);
+
+  // Échap ferme le menu ; Tab tourne en boucle dedans, sans passer dans la page masquée
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab") return;
+      const items = Array.from(panel.current?.querySelectorAll<HTMLElement>("a[href], button") ?? []);
+      if (items.length === 0) return;
+      const edge = e.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement !== edge && panel.current?.contains(document.activeElement)) return;
+      e.preventDefault();
+      (e.shiftKey ? items[items.length - 1] : items[0]).focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -111,16 +132,19 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
       {/* Bouton d'ouverture du menu latéral : posé sur le bord gauche de l'écran,
           centré en hauteur (comme sur EasyPoint), caché à partir de lg.
           « 50dvh » et non « 50 % » : l'en-tête (flou d'arrière-plan) sert de
-          référence aux éléments « fixed » qu'il contient. */}
+          référence aux éléments « fixed » qu'il contient.
+          12 px de large : l'onglet tient dans la marge de la page et ne couvre
+          jamais le texte. La zone à toucher, invisible, est plus large (after:). */}
       <button
+        ref={openButton}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="lg:hidden fixed left-0 top-[50dvh] -translate-y-1/2 z-40 flex h-11 w-7 items-center justify-center rounded-r-xl border border-l-0 border-accent/15 bg-blue-50 text-accent shadow-sm hover:bg-blue-100 dark:bg-slate-100 dark:hover:bg-slate-200 hover:w-8 transition-all"
+        className="lg:hidden fixed left-0 top-[50dvh] -translate-y-1/2 z-40 flex h-14 w-3 items-center justify-center rounded-r-lg bg-cta text-cta-ink after:absolute after:-inset-y-1 after:left-0 after:w-8 after:content-['']"
         aria-label={open ? t("Fermer le menu", "Close menu") : t("Ouvrir le menu", "Open menu")}
         aria-expanded={open}
         aria-controls="mobile-menu-panel"
       >
-        <Icon name="panel-left-open" className="h-4 w-4" />
+        <Icon name="chevron-right" className="h-3.5 w-3.5 shrink-0" />
       </button>
 
       {/* Le panneau est rendu directement dans <body> (portail) : rangé dans
@@ -131,9 +155,10 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
           <div
             id="mobile-menu-panel"
             // « invisible » une fois fermé (après l'animation) : les liens cachés
-            // ne sont plus atteignables au clavier.
-            className={`fixed inset-0 z-[100] lg:hidden transition-[visibility] ${
-              open ? "pointer-events-auto visible" : "pointer-events-none invisible delay-300"
+            // ne sont plus atteignables au clavier. Pas de transition à l'ouverture :
+            // un élément encore « hidden » refuserait le focus.
+            className={`fixed inset-0 z-[100] lg:hidden ${
+              open ? "pointer-events-auto visible" : "pointer-events-none invisible transition-[visibility] delay-300"
             }`}
           >
             {/* Fond cliquable */}
@@ -147,7 +172,11 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
     
             {/* Panneau latéral bleu nuit, qui arrive par la gauche */}
             <aside
-              className={`fixed top-0 left-0 h-[100dvh] w-64 max-w-[80vw] bg-[#0a0b1e] border-r border-white/10 shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${
+              ref={panel}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              className={`fixed top-0 left-0 h-[100dvh] w-64 max-w-[80vw] bg-[#081426] border-r border-white/10 shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${
                 open ? "translate-x-0" : "-translate-x-full"
               }`}
             >
@@ -157,6 +186,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
                   <Wordmark tone="light" withTagline lang={lang} />
                 </Link>
                 <button
+                  ref={closeButton}
                   type="button"
                   onClick={close}
                   className="flex h-10 w-10 items-center justify-center rounded-lg text-blue-100/80 hover:bg-white/10 hover:text-white transition"
@@ -186,7 +216,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
                   href="/contact"
                   onClick={close}
                   aria-current={isActive(pathname, "/contact") ? "page" : undefined}
-                  className="btn-primary mt-4 w-full shadow-lg shadow-cta/25"
+                  className="btn-primary mt-4 w-full"
                 >
                   <Icon name="mail" className="h-5 w-5" />
                   Contact

@@ -51,7 +51,7 @@ export function DakarTime() {
   const working = now?.working ?? true;
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-left backdrop-blur">
+    <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-left">
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-neon">
         <Icon name="clock" className="h-5 w-5" />
       </span>

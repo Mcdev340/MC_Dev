@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, type MutableRefObject, type ReactNode } fro
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { tourState } from "@/components/tour/tourState";
+import { heroFocus } from "./heroFocus";
 
 /** Courbe douce 0 → 1 (départ et arrivée en douceur). */
 function smooth(t: number): number {
@@ -11,10 +12,11 @@ function smooth(t: number): number {
 }
 
 /*
- * Scène 3D du haut de la page d'accueil : une sphère néon qui ondule
- * (déformée par un bruit dans le shader), une coque filaire, deux anneaux
- * et un nuage de particules. Le tout suit doucement la souris et bascule
- * quand on fait défiler la page.
+ * Scène 3D du haut de la page d'accueil : une sphère qui ondule (déformée par
+ * un bruit dans le shader) et parcourue de courbes de niveau, comme une carte.
+ * Trois satellites, un par métier, tournent autour : quand l'accroche passe du
+ * web au mobile puis à l'IA (heroFocus), l'orbite amène le bon satellite devant
+ * et la sphère change de teinte. Le tout suit doucement la souris.
  * Chargée uniquement dans le navigateur (voir HeroCanvas.tsx).
  */
 
@@ -27,12 +29,16 @@ const QUALITY = {
 } as const;
 
 const COLORS = {
-  deep: "#4c1d95",
-  violet: "#a855f7",
+  deep: "#06182f",
+  mid: "#0b4a6f",
+  violet: "#8b5cf6",
   cyan: "#22d3ee",
-  rim: "#e9d5ff",
   particles: "#a5f3fc",
 } as const;
+
+/** Teinte de la sphère et du satellite pour chaque métier : web, mobile, IA. */
+const FOCUS_TINTS = ["#22d3ee", "#60a5fa", "#a78bfa"] as const;
+const TURNS = FOCUS_TINTS.length;
 
 /* Bruit de simplex 3D (Ashima Arts, licence MIT) */
 const SIMPLEX_NOISE = /* glsl */ `
@@ -105,22 +111,25 @@ void main() {
 
 const BLOB_FRAGMENT = /* glsl */ `
 uniform vec3 uDeep;
+uniform vec3 uMid;
 uniform vec3 uViolet;
 uniform vec3 uCyan;
-uniform vec3 uRim;
+uniform vec3 uTint;
 varying vec3 vNormal;
 varying vec3 vViewPos;
 varying float vDisplace;
 void main() {
   vec3 viewDir = normalize(-vViewPos);
-  float fresnel = pow(1.0 - max(dot(viewDir, normalize(vNormal)), 0.0), 3.0);
-  float t = smoothstep(-0.22, 0.3, vDisplace);
-  vec3 base = mix(uDeep, uViolet, t);
-  base = mix(base, uCyan, smoothstep(0.12, 0.32, vDisplace));
-  // Liseré lumineux violet -> cyan sur les bords, sans saturer en blanc
-  vec3 rim = mix(uViolet, uCyan, fresnel);
-  rim = mix(rim, uRim, fresnel * 0.25);
-  vec3 color = base * 0.6 + rim * fresnel * 0.95;
+  vec3 normal = normalize(vNormal);
+  float fresnel = pow(1.0 - max(dot(viewDir, normal), 0.0), 2.6);
+  float light = 0.5 + 0.5 * dot(normal, normalize(vec3(-0.55, 0.75, 0.5)));
+  // Creux bleu nuit, crêtes éclairées
+  vec3 base = mix(uDeep, uMid, smoothstep(-0.2, 0.28, vDisplace)) * (0.55 + 0.75 * light);
+  // Courbes de niveau, d'une épaisseur constante à l'écran
+  float level = vDisplace * 26.0;
+  float edge = abs(fract(level - 0.5) - 0.5) / max(fwidth(level), 0.0001);
+  float line = 1.0 - smoothstep(0.4, 1.6, edge);
+  vec3 color = base + uTint * line * (0.28 + 0.55 * light) + uTint * fresnel * 0.85;
   // Face intérieure (caméra entrée dans la sphère) : un tunnel de bandes lumineuses
   if (!gl_FrontFacing) {
     float bands = 0.5 + 0.5 * sin(vDisplace * 18.0 + vViewPos.z * 2.5);
@@ -130,7 +139,12 @@ void main() {
 }
 `;
 
-/** Sphère néon déformée par le bruit, qui réagit à la souris. */
+/** three.js convertit les couleurs en linéaire : ce shader les affiche telles quelles, on annule la conversion. */
+function screenColor(hex: string): THREE.Color {
+  return new THREE.Color(hex).convertLinearToSRGB();
+}
+
+/** Sphère déformée par le bruit, qui réagit à la souris et au métier mis en avant. */
 function NeonBlob({ pointer, detail }: { pointer: Pointer; detail: number }) {
   const mesh = useRef<THREE.Mesh>(null);
   const target = useMemo(() => new THREE.Vector2(), []);
@@ -140,17 +154,20 @@ function NeonBlob({ pointer, detail }: { pointer: Pointer; detail: number }) {
       uMouse: { value: new THREE.Vector2() },
       uDive: { value: 0 },
       uDeep: { value: new THREE.Color(COLORS.deep) },
+      uMid: { value: new THREE.Color(COLORS.mid) },
       uViolet: { value: new THREE.Color(COLORS.violet) },
       uCyan: { value: new THREE.Color(COLORS.cyan) },
-      uRim: { value: new THREE.Color(COLORS.rim) },
+      uTint: { value: screenColor(FOCUS_TINTS[0]) },
     }),
     [],
   );
+  const tints = useMemo(() => FOCUS_TINTS.map(screenColor), []);
 
   useFrame((_, delta) => {
     const dive = tourState.enabled ? tourState.dive : 0;
     uniforms.uTime.value += delta * (1 + dive * 2.5);
     uniforms.uDive.value = dive;
+    uniforms.uTint.value.lerp(tints[heroFocus.index % tints.length], 0.05);
     uniforms.uMouse.value.lerp(target.set(pointer.current.x, pointer.current.y), 0.05);
     if (mesh.current) {
       mesh.current.rotation.y += delta * (0.12 + dive * 1.1);
@@ -167,36 +184,79 @@ function NeonBlob({ pointer, detail }: { pointer: Pointer; detail: number }) {
   );
 }
 
-/** Coque filaire et anneaux qui tournent autour de la sphère. */
-function Orbits() {
-  const shell = useRef<THREE.Mesh>(null);
-  const ringA = useRef<THREE.Mesh>(null);
-  const ringB = useRef<THREE.Mesh>(null);
+/** Étiquettes HTML des satellites, positionnées par la scène (voir HeroCanvas). */
+export type SatelliteLabels = MutableRefObject<(HTMLSpanElement | null)[]>;
 
-  useFrame((_, delta) => {
-    if (shell.current) {
-      shell.current.rotation.y -= delta * 0.06;
-      shell.current.rotation.z += delta * 0.03;
+const ORBIT_RADIUS = 1.84;
+/** Autour de la sphère, une étiquette se lirait mal : on la masque en deçà de cette distance. */
+const LABEL_CLEARANCE = 1.45;
+/** Inclinaison de l'orbite, et angle où s'arrête le satellite mis en avant (à droite, vers l'avant). */
+const ORBIT_TILT = [0.42, 0, -0.16] as const;
+const FRONT_ANGLE = 0.95;
+const TURN = (Math.PI * 2) / 3;
+/** Douceur de la rotation vers le satellite suivant. */
+const ORBIT_FOLLOW = 0.045;
+
+/** Trois satellites sur une même orbite : un par métier. */
+function Satellites({ labels }: { labels: SatelliteLabels }) {
+  const orbit = useRef<THREE.Group>(null);
+  const satellites = useRef<(THREE.Mesh | null)[]>([]);
+  const steps = useRef({ focus: 0, count: 0 });
+  const projected = useMemo(() => new THREE.Vector3(), []);
+  const center = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(({ camera, size }) => {
+    if (!orbit.current) return;
+    // On compte les changements de métier : l'orbite tourne toujours dans le même sens
+    const focus = heroFocus.index;
+    if (focus !== steps.current.focus) {
+      steps.current.count += (focus - steps.current.focus + TURNS) % TURNS;
+      steps.current.focus = focus;
     }
-    if (ringA.current) ringA.current.rotation.z += delta * 0.25;
-    if (ringB.current) ringB.current.rotation.z -= delta * 0.18;
+    orbit.current.rotation.y = THREE.MathUtils.lerp(orbit.current.rotation.y, -steps.current.count * TURN, ORBIT_FOLLOW);
+
+    const dive = tourState.enabled ? tourState.dive : 0;
+    const clearance = LABEL_CLEARANCE * orbit.current.getWorldScale(center).x;
+    orbit.current.getWorldPosition(center);
+    satellites.current.forEach((mesh, i) => {
+      if (!mesh) return;
+      const focused = i === focus;
+      mesh.scale.setScalar(THREE.MathUtils.lerp(mesh.scale.x, focused ? 1.7 : 1, 0.08));
+
+      const label = labels.current[i];
+      if (!label) return;
+      mesh.getWorldPosition(projected);
+      const overSphere = Math.hypot(projected.x - center.x, projected.y - center.y) < clearance;
+      projected.project(camera);
+      const x = (projected.x * 0.5 + 0.5) * size.width;
+      const y = (0.5 - projected.y * 0.5) * size.height;
+      label.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, 16px)`;
+      label.style.opacity = String(Math.max(0, 1 - dive * 6) * (focused ? 1 : overSphere ? 0 : 0.65));
+    });
   });
 
   return (
-    <>
-      <mesh ref={shell}>
-        <icosahedronGeometry args={[1.95, 1]} />
-        <meshBasicMaterial color={COLORS.cyan} wireframe transparent opacity={0.14} />
+    <group rotation={[...ORBIT_TILT]}>
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[ORBIT_RADIUS, 0.005, 8, 160]} />
+        <meshBasicMaterial color={COLORS.cyan} transparent opacity={0.45} />
       </mesh>
-      <mesh ref={ringA} rotation={[Math.PI / 2.3, 0.2, 0]}>
-        <torusGeometry args={[2.45, 0.008, 8, 160]} />
-        <meshBasicMaterial color={COLORS.violet} transparent opacity={0.8} blending={THREE.AdditiveBlending} />
-      </mesh>
-      <mesh ref={ringB} rotation={[Math.PI / 1.7, -0.5, 0.4]}>
-        <torusGeometry args={[2.8, 0.005, 8, 160]} />
-        <meshBasicMaterial color={COLORS.cyan} transparent opacity={0.55} blending={THREE.AdditiveBlending} />
-      </mesh>
-    </>
+      <group ref={orbit}>
+        {FOCUS_TINTS.map((color, i) => {
+          const angle = FRONT_ANGLE + i * TURN;
+          return (
+            <mesh
+              key={color}
+              ref={(mesh) => void (satellites.current[i] = mesh)}
+              position={[Math.sin(angle) * ORBIT_RADIUS, 0, Math.cos(angle) * ORBIT_RADIUS]}
+            >
+              <sphereGeometry args={[0.062, 24, 24]} />
+              <meshBasicMaterial color={color} toneMapped={false} />
+            </mesh>
+          );
+        })}
+      </group>
+    </group>
   );
 }
 
@@ -266,7 +326,7 @@ function Particles({ count }: { count: number }) {
 }
 
 /** Sur téléphone et tablette : distance (en unités 3D) entre le haut du canvas et le centre de la sphère. */
-const NARROW_TOP_OFFSET = 0.95;
+const NARROW_TOP_OFFSET = 0.84;
 
 /**
  * Place la scène (à droite sur grand écran, en haut et plus petite sur
@@ -278,9 +338,9 @@ function Rig({ pointer, children }: { pointer: Pointer; children: ReactNode }) {
   const lastViewOffset = useRef(0);
   const { viewport, size, camera } = useThree();
   const wide = size.width >= 1024;
-  const baseX = wide ? viewport.width * 0.24 : 0;
+  const baseX = wide ? viewport.width * 0.255 : 0;
   const baseY = wide ? 0 : viewport.height / 2 - NARROW_TOP_OFFSET;
-  const baseScale = wide ? 1 : size.width >= 640 ? 0.62 : 0.5;
+  const baseScale = wide ? 0.94 : size.width >= 640 ? 0.6 : 0.43;
 
   useFrame(() => {
     const g = group.current;
@@ -331,18 +391,24 @@ function Rig({ pointer, children }: { pointer: Pointer; children: ReactNode }) {
     }
   });
 
-  return <group ref={group}>{children}</group>;
+  // Placée d'emblée au bon endroit : sinon elle glisse depuis le centre, devant le texte
+  return (
+    <group ref={group} position={[baseX, baseY, 0]} scale={baseScale}>
+      {children}
+    </group>
+  );
 }
 
 type HeroSceneProps = {
   /** false : la scène est hors de l'écran, on arrête de la dessiner. */
   active: boolean;
   quality: SceneQuality;
+  labels: SatelliteLabels;
   /** Appelé quand le premier rendu WebGL est prêt (pour le fondu d'apparition). */
   onReady?: () => void;
 };
 
-export default function HeroScene({ active, quality, onReady }: HeroSceneProps) {
+export default function HeroScene({ active, quality, labels, onReady }: HeroSceneProps) {
   const pointer = useRef({ x: 0, y: 0 });
   const settings = QUALITY[quality];
 
@@ -368,7 +434,7 @@ export default function HeroScene({ active, quality, onReady }: HeroSceneProps) 
     >
       <Rig pointer={pointer}>
         <NeonBlob pointer={pointer} detail={settings.blobDetail} />
-        <Orbits />
+        <Satellites labels={labels} />
       </Rig>
       <Particles count={settings.particles} />
     </Canvas>

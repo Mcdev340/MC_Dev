@@ -13,8 +13,8 @@ export function getSiteTitle(t: Translator): string {
 /** Description par défaut : page d'accueil et pages sans description propre. */
 export function getSiteDescription(t: Translator): string {
   return t(
-    "Portfolio de Moussa Kathieuness Corréa, développeur full stack et mobile à Dakar, spécialiste en intelligence artificielle et automatisation. Projets, parcours et contact.",
-    "Portfolio of Moussa Kathieuness Corréa, full stack and mobile developer in Dakar, specialised in artificial intelligence and automation. Projects, journey and contact.",
+    "Des apps web, des apps mobiles et des agents IA qui travaillent pour vous. Portfolio de Moussa Kathieuness Corréa, développeur full stack, mobile et IA à Dakar.",
+    "Web apps, mobile apps and AI agents that work for you. Portfolio of Moussa Kathieuness Corréa, full stack, mobile and AI developer in Dakar.",
   );
 }
 
@@ -29,7 +29,7 @@ const SITE_SHARE_IMAGE: ShareImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "MC Dev – Sites web, applications et IA à Dakar",
+  alt: "Moussa Kathieuness Corréa – Développeur full stack, mobile et IA à Dakar",
 };
 
 export function ogLocale(lang: Lang): string {

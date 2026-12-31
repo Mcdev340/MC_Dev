@@ -1,0 +1,47 @@
+{
+  "color": {
+    "light": {
+      "c-bg": "#F6F8FB",
+      "c-fg": "#0F172A",
+      "c-surface": "#FFFFFF",
+      "c-accent": "#0E7490",
+      "c-success-ink": "#047857",
+      "slate-200": "#E2E8F0",
+      "slate-500": "#58677E",
+      "slate-600": "#475569",
+      "slate-900": "#0F172A"
+    },
+    "dark": {
+      "c-bg": "#050810",
+      "c-fg": "#E2E8F0",
+      "c-surface": "#0C1220",
+      "c-accent": "#67E8F9",
+      "c-success-ink": "#34D399",
+      "slate-200": "#202B42",
+      "slate-500": "#94A3B8",
+      "slate-600": "#AEBBCE",
+      "slate-900": "#F1F5F9"
+    },
+    "fixed": {
+      "cta": "#22D3EE",
+      "cta-ink": "#04131A",
+      "neon": "#22D3EE",
+      "depth": "#8B5CF6",
+      "success": "#10B981"
+    }
+  },
+  "font": {
+    "family": "Archivo",
+    "axes": { "wght": "100–900", "wdth": "62–125" },
+    "wdth-display": "114"
+  },
+  "motion": {
+    "ease-site": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "dur-fast": "180ms",
+    "dur-base": "360ms",
+    "dur-slow": "760ms",
+    "stagger": "45ms"
+  },
+  "radius": { "control": "12px", "panel": "16px", "pill": "9999px" },
+  "size": { "touch-min": "44px", "button-min": "48px", "container-max": "1280px" }
+}

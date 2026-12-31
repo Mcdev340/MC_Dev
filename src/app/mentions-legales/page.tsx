@@ -52,15 +52,8 @@ export default async function MentionsLegalesPage() {
       lang={lang}
       t={t}
       href="/mentions-legales"
-      icon="file-text"
-      title={t(
-        <>
-          Mentions <span className="text-gradient">légales</span>
-        </>,
-        <>
-          Legal <span className="text-gradient">notice</span>
-        </>,
-      )}
+      title={t("Mentions", "Legal")}
+      accent={t("légales", "notice")}
       lead={t(
         "Qui édite ce site, où il est hébergé et comment vous pouvez utiliser son contenu.",
         "Who publishes this website, where it is hosted and how you may use its content.",

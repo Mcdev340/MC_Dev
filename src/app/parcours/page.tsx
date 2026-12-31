@@ -5,6 +5,7 @@ import { getProfile, type Formation, type TimelineItem } from "@/data/profile";
 import { getT } from "@/lib/i18n-server";
 import type { Translator } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
+import { KineticText } from "@/components/ui/KineticText";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { PageHero } from "@/components/ui/PageHero";
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Expériences en ligne de temps verticale, avec un trait lumineux. */
+/** Expériences en ligne de temps verticale. */
 function Experiences({ timeline, t }: { timeline: TimelineItem[]; t: Translator }) {
   return (
     <section className="section">
@@ -32,45 +33,33 @@ function Experiences({ timeline, t }: { timeline: TimelineItem[]; t: Translator 
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">{t("Expériences", "Experience")}</p>
           <h2 className="section-title mt-4">
-            {t("Des expériences qui construisent mon expertise.", "Experiences that build my expertise.")}
+            <KineticText text={t("Formé sur le terrain, par de vrais projets.", "Trained in the field, on real projects.")} />
           </h2>
           <p className="section-lead mt-5">
             {t(
-              "De la plateforme éducative au logiciel comptable, chaque mission m'a appris à partir du besoin réel.",
-              "From an educational platform to accounting software, each assignment taught me to start from the real need.",
+              "Une plateforme éducative, un logiciel comptable, un outil d'audit : chaque mission m'a appris à partir du besoin réel.",
+              "An educational platform, accounting software, an audit tool: each assignment taught me to start from the real need.",
             )}
           </p>
-          <div className="mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-cta to-neon" />
         </Reveal>
 
-        <ol className="relative space-y-6 border-l border-slate-200 pl-8 dark:border-white/10 sm:pl-10">
-          {/* Trait lumineux par-dessus la ligne grise */}
-          <span className="absolute -left-px top-0 h-full w-px bg-gradient-to-b from-cta via-neon to-transparent" aria-hidden />
+        <ol className="relative space-y-14 border-l border-accent/50 pl-8 sm:pl-12">
           {timeline.map((item, index) => (
             <li key={`${item.company}-${item.role}`} className="relative">
-              <span
-                className={`absolute -left-[2.55rem] top-7 h-4 w-4 rounded-full ring-4 ring-background sm:-left-[3.05rem] ${
-                  item.current ? "bg-neon shadow-neon" : "bg-cta"
-                }`}
-                aria-hidden
-              />
+              <span className="absolute -left-[2.53rem] top-2 flex h-4 w-4 sm:-left-[3.53rem]" aria-hidden>
+                {item.current && <span className="absolute h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />}
+                <span
+                  className={`relative h-4 w-4 rounded-full border-2 border-accent ring-4 ring-background ${
+                    item.current ? "bg-accent" : "bg-background"
+                  }`}
+                />
+              </span>
               <Reveal delay={index * 80}>
-                <article className={`glass neon-border p-6 ${item.current ? "!border-neon/40" : ""}`}>
-                  {(item.period || item.current) && (
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                      {item.period && (
-                        <p className="text-xs font-bold uppercase tracking-wider text-cta-strong">{item.period}</p>
-                      )}
-                      {item.current && (
-                        <span className="rounded-full bg-success/15 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-400">
-                          {t("En cours", "Current")}
-                        </span>
-                      )}
-                    </div>
-                  )}
-                  <h3 className="font-display text-lg font-bold text-slate-900">{item.role}</h3>
-                  <p className="font-semibold text-accent">{item.company}</p>
-                  <p className="mt-3 leading-relaxed text-slate-600">{item.text}</p>
+                <article>
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{item.company}</h3>
+                  <p className="mt-1.5 text-lg font-semibold text-accent">{item.role}</p>
+                  {item.period && <p className="mt-1 font-medium text-slate-500">{item.period}</p>}
+                  <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">{item.text}</p>
                 </article>
               </Reveal>
             </li>
@@ -83,35 +72,30 @@ function Experiences({ timeline, t }: { timeline: TimelineItem[]; t: Translator 
 
 function Formations({ formations, t }: { formations: Formation[]; t: Translator }) {
   return (
-    <section className="section border-t border-slate-200 bg-surface/60 dark:border-white/5 dark:bg-transparent">
+    <section className="section border-t border-slate-200">
       <div className="container-page space-y-12">
-        <Reveal className="mx-auto max-w-3xl space-y-5 text-center">
+        <Reveal className="max-w-3xl space-y-4">
           <p className="eyebrow">{t("Formations", "Education")}</p>
-          <h2 className="section-title">{t("Apprendre en continu.", "Always learning.")}</h2>
+          <h2 className="section-title">
+            <KineticText text={t("Un cap\u00a0: la\u00a0donnée et l'IA.", "One direction: data and\u00a0AI.")} />
+          </h2>
         </Reveal>
 
-        <ul className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+        <ul className="grid gap-10 md:grid-cols-2 lg:gap-16">
           {formations.map((formation, index) => (
             <li key={formation.title} className="h-full">
               <Reveal delay={index * 100} className="h-full">
-                <article className="glass neon-border flex h-full gap-5 p-6 sm:p-8">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cta to-blue-600 text-white shadow-lift">
-                    <Icon name="graduation" className="h-7 w-7" />
-                  </span>
-                  <div>
-                    {formation.period && (
-                      <p className="text-xs font-bold uppercase tracking-wider text-cta-strong">{formation.period}</p>
-                    )}
-                    <h3 className="mt-1 font-display text-lg font-bold text-slate-900">{formation.title}</h3>
-                    <p className="mt-1 text-slate-600">{formation.school}</p>
-                  </div>
+                <article className="border-t-2 border-accent pt-5">
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">{formation.title}</h3>
+                  <p className="mt-2 text-lg text-slate-600">{formation.school}</p>
+                  {formation.period && <p className="mt-1 font-medium text-slate-500">{formation.period}</p>}
                 </article>
               </Reveal>
             </li>
           ))}
         </ul>
 
-        <Reveal className="flex flex-col justify-center gap-3 sm:flex-row">
+        <Reveal className="flex flex-col gap-3 sm:flex-row">
           <Link href="/competences" className="btn-ghost group">
             <Icon name="code" className="h-5 w-5" />
             {t("Mes compétences", "My skills")}
@@ -134,15 +118,12 @@ export default async function ParcoursPage() {
   return (
     <>
       <PageHero
-        icon="briefcase"
         eyebrow={t("Parcours", "Journey")}
-        title={t(
-          <>Mon parcours, <span className="text-gradient">étape par étape.</span></>,
-          <>My journey, <span className="text-gradient">step by step.</span></>,
-        )}
+        title={t("Quatre entreprises,", "Four companies,")}
+        accent={t("une même exigence.", "one standard.")}
         lead={t(
-          "Mes expériences en entreprise et mes formations, du stage à mon poste actuel de développeur full stack et mobile.",
-          "My work experience and education, from internships to my current role as a full stack and mobile developer.",
+          "Des premiers stages à mon poste actuel de développeur full stack et mobile chez Tounka Express : construire des outils dont les équipes se servent.",
+          "From my first internships to my current role as a full stack and mobile developer at Tounka Express: building tools that teams use.",
         )}
       />
 
@@ -150,10 +131,10 @@ export default async function ParcoursPage() {
       <Formations formations={profile.formations} t={t} />
 
       <CtaBanner
-        title={t("Mon profil vous intéresse ?", "Interested in my profile?")}
+        title={t("La prochaine étape s'écrit peut-être avec vous.", "The next step could be with you.")}
         text={t(
-          "Pour un projet ou une opportunité, écrivez-moi : je vous réponds sous 24 h.",
-          "For a project or a job opportunity, write to me: I'll reply within 24 hours.",
+          "Un poste, une mission ou un projet : écrivez-moi, je vous réponds sous 24 h.",
+          "A position, an assignment or a project: write to me, I'll reply within 24 hours.",
         )}
       >
         <Link href="/contact?sujet=recrutement" className="btn-primary">

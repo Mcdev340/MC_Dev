@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./motion.css";
 import { ReactNode } from "react";
-import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/whatsapp/WhatsAppFloat";
@@ -18,19 +19,17 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { MagneticButtons } from "@/components/motion/MagneticButtons";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+/*
+ * Archivo, police variable (graisse et largeur) : un seul fichier pour tout le
+ * site. Largeur normale pour le texte, élargie pour les titres, et animée dans
+ * l'accroche de l'accueil. Hébergée ici : le build ne dépend plus de Google.
+ */
+const archivo = localFont({
+  src: "../fonts/archivo-latin.woff2",
+  weight: "100 900",
   display: "swap",
-  variable: "--font-sans",
-});
-
-/* Police des titres : géométrique et « tech », dans l'esprit du thème néon */
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-  variable: "--font-display",
+  variable: "--font-archivo",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 /**
@@ -86,8 +85,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#070A1F" },
-    { media: "(prefers-color-scheme: dark)", color: "#050712" },
+    { media: "(prefers-color-scheme: light)", color: "#050A16" },
+    { media: "(prefers-color-scheme: dark)", color: "#050810" },
   ],
 };
 
@@ -98,7 +97,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang={lang}
       data-scroll-behavior="smooth"
-      className={`dark ${inter.variable} ${display.variable}`}
+      className={`dark ${archivo.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -108,7 +107,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="font-sans">
         <LangProvider lang={lang}>
           <noscript>
-            <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
+            <style>{".reveal{opacity:1!important;transform:none!important}.kt__w{transform:none!important}"}</style>
           </noscript>
           <JsonLd />
           <AnalyticsScripts />

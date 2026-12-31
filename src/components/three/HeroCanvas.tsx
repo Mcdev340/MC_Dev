@@ -26,10 +26,12 @@ function pickQuality(): SceneQuality {
 /**
  * Fond 3D du haut de page. Tant que la scène n'est pas prête (ou si le
  * visiteur a choisi « réduire les animations », ou si WebGL manque),
- * un halo néon en CSS la remplace.
+ * un halo en CSS la remplace.
  */
-export function HeroCanvas({ className = "" }: { className?: string }) {
+export function HeroCanvas({ className = "", labels }: { className?: string; labels: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  /** Étiquettes des satellites : la scène 3D les déplace à chaque image. */
+  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
@@ -55,13 +57,21 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
       <div
         className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`}
       >
-        <div className="absolute right-[8%] top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#e9d5ff_0%,#a855f7_25%,#4c1d95_55%,transparent_70%)] opacity-70 blur-md max-lg:left-1/2 max-lg:right-auto max-lg:top-[30%] max-lg:h-64 max-lg:w-64 max-lg:-translate-x-1/2 motion-safe:animate-glow" />
-        <div className="absolute right-[4%] top-1/2 h-[30rem] w-[30rem] -translate-y-1/2 rounded-full border border-neon/20 max-lg:hidden motion-safe:animate-spin-slow" />
+        <div className="absolute right-[8%] top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#67e8f9_0%,#0e7490_28%,#06182f_60%,transparent_70%)] opacity-70 blur-md max-lg:left-1/2 max-lg:right-auto max-lg:top-[30%] max-lg:h-64 max-lg:w-64 max-lg:-translate-x-1/2 motion-safe:animate-glow" />
       </div>
 
       {enabled && (
         <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}>
-          <HeroScene active={active} quality={quality} onReady={() => setReady(true)} />
+          <HeroScene active={active} quality={quality} labels={labelRefs} onReady={() => setReady(true)} />
+          {labels.map((label, i) => (
+            <span
+              key={label}
+              ref={(node) => void (labelRefs.current[i] = node)}
+              className="absolute left-0 top-0 text-sm font-semibold text-white opacity-0 transition-opacity duration-300 [text-shadow:0_1px_8px_#050a16] max-sm:text-xs"
+            >
+              {label}
+            </span>
+          ))}
         </div>
       )}
     </div>

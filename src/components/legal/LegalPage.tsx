@@ -14,9 +14,9 @@ type LegalPageProps = {
   t: Translator;
   /** Adresse de la page affichée, pour la marquer dans le sélecteur. */
   href: string;
-  icon: IconName;
-  /** Titre ; mettre la fin en `text-gradient` pour la faire ressortir. */
-  title: ReactNode;
+  title: string;
+  /** Fin du titre, mise en couleur. */
+  accent: string;
   lead: string;
   children: ReactNode;
 };
@@ -25,7 +25,7 @@ type LegalPageProps = {
 function LegalSwitcher({ lang, t, href }: { lang: Lang; t: Translator; href: string }) {
   return (
     <nav aria-label={t("Pages légales", "Legal pages")}>
-      <ul className="flex flex-wrap justify-center gap-2">
+      <ul className="flex flex-wrap gap-2">
         {getLegalLinks(lang).map((link) => {
           const isCurrent = link.href === href;
           return (
@@ -33,9 +33,9 @@ function LegalSwitcher({ lang, t, href }: { lang: Lang; t: Translator; href: str
               <Link
                 href={link.href}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-800 ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon ${
                   isCurrent
-                    ? "bg-white text-blue-900 shadow-soft"
+                    ? "bg-white text-[#050a16]"
                     : "text-blue-50 ring-1 ring-white/30 hover:bg-white/10 hover:ring-white/60"
                 }`}
               >
@@ -51,10 +51,10 @@ function LegalSwitcher({ lang, t, href }: { lang: Lang; t: Translator; href: str
 }
 
 /** Mise en page commune aux mentions légales et à la politique de confidentialité. */
-export function LegalPage({ lang, t, href, icon, title, lead, children }: LegalPageProps) {
+export function LegalPage({ lang, t, href, title, accent, lead, children }: LegalPageProps) {
   return (
     <>
-      <PageHero icon={icon} eyebrow={t("Informations légales", "Legal information")} title={title} lead={lead}>
+      <PageHero eyebrow={t("Informations légales", "Legal information")} title={title} accent={accent} lead={lead}>
         <LegalSwitcher lang={lang} t={t} href={href} />
       </PageHero>
       <div className="container-page py-12 sm:py-16">

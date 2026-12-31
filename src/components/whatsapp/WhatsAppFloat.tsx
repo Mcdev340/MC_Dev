@@ -38,7 +38,7 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       onClick={handleClick}
       aria-label={getCta(lang).whatsapp}
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 sm:px-5 sm:py-3 text-sm font-semibold text-white shadow-lift min-h-[52px] min-w-[52px] justify-center touch-manipulation transition-transform duration-300 hover:scale-105 animate-wa-pulse"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 sm:px-5 sm:py-3 text-sm font-semibold text-[#052e16] shadow-lift min-h-[52px] min-w-[52px] justify-center touch-manipulation transition-transform duration-300 hover:scale-105 animate-wa-pulse"
       data-tracking="whatsapp-float-click"
     >
       <Icon name="message" className="h-6 w-6" />

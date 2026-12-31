@@ -14,6 +14,7 @@ export type IconName =
   | "message"
   | "book"
   | "arrow-right"
+  | "chevron-right"
   | "mail"
   | "phone"
   | "clock"
@@ -101,6 +102,7 @@ const PATHS: Record<IconName, ReactNode> = {
     </>
   ),
   "arrow-right": <path d="M5 12h14M12 5l7 7-7 7" />,
+  "chevron-right": <path d="m9 5 7 7-7 7" />,
   mail: (
     <>
       <rect x="2" y="4" width="20" height="16" rx="2" />

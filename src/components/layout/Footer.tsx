@@ -13,6 +13,7 @@ import {
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { getProfile } from "@/data/profile";
 import { getT } from "@/lib/i18n-server";
+import { realProfileUrl } from "@/lib/profiles";
 import { getLegalLinks, getNavItems } from "./navigation";
 import { Wordmark } from "./Wordmark";
 
@@ -23,14 +24,17 @@ const LINK_CLASS = `inline-block rounded-md py-1 transition-colors hover:text-ac
 
 const EXTERNAL_LINK_PROPS = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-const SOCIAL_LINKS: { href: string; label: string; icon: IconName }[] = [
-  { href: LINKEDIN_URL, label: "LinkedIn", icon: "linkedin" },
-  { href: FACEBOOK_URL, label: "Facebook", icon: "facebook" },
-];
+/** Un réseau n'apparaît que si son adresse mène à un vrai profil (voir lib/constants.ts). */
+const SOCIAL_LINKS = (
+  [
+    { href: LINKEDIN_URL, label: "LinkedIn", icon: "linkedin" },
+    { href: FACEBOOK_URL, label: "Facebook", icon: "facebook" },
+  ] satisfies { href: string; label: string; icon: IconName }[]
+).filter((social) => realProfileUrl(social.href));
 
 function FooterHeading({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="text-sm font-semibold uppercase tracking-wide text-slate-900">
+    <h2 id={id} className="font-display text-base font-bold text-slate-900">
       {children}
     </h2>
   );
@@ -52,7 +56,7 @@ function ContactItem({ icon, label, value, href, external = false }: ContactItem
         <Icon name={icon} className="h-[18px] w-[18px]" />
       </span>
       <span className="min-w-0">
-        <span className="block text-xs font-medium uppercase tracking-wide text-slate-500">{label}</span>
+        <span className="block text-sm text-slate-500">{label}</span>
         <span className="block text-slate-700 [overflow-wrap:anywhere] transition-colors group-hover:text-accent">
           {value}
         </span>
@@ -80,9 +84,7 @@ export async function Footer() {
   const legalLinks = getLegalLinks(lang);
 
   return (
-    <footer className="relative border-t border-slate-200 bg-surface dark:border-white/5 dark:bg-[#03040c]">
-      {/* Fin trait lumineux en haut du footer */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cta/60 to-transparent" aria-hidden />
+    <footer className="relative border-t border-slate-200 bg-surface dark:border-white/5 dark:bg-[#03060d]">
       {/* pb-24 : en bas de page, le bouton WhatsApp flottant tombe sous le contenu et ne cache plus les liens */}
       <div className="container-page space-y-10 pt-12 pb-24 text-[15px] text-slate-600">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
@@ -107,8 +109,8 @@ export async function Footer() {
             </Link>
             <p className="leading-relaxed">
               {t(
-                "Portfolio de Moussa Kathieuness Corréa, développeur full stack, mobile et spécialiste en IA et automatisation.",
-                "Portfolio of Moussa Kathieuness Corréa, full stack and mobile developer, AI and automation specialist.",
+                "Moussa Kathieuness Corréa, développeur full stack, mobile et IA. Des applications utiles, conçues à Dakar.",
+                "Moussa Kathieuness Corréa, full stack, mobile and AI developer. Useful applications, designed in Dakar.",
               )}
             </p>
             <ul className="flex gap-3" aria-label={t("Réseaux sociaux", "Social media")}>
@@ -147,7 +149,7 @@ export async function Footer() {
             <FooterHeading>{t("Expertise", "Expertise")}</FooterHeading>
             <ul className="space-y-1">
               {expertise.map((item) => (
-                <li key={item.number}>
+                <li key={item.id}>
                   <Link href="/competences" className={LINK_CLASS}>
                     {item.title}
                   </Link>

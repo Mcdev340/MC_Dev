@@ -18,6 +18,7 @@ import { ProjectBadge } from "@/components/portfolio/ProjectBadge";
 import { BrowserFrame, displayDomain } from "@/components/portfolio/BrowserFrame";
 import { ProjectGallery } from "@/components/portfolio/ProjectGallery";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { KineticText } from "@/components/ui/KineticText";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
@@ -45,39 +46,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Haut de page bleu nuit : retour, nature du projet, titre et actions. */
 /** Ce dont les sections ont besoin pour la langue choisie. */
 type Ctx = { lang: Lang; t: Translator };
 
+/** Haut de page bleu nuit : retour, nature du projet, titre et actions. */
 function ProjectHero({ project, ctx }: { project: ProjectData; ctx: Ctx }) {
   const { lang, t } = ctx;
   return (
-    <section className="hero-gradient relative overflow-hidden text-white">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-neon/20 blur-3xl motion-safe:animate-glow" aria-hidden />
-      <div className="pointer-events-none absolute -left-20 top-1/2 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" aria-hidden />
+    <section className="hero-gradient on-dark relative isolate overflow-hidden text-white">
+      <div className="bg-grid absolute inset-0 -z-10 opacity-60" aria-hidden />
 
       <div className="container-page relative pb-40 pt-10 sm:pb-56 sm:pt-14">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-5xl">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-blue-50 ring-1 ring-white/20 transition hover:bg-white/20"
+            className="group inline-flex items-center gap-2 py-2 text-sm font-semibold text-blue-100 transition hover:text-neon"
           >
-            <Icon name="arrow-right" className="h-4 w-4 rotate-180" />
-            {t("Toutes les réalisations", "All projects")}
+            <Icon name="arrow-right" className="h-4 w-4 rotate-180 transition-transform duration-300 ease-site group-hover:-translate-x-1" />
+            {t("Tous les projets", "All projects")}
           </Link>
-          <div className="mt-6 flex justify-center motion-safe:animate-fade-up">
-            <p className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-surface py-1.5 pl-1.5 pr-4 text-sm font-medium text-slate-600 shadow-soft">
-              <ProjectBadge badge={project.badge} lang={lang} />
-              {categoryLabel(project.category, lang)}
-            </p>
-          </div>
-          <h1 className="mt-5 font-display text-4xl sm:text-6xl font-extrabold tracking-tight motion-safe:animate-fade-up motion-safe:[animation-delay:120ms]">
-            {project.title}
+          <p className="mt-8 flex flex-wrap items-center gap-3 text-sm font-medium text-blue-100 motion-safe:animate-fade-up">
+            <ProjectBadge badge={project.badge} lang={lang} />
+            {categoryLabel(project.category, lang)}
+          </p>
+          <h1 className="kt-auto mt-5 font-display text-5xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-7xl">
+            <KineticText text={project.title} />
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-blue-100 leading-relaxed motion-safe:animate-fade-up motion-safe:[animation-delay:240ms]">
+          <p className="mt-6 max-w-2xl text-lg text-blue-100 leading-relaxed motion-safe:animate-fade-up motion-safe:[animation-delay:240ms]">
             {project.tagline}
           </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row motion-safe:animate-fade-up motion-safe:[animation-delay:360ms]">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row motion-safe:animate-fade-up motion-safe:[animation-delay:360ms]">
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 {t("Voir le site en ligne", "Visit the live website")}
@@ -162,7 +160,7 @@ function ProjectFacts({ project, domain, ctx }: { project: ProjectData; domain: 
       <dl className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {facts.map((fact) => (
           <div key={fact.label} className="rounded-2xl border border-slate-200 bg-surface p-5">
-            <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <dt className="flex items-center gap-2 text-sm font-semibold text-slate-500">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent/10 text-accent">
                 <Icon name={fact.icon} className="h-4 w-4" />
               </span>
@@ -178,9 +176,9 @@ function ProjectFacts({ project, domain, ctx }: { project: ProjectData; domain: 
 
 /** Le problème puis la solution, côte à côte sur grand écran. */
 function ProjectStory({ project, t }: { project: ProjectData; t: Translator }) {
-  const parts: { step: string; label: string; icon: IconName; text: string; tone: string }[] = [
-    { step: "01", label: t("Le problème", "The problem"), icon: "search", text: project.problem, tone: "bg-cta/10 text-cta-strong" },
-    { step: "02", label: t("La solution", "The solution"), icon: "sparkles", text: project.solution, tone: "bg-accent/10 text-accent" },
+  const parts: { label: string; icon: IconName; text: string; tone: string }[] = [
+    { label: t("Le problème", "The problem"), icon: "search", text: project.problem, tone: "bg-accent/10 text-accent" },
+    { label: t("La solution", "The solution"), icon: "sparkles", text: project.solution, tone: "bg-accent/10 text-accent" },
   ];
 
   return (
@@ -188,14 +186,13 @@ function ProjectStory({ project, t }: { project: ProjectData; t: Translator }) {
       <div className="container-page">
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
           {parts.map((part, i) => (
-            <Reveal key={part.step} delay={i * 100} className="h-full">
+            <Reveal key={part.label} delay={i * 100} className="h-full">
               <article className="card h-full p-6 md:p-8">
                 <div className="flex items-center gap-3">
                   <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${part.tone}`}>
                     <Icon name={part.icon} className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{part.step}</p>
                     <h2 className="font-display text-xl font-bold text-slate-900">{part.label}</h2>
                   </div>
                 </div>
@@ -219,11 +216,8 @@ const initials = (name: string) =>
 
 function TestimonialCard({ testimonial, t }: { testimonial: Testimonial; t: Translator }) {
   return (
-    <figure className="hero-gradient relative overflow-hidden rounded-3xl p-8 text-white shadow-lift sm:p-10">
-      <span className="pointer-events-none absolute -top-6 right-6 font-display text-[9rem] leading-none text-white/10" aria-hidden>
-        “
-      </span>
-      <p className="relative text-xs font-semibold uppercase tracking-wider text-neon">{t("Ce qu'en dit le client", "What the client says")}</p>
+    <figure className="hero-gradient on-dark relative overflow-hidden rounded-2xl p-8 text-white sm:p-10">
+      <p className="relative font-semibold text-neon">{t("Ce qu'en dit le client", "What the client says")}</p>
       <blockquote className="relative mt-4 text-lg font-medium leading-relaxed sm:text-xl">
         {t(`« ${testimonial.quote} »`, `“${testimonial.quote}”`)}
       </blockquote>
@@ -389,7 +383,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <BreadcrumbJsonLd
         lang={lang}
         trail={[
-          { name: t("Réalisations", "Work"), path: "/portfolio" },
+          { name: t("Projets", "Projects"), path: "/portfolio" },
           { name: project.title, path: `/portfolio/${project.slug}` },
         ]}
       />

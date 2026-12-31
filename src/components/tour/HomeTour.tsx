@@ -23,6 +23,8 @@ const TUCK = 0.3;
 /** Bandes du passage « vague », et décalage entre deux bandes voisines. */
 const WAVE_BANDS = 6;
 const WAVE_STAGGER = 0.12;
+/** Mots d'un titre animé (voir KineticText). */
+const WORDS = ".kt__w";
 /** En dessous de cette largeur, les pièces ne sont jamais figées. */
 const STAGE_MIN_WIDTH = 768;
 
@@ -63,7 +65,8 @@ type TourUi = {
  * Repères dans une pièce : data-tour-stage (le contenu), data-tour-text,
  * data-tour-card, data-tour-fade, data-tour-photo, data-tour-figure +
  * data-count, data-tour-cta, data-tour-track(-wrap), data-tour-line,
- * data-tour-step.
+ * data-tour-step. Dans un titre, KineticText fournit les mots (.kt__w) : ils se
+ * lèvent un par un au lieu de basculer en bloc.
  */
 export function HomeTour({ children, stops }: { children: ReactNode; stops: TourStop[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -81,6 +84,7 @@ export function HomeTour({ children, stops }: { children: ReactNode; stops: Tour
     const ui: TourUi = { setActive, setMapOn, stopTargets };
     let mode: Mode | null = null;
     let teardown: (() => void) | null = null;
+    let unmounted = false;
 
     const apply = () => {
       const next = pickMode(root, reduce.matches);
@@ -103,11 +107,13 @@ export function HomeTour({ children, stops }: { children: ReactNode; stops: Tour
     reduce.addEventListener("change", apply);
     // Les polices changent la hauteur des blocs : on revoit le mode puis les positions.
     document.fonts?.ready.then(() => {
+      if (unmounted) return;
       apply();
       ScrollTrigger.refresh();
     });
 
     return () => {
+      unmounted = true;
       window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
       reduce.removeEventListener("change", apply);
@@ -166,7 +172,7 @@ export function HomeTour({ children, stops }: { children: ReactNode; stops: Tour
                     {/* Étiquette verticale le long du point (la marge est étroite sur
                         portable), horizontale sur très grand écran */}
                     <span
-                      className={`pointer-events-none absolute right-full top-1/2 mr-1.5 -translate-y-1/2 rotate-180 whitespace-nowrap rounded-full bg-[#0b0f2e]/80 px-1 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur transition duration-300 [writing-mode:vertical-rl] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100 2xl:mr-2 2xl:rotate-0 2xl:px-2.5 2xl:py-1 2xl:text-xs 2xl:normal-case 2xl:tracking-normal 2xl:[writing-mode:horizontal-tb] ${
+                      className={`pointer-events-none absolute right-full top-1/2 mr-1.5 -translate-y-1/2 rotate-180 whitespace-nowrap rounded-full bg-[#081426] px-1 py-2.5 text-xs font-semibold text-white transition duration-300 [writing-mode:vertical-rl] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100 2xl:mr-2 2xl:rotate-0 2xl:px-2.5 2xl:py-1 2xl:[writing-mode:horizontal-tb] ${
                         current ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"
                       }`}
                     >
@@ -175,8 +181,8 @@ export function HomeTour({ children, stops }: { children: ReactNode; stops: Tour
                     <span
                       className={`block rounded-full transition-all duration-500 group-focus-visible:ring-2 group-focus-visible:ring-neon ${
                         current
-                          ? "h-7 w-2.5 bg-gradient-to-b from-cta to-neon shadow-neon"
-                          : "h-2.5 w-2.5 bg-slate-400/60 group-hover:bg-neon"
+                          ? "h-7 w-2.5 bg-accent"
+                          : "h-2.5 w-2.5 bg-slate-400/60 group-hover:bg-accent"
                       }`}
                     />
                   </button>
@@ -526,7 +532,11 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
       const each = (selector: string, from: gsap.TweenVars, duration?: number) =>
         pick(selector).forEach((el) => reveal([el], from, { duration }));
 
-      each("[data-tour-text]", { opacity: 0, y: 44, rotateX: -28 });
+      pick("[data-tour-text]").forEach((el) => {
+        const words = all(WORDS, el);
+        if (words.length) reveal(words, { yPercent: 118 }, { trigger: el, stagger: 0.045, duration: 0.8 });
+        else reveal([el], { opacity: 0, y: 36 }, {});
+      });
 
       if (kind === "about") {
         each("[data-tour-photo]", { opacity: 0, scale: 0.82, rotateY: -18, y: 30 }, 1.1);
@@ -609,12 +619,12 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
  */
 function animateRoom(tl: gsap.core.Timeline, room: HTMLElement, kind: string): number {
   const all = (selector: string) => Array.from(room.querySelectorAll<HTMLElement>(selector));
-  const texts = all("[data-tour-text]");
+  const texts = all("[data-tour-text]").filter((el) => !el.querySelector(WORDS));
+  const words = all(`[data-tour-text] ${WORDS}`);
 
-  // Titres : ils basculent en place, depuis le bas et la profondeur
-  if (texts.length) {
-    tl.from(texts, { opacity: 0, y: 70, rotateX: -35, filter: "blur(6px)", stagger: 0.03, duration: 0.18 }, 0);
-  }
+  // Titres : les mots se lèvent pendant que le calque s'ouvre, le reste suit
+  if (words.length) tl.from(words, { yPercent: 118, stagger: { amount: 0.1 }, duration: 0.2 }, 0.06);
+  if (texts.length) tl.from(texts, { opacity: 0, y: 40, stagger: 0.03, duration: 0.18 }, 0.04);
 
   if (kind === "skills") {
     // Les cartes surgissent du fond de la pièce, l'une après l'autre
