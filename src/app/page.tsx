@@ -38,22 +38,22 @@ function Hero({ t, trades }: { t: Translator; trades: string[] }) {
   return (
     <section
       data-tour-entry
-      className="hero-gradient on-dark relative isolate z-20 flex min-h-[calc(100svh-4rem)] items-center overflow-hidden text-white"
+      className="hero-gradient on-dark relative isolate z-20 flex min-h-[calc(100svh-4rem)] md:items-center overflow-hidden text-white"
     >
       <HeroCanvas className="absolute inset-0 -z-10" labels={trades} />
       {/* Voile pour garder le texte lisible par-dessus la 3D */}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#050a16]/85 via-[#050a16]/50 to-transparent lg:via-[#050a16]/20"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#050a16]/85 via-[#050a16]/50 to-transparent max-md:bg-gradient-to-t max-md:from-[#050a16]/80 max-md:via-transparent lg:via-[#050a16]/20"
         aria-hidden
       />
 
-      <div className="container-page relative [perspective:1200px] py-16">
-        <div data-tour-hero className="max-w-2xl lg:max-w-3xl">
+      <div className="container-page relative [perspective:1200px] flex pb-9 pt-7 [@media(min-height:700px)]:pt-10 md:block md:!py-16">
+        <div data-tour-hero className="flex w-full max-w-2xl flex-col md:block lg:max-w-3xl">
           <h1 className="kt-auto">
             <span className="block text-lg font-semibold text-white sm:text-xl motion-safe:animate-fade-up">
               Moussa Kathieuness Corréa
             </span>
-            <span className="mt-4 block font-display text-[clamp(2.375rem,1.1rem+5.2vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em] lg:text-[clamp(2.75rem,4.2vw,4.25rem)]">
+            <span className="mt-4 block font-display text-[clamp(2.25rem,min(13.4vw,6.2svh),3.75rem)] md:text-[3.5rem] font-bold leading-[1.05] tracking-[-0.03em] lg:text-[clamp(2.75rem,4.2vw,4.25rem)]">
               <span className="block">
                 <KineticText text={t("Votre idée mérite", "Your idea deserves")} />{" "}
               </span>
@@ -70,12 +70,12 @@ function Hero({ t, trades }: { t: Translator; trades: string[] }) {
             )}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row motion-safe:animate-fade-up motion-safe:[animation-delay:480ms]">
+          <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row motion-safe:animate-fade-up motion-safe:[animation-delay:480ms]">
             <Link href="/portfolio" className="btn-primary group">
               {t("Voir mes projets", "See my projects")}
               <Icon name="arrow-right" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link href="/contact" className="btn-ghost-light">
+            <Link href="/contact" className="btn-ghost-light max-md:bg-[#050a16]/75">
               <Icon name="mail" className="h-5 w-5" />
               {t("Me contacter", "Get in touch")}
             </Link>

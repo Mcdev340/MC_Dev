@@ -57,7 +57,7 @@ export function HeroCanvas({ className = "", labels }: { className?: string; lab
       <div
         className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100 max-lg:opacity-40"}`}
       >
-        <div className="absolute right-[8%] top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#67e8f9_0%,#0e7490_28%,#06182f_60%,transparent_70%)] opacity-70 blur-md max-lg:-right-32 max-lg:top-[40%] motion-safe:animate-glow" />
+        <div className="absolute right-[8%] top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#67e8f9_0%,#0e7490_28%,#06182f_60%,transparent_70%)] opacity-70 blur-md max-lg:-right-32 max-lg:top-[40%] max-md:-bottom-48 max-md:left-1/2 max-md:right-auto max-md:top-auto max-md:h-[30rem] max-md:w-[30rem] max-md:-translate-x-1/2 max-md:translate-y-0 motion-safe:animate-glow" />
       </div>
 
       {enabled && (

@@ -8,7 +8,7 @@ Portfolio de Moussa Kathieuness Corréa, développeur full stack, mobile et IA.
 
 ## L'idée
 
-**La carte.** Un bon développeur explore un problème avant de construire. La sphère de l'accueil est donc parcourue de courbes de niveau, comme un relief. Trois satellites tournent autour, un par métier : web, mobile, IA. Sur grand écran, la sphère est à côté du titre ; sur téléphone et tablette, elle passe derrière, assombrie et en partie hors de l'écran.
+**La carte.** Un bon développeur explore un problème avant de construire. La sphère de l'accueil est donc parcourue de courbes de niveau, comme un relief. Trois satellites tournent autour, un par métier : web, mobile, IA. Sur grand écran, la sphère est à côté du titre ; sur tablette, elle passe derrière, assombrie et en partie hors de l'écran ; sur téléphone, elle devient un horizon : une planète qui se lève derrière les boutons, et le titre reste sur un ciel dégagé.
 
 Tout le reste se tait pour laisser parler cette image et les textes.
 

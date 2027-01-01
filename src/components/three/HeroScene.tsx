@@ -14,8 +14,8 @@ function smooth(t: number): number {
  * Scène 3D du haut de la page d'accueil : une sphère qui ondule (déformée par
  * un bruit dans le shader) et parcourue de courbes de niveau, comme une carte.
  * Trois satellites, un par métier, tournent autour. Le tout suit doucement la
- * souris. Sur téléphone et tablette, la scène sert de fond au texte : grande,
- * assombrie et en partie hors de l'écran.
+ * souris. Sur tablette, la scène passe derrière le texte, assombrie et en partie
+ * hors de l'écran ; sur téléphone, c'est un horizon en bas de l'écran.
  * Chargée uniquement dans le navigateur (voir HeroCanvas.tsx).
  */
 
@@ -143,6 +143,11 @@ void main() {
 
 /** À partir de cette largeur (lg), la sphère est à côté du texte et non derrière. */
 const WIDE_MIN_WIDTH = 1024;
+/** En dessous (md), la sphère est un horizon : une planète qui se lève en bas de l'écran, sous le texte. */
+const HORIZON_MAX_WIDTH = 768;
+/** Taille de la sphère : au repos, et en horizon. */
+const REST_SCALE = 0.94;
+const HORIZON_SCALE = 1.6;
 
 /** three.js convertit les couleurs en linéaire : ce shader les affiche telles quelles, on annule la conversion. */
 function screenColor(hex: string): THREE.Color {
@@ -323,7 +328,7 @@ function Particles({ count }: { count: number }) {
 
 /**
  * Place la scène (à droite du texte sur grand écran ; derrière lui et à moitié
- * hors de l'écran sur téléphone et tablette), la fait basculer au défilement
+ * hors de l'écran sur tablette ; en horizon sous lui sur téléphone), la fait basculer au défilement
  * et déplace la caméra selon la souris.
  */
 function Rig({ pointer, children }: { pointer: Pointer; children: ReactNode }) {
@@ -331,9 +336,11 @@ function Rig({ pointer, children }: { pointer: Pointer; children: ReactNode }) {
   const lastViewOffset = useRef(0);
   const { viewport, size, camera } = useThree();
   const wide = size.width >= WIDE_MIN_WIDTH;
-  const baseX = viewport.width * (wide ? 0.255 : 0.42);
-  const baseY = wide ? 0 : viewport.height * 0.12;
-  const baseScale = 0.94;
+  const horizon = size.width < HORIZON_MAX_WIDTH;
+  // Petit téléphone : le texte descend plus bas, l'horizon aussi
+  const baseX = horizon ? viewport.width * 0.12 : viewport.width * (wide ? 0.255 : 0.42);
+  const baseY = horizon ? viewport.height * (size.height < 680 ? -0.62 : -0.52) : wide ? 0 : viewport.height * 0.12;
+  const baseScale = horizon ? HORIZON_SCALE : REST_SCALE;
 
   useFrame(() => {
     const g = group.current;
@@ -356,7 +363,7 @@ function Rig({ pointer, children }: { pointer: Pointer; children: ReactNode }) {
         g.position.x = THREE.MathUtils.lerp(g.position.x, baseX * (1 - dive), 0.2);
         g.position.y = THREE.MathUtils.lerp(g.position.y, baseY * (1 - dive), 0.2);
         g.rotation.z = THREE.MathUtils.lerp(g.rotation.z, tourState.dive * 1.4, 0.2);
-        const scale = baseScale * (1 + zoom * (wide ? 1.8 : 3));
+        const scale = THREE.MathUtils.lerp(baseScale, REST_SCALE, dive) * (1 + zoom * (wide ? 1.8 : 3));
         g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, scale, 0.2));
       }
       camera.position.z = THREE.MathUtils.lerp(camera.position.z, 6 - zoom * 3.8, 0.2);
