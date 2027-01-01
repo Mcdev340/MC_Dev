@@ -1,13 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import emailjs, { EmailJSResponseStatus } from "@emailjs/browser";
 import { EMAIL, getWhatsappMessages, whatsappLink } from "@/lib/constants";
 import { useLang } from "@/components/i18n/LangProvider";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import type { Lang, Translator } from "@/lib/i18n";
+import { HONEYPOT_FIELD, LAST_SENT_KEY, MAX_LENGTH, checkSpam } from "@/lib/spam";
 
-type FormState = "idle" | "submitting" | "success" | "error";
+type FormState = "idle" | "submitting" | "success" | "error" | "cooldown";
 
 /** Motif du message : un projet (client) ou une opportunité (recruteur). */
 export type ContactReason = "projet" | "recrutement";
@@ -37,6 +38,22 @@ const LABEL_CLASS = "text-sm font-medium text-slate-700";
 function readField(formData: FormData, name: string): string {
   const value = formData.get(name);
   return typeof value === "string" ? value.trim() : "";
+}
+
+function readLastSent(): number {
+  try {
+    return Number(localStorage.getItem(LAST_SENT_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveLastSent() {
+  try {
+    localStorage.setItem(LAST_SENT_KEY, String(Date.now()));
+  } catch {
+    // Stockage bloqué par le navigateur : pas de délai entre deux messages
+  }
 }
 
 function firstNameOf(fullName: string): string {
@@ -164,9 +181,14 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
   const [firstName, setFirstName] = useState("");
   const [missingContact, setMissingContact] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
+  const startedAtRef = useRef(0);
   const { lang, t } = useLang();
   const options = getOptions(lang);
   const recruiting = reason === "recrutement";
+
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -184,6 +206,19 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
       return;
     }
     setMissingContact(false);
+
+    const verdict = checkSpam({
+      honeypot: readField(formData, HONEYPOT_FIELD),
+      startedAt: startedAtRef.current,
+      lastSentAt: readLastSent(),
+      now: Date.now(),
+    });
+    if (verdict !== "ok") {
+      // On le dit, au lieu de faire semblant d'envoyer : si c'est une vraie
+      // personne, elle peut réessayer ou passer par WhatsApp.
+      setState(verdict === "cooldown" ? "cooldown" : "error");
+      return;
+    }
 
     const jobTitle = readField(formData, "job_title");
     const contract = readField(formData, "contract");
@@ -221,6 +256,7 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
     setState("submitting");
     try {
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
+      saveLastSent();
       setFirstName(firstNameOf(name));
       setState("success");
       form.reset();
@@ -264,13 +300,14 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
       <ReasonPicker reason={reason} onChange={setReason} />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <TextField id="contact-name" name="name" label={t("Nom et prénom", "Full name")} required autoComplete="name" />
+        <TextField id="contact-name" name="name" label={t("Nom et prénom", "Full name")} required autoComplete="name" extra={{ maxLength: MAX_LENGTH.name }} />
         <TextField
           id="contact-company"
           name="company"
           label={recruiting ? t("Entreprise", "Company") : t("Entreprise ou activité", "Company or business")}
           required={recruiting}
           autoComplete="organization"
+          extra={{ maxLength: MAX_LENGTH.company }}
         />
       </div>
 
@@ -286,7 +323,7 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
             invalid={missingContact}
             describedBy="contact-reach-hint"
             inputRef={emailRef}
-            extra={{ onInput: () => setMissingContact(false) }}
+            extra={{ maxLength: MAX_LENGTH.email, onInput: () => setMissingContact(false) }}
           />
           <TextField
             id="contact-whatsapp"
@@ -299,6 +336,7 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
             describedBy="contact-reach-hint"
             extra={{
               inputMode: "tel",
+              maxLength: MAX_LENGTH.whatsapp,
               pattern: "[0-9+ ]{8,}",
               title: t("Au moins 8 chiffres", "At least 8 digits"),
               onInput: () => setMissingContact(false),
@@ -326,6 +364,7 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
               label={t("Poste proposé", "Position")}
               required
               placeholder={t("Ex. Développeur full stack", "E.g. Full stack developer")}
+              extra={{ maxLength: MAX_LENGTH.jobTitle }}
             />
             <SelectField id="contact-contract" name="contract" label={t("Type de contrat", "Contract type")} options={options.contract} />
           </div>
@@ -339,6 +378,7 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
             id="contact-message"
             name="message"
             required
+            maxLength={MAX_LENGTH.message}
             placeholder={
               recruiting
                 ? t(
@@ -353,6 +393,12 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
             className="contact-textarea"
           />
         </div>
+      </div>
+
+      {/* Champ piège pour les robots : hors de l'écran, du clavier et des lecteurs d'écran */}
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="contact-extra">{t("Ne remplissez pas ce champ", "Leave this field empty")}</label>
+        <input id="contact-extra" name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <label className="flex cursor-pointer items-start gap-3 text-sm text-slate-700">
@@ -378,6 +424,15 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
           </>
         )}
       </button>
+
+      {state === "cooldown" && (
+        <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+          {t(
+            "Vous venez d'envoyer un message. Attendez une minute avant d'en envoyer un autre.",
+            "You just sent a message. Please wait a minute before sending another one.",
+          )}
+        </p>
+      )}
 
       {state === "error" && (
         <p className="text-sm text-red-600 dark:text-red-400" role="alert">

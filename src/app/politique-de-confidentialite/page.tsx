@@ -84,8 +84,23 @@ export default async function PolitiqueConfidentialitePage() {
       <LegalSection icon="mail" title={t("Comment elles circulent", "How it is transmitted")}>
         <p>
           {t(
-            "Le formulaire est transmis par e-mail grâce au service EmailJS. Si vous m'écrivez sur WhatsApp, l'échange passe par WhatsApp. Le site peut aussi mesurer les visites de façon statistique (Google Analytics, Meta Pixel) lorsque ces outils sont activés.",
-            "The form is sent by email through the EmailJS service. If you write to me on WhatsApp, the conversation goes through WhatsApp. The website may also measure visits statistically (Google Analytics, Meta Pixel) when these tools are enabled.",
+            "Le formulaire est transmis par e-mail grâce au service EmailJS. Si vous m'écrivez sur WhatsApp, l'échange passe par WhatsApp.",
+            "The form is sent by email through the EmailJS service. If you write to me on WhatsApp, the conversation goes through WhatsApp.",
+          )}
+        </p>
+      </LegalSection>
+
+      <LegalSection icon="eye" title={t("Cookies et mesure des visites", "Cookies and visit tracking")}>
+        <p>
+          {t(
+            "Lorsque des outils de mesure sont activés (Google Analytics, Google Ads, Meta Pixel), ils ne se chargent qu'avec votre accord. Votre choix est gardé 6 mois. Vous pouvez en changer à tout moment avec « Gérer les cookies », en bas de page.",
+            "When measurement tools are enabled (Google Analytics, Google Ads, Meta Pixel), they only load with your consent. Your choice is kept for 6 months. You can change it at any time with “Cookie settings”, at the bottom of the page.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Le site retient aussi, dans votre navigateur, votre langue, le mode clair ou sombre et l'heure de votre dernier message, pour limiter le spam. Ces informations ne servent pas à vous suivre.",
+            "The website also remembers, in your browser, your language, light or dark mode and the time of your last message, to limit spam. This information is not used to track you.",
           )}
         </p>
       </LegalSection>

@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/whatsapp/WhatsAppFloat";
 import { AnalyticsScripts } from "@/components/tracking/AnalyticsScripts";
+import { ConsentBanner } from "@/components/tracking/ConsentBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LangProvider } from "@/components/i18n/LangProvider";
 import { getLang } from "@/lib/i18n-server";
@@ -116,6 +117,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <SmoothScroll />
           <PageTransition />
           <MagneticButtons />
+          <ConsentBanner />
           {/* Transparent : le fond animé (fixe, derrière) reste visible */}
           <div className="min-h-screen flex flex-col text-foreground overflow-x-hidden w-full min-w-0">
             <Header />

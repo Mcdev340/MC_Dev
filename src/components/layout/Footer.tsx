@@ -11,6 +11,7 @@ import {
   whatsappLink,
 } from "@/lib/constants";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { ConsentSettingsButton } from "@/components/tracking/ConsentBanner";
 import { getProfile } from "@/data/profile";
 import { getT } from "@/lib/i18n-server";
 import { realProfileUrl } from "@/lib/profiles";
@@ -21,6 +22,8 @@ const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
 const LINK_CLASS = `inline-block rounded-md py-1 transition-colors hover:text-accent ${FOCUS_RING}`;
+
+const LEGAL_PILL_CLASS = `inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200 px-4 font-medium text-slate-600 transition hover:border-accent/40 hover:bg-accent/5 hover:text-accent ${FOCUS_RING}`;
 
 const EXTERNAL_LINK_PROPS = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -192,13 +195,16 @@ export async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200 px-4 font-medium text-slate-600 transition hover:border-accent/40 hover:bg-accent/5 hover:text-accent ${FOCUS_RING}`}
+                    className={LEGAL_PILL_CLASS}
                   >
                     <Icon name={link.icon} className="h-4 w-4" />
                     {link.label}
                   </Link>
                 </li>
               ))}
+              <li className="empty:hidden">
+                <ConsentSettingsButton className={LEGAL_PILL_CLASS} />
+              </li>
             </ul>
           </nav>
         </div>
