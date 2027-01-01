@@ -36,7 +36,6 @@ function Hero({ lang, t }: { lang: Lang; t: Translator }) {
   const cta = getCta(lang);
   return (
     <section className="hero-gradient on-dark relative isolate overflow-hidden text-white">
-      <div className="bg-grid absolute inset-0 -z-10 opacity-60" aria-hidden />
 
       <div className="container-page relative grid items-center gap-12 py-14 sm:py-20 md:grid-cols-[1.25fr_.75fr] md:gap-16">
         <div className="order-2 max-w-3xl md:order-1">
@@ -92,13 +91,13 @@ function Hero({ lang, t }: { lang: Lang; t: Translator }) {
 
 function Figures({ figures, t }: { figures: Figure[]; t: Translator }) {
   return (
-    <section aria-label={t("Chiffres clés", "Key figures")} className="border-b border-slate-200">
+    <section aria-label={t("Chiffres clés", "Key figures")} className="pt-10 sm:pt-16">
       <div className="container-page">
-        <dl className="grid grid-cols-3 divide-x divide-slate-200">
-          {figures.map((figure, index) => (
-            <div key={figure.label} className={`flex flex-col-reverse justify-end py-8 pr-3 sm:py-12 ${index > 0 ? "pl-4 sm:pl-10" : ""}`}>
+        <dl className="grid grid-cols-3 gap-2.5 sm:gap-5">
+          {figures.map((figure) => (
+            <div key={figure.label} className="panel flex flex-col-reverse justify-end px-3 py-4 sm:p-6 lg:p-8">
               <dt className="mt-1 text-sm text-slate-600 sm:text-base">{figure.label}</dt>
-              <dd className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-6xl">
+              <dd className="font-display whitespace-nowrap text-2xl font-bold tracking-tight text-slate-900 min-[380px]:text-3xl sm:text-6xl">
                 <CountUp end={figure.value} prefix={figure.prefix} suffix={figure.suffix} />
               </dd>
             </div>
@@ -139,7 +138,7 @@ function Story({ t }: { t: Translator }) {
               "I cover every stage from requirements analysis to design, development and integration, through to production. And every project starts with the same question: what problem are we really trying to solve?",
             )}
           </p>
-          <blockquote className="font-display text-2xl font-bold leading-snug tracking-tight text-slate-900 sm:text-3xl">
+          <blockquote className="rounded-2xl bg-accent/10 p-6 font-display sm:p-8 text-2xl font-bold leading-snug tracking-tight text-slate-900 sm:text-3xl">
             {t(
               "Comprendre avant de développer. Choisir la bonne technologie. Construire pour durer.",
               "Understand before building. Choose the right technology. Build to last.",
@@ -158,7 +157,6 @@ function Vision({ t }: { t: Translator }) {
       <div className="container-page">
         <Reveal>
           <div className="hero-gradient on-dark relative isolate overflow-hidden rounded-2xl px-6 py-14 text-white sm:px-12 sm:py-20">
-            <div className="bg-grid absolute inset-0 -z-10 opacity-50" aria-hidden />
             <p className="eyebrow">{t("Ma vision", "My vision")}</p>
             <h2 className="mt-4 max-w-4xl text-balance font-display text-3xl font-bold leading-[1.06] tracking-[-0.025em] sm:text-5xl">
               <KineticText
@@ -190,13 +188,16 @@ function Values({ values, t }: { values: Value[]; t: Translator }) {
           </h2>
         </Reveal>
 
-        <div className="grid gap-10 md:grid-cols-3 lg:gap-14">
+        <div className="grid gap-4 md:grid-cols-3 lg:gap-5">
           {values.map((value, index) => (
             <Reveal key={value.title} delay={index * 100} className="h-full">
-              <article className="border-t-2 border-accent pt-6">
+              <article className="panel panel-hover flex h-full flex-col p-6 sm:p-8">
                 <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">{value.title}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-slate-700">{value.text}</p>
-                <p className="mt-3 leading-relaxed text-slate-600">{value.detail}</p>
+                <p className="mt-auto flex gap-3 pt-6 font-medium leading-relaxed text-slate-900">
+                  <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  {value.detail}
+                </p>
               </article>
             </Reveal>
           ))}

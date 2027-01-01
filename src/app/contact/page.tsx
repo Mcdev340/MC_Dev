@@ -3,6 +3,7 @@ import { ContactForm, type ContactReason } from "@/components/contact/ContactFor
 import { DakarTime } from "@/components/contact/DakarTime";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { PageHero } from "@/components/ui/PageHero";
+import { StepCards } from "@/components/ui/StepCards";
 import {
   EMAIL,
   FACEBOOK_URL,
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/contact",
     title: t("Contact – Parlons de votre projet ou d'une opportunité", "Contact – Let's talk about your project or an opportunity"),
     description: t(
-      "Un projet web, mobile ou IA, ou une offre d'emploi ? Écrivez-moi sur WhatsApp ou via le formulaire : réponse sous 24 h.",
+      "Un projet web, mobile ou IA, ou une offre d'emploi ? Écrivez-moi sur WhatsApp ou via le formulaire : réponse sous 24\u00a0h.",
       "A web, mobile or AI project, or a job offer? Message me on WhatsApp or through the form: reply within 24 hours.",
     ),
   });
@@ -49,7 +50,7 @@ export default async function ContactPage({ searchParams }: Props) {
 
   const nextSteps = [
     t("Je lis votre message", "I read your message"),
-    t("Je vous réponds sous 24 h", "I reply within 24 hours"),
+    t("Je vous réponds sous 24\u00a0h", "I reply within 24 hours"),
     t("On échange de vive voix", "We talk it through"),
   ];
 
@@ -85,7 +86,7 @@ export default async function ContactPage({ searchParams }: Props) {
     {
       icon: "clock",
       label: t("Délai de réponse", "Response time"),
-      value: t("Réponse sous 24 h, du lundi au samedi", "Reply within 24 hours, Monday to Saturday"),
+      value: t("Réponse sous 24\u00a0h, du lundi au samedi", "Reply within 24 hours, Monday to Saturday"),
     },
   ];
 
@@ -163,9 +164,9 @@ export default async function ContactPage({ searchParams }: Props) {
                 </a>
               </div>
 
-              <ul className="card flex flex-1 flex-col divide-y divide-slate-100">
+              <ul className="card flex flex-1 flex-col p-2 sm:p-3">
                 {contactLines.map((line) => (
-                  <li key={line.label} className="flex flex-1 items-center gap-4 p-5">
+                  <li key={line.label} className="flex flex-1 items-center gap-4 px-3 py-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                       <Icon name={line.icon} className="h-5 w-5" />
                     </span>
@@ -211,14 +212,7 @@ export default async function ContactPage({ searchParams }: Props) {
       <section className="pb-16 sm:pb-20">
         <div className="container-page max-w-[1200px] space-y-10">
           <h2 className="section-title">{t("Ce qui se passe ensuite", "What happens next")}</h2>
-          <ol className="grid gap-8 sm:grid-cols-3">
-            {nextSteps.map((step, i) => (
-              <li key={step} className="border-t-2 border-accent pt-5">
-                <span className="font-display text-sm font-semibold text-slate-500">{i + 1}</span>
-                <p className="mt-1 font-display text-xl font-bold tracking-tight text-slate-900">{step}</p>
-              </li>
-            ))}
-          </ol>
+          <StepCards steps={nextSteps.map((title) => ({ title }))} columns={3} />
         </div>
       </section>
     </>

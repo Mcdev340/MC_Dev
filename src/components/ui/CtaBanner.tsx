@@ -16,7 +16,6 @@ export function CtaBanner({ title, text, children }: CtaBannerProps) {
       <div className="container-page">
         <Reveal>
           <div className="hero-gradient on-dark relative isolate grid gap-9 overflow-hidden rounded-2xl px-6 py-12 text-white sm:px-12 sm:py-16 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
-            <div className="bg-grid absolute inset-0 -z-10 opacity-50" aria-hidden />
             <div>
               <h2 className="text-balance font-display text-3xl font-bold leading-[1.06] tracking-[-0.025em] sm:text-4xl md:text-5xl">
                 <KineticText text={title} />

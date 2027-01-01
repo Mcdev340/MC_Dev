@@ -146,7 +146,7 @@ function ReasonPicker({ reason, onChange }: { reason: ContactReason; onChange: (
           return (
             <label
               key={option.id}
-              className={`flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-neon ${
+              className={`flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-1.5 text-sm sm:gap-2 sm:px-3 font-semibold transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-neon ${
                 active
                   ? "bg-cta text-cta-ink"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -280,7 +280,7 @@ export function ContactForm({ initialReason = "projet" }: ContactFormProps) {
         </p>
         <p className="text-slate-700">
           {t(
-            "Votre message est bien reçu. Je vous réponds sous 24 h, par e-mail ou sur WhatsApp.",
+            "Votre message est bien reçu. Je vous réponds sous 24\u00a0h, par e-mail ou sur WhatsApp.",
             "Your message has been received. I'll reply within 24 hours, by email or on WhatsApp.",
           )}
         </p>

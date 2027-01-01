@@ -7,9 +7,11 @@ import type { Translator } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
 import { KineticText } from "@/components/ui/KineticText";
 import { Reveal } from "@/components/ui/Reveal";
+import { StepCards } from "@/components/ui/StepCards";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { PageHero, HeroFacts } from "@/components/ui/PageHero";
 import { ExpertiseCards } from "@/components/profile/ExpertiseCards";
+import { ToolGroups } from "@/components/profile/ToolGroups";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
@@ -30,28 +32,18 @@ function formatFigure(figure: Figure): string {
   return `${figure.prefix ?? ""}${figure.value}${figure.suffix ?? ""}`;
 }
 
-/** La méthode en quatre temps, reliés par un trait. */
+/** La méthode en quatre temps. */
 function Method({ steps, t }: { steps: Step[]; t: Translator }) {
   return (
-    <section className="section border-t border-slate-200">
-      <div className="container-page space-y-14">
+    <section className="section !pt-0">
+      <div className="container-page space-y-12">
         <Reveal className="max-w-3xl space-y-4">
           <p className="eyebrow">{t("Méthode", "Method")}</p>
           <h2 className="section-title">
             <KineticText text={t("De la première question à la mise en ligne.", "From the first question to going live.")} />
           </h2>
         </Reveal>
-        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {steps.map((step, i) => (
-            <li key={step.title}>
-              <Reveal delay={i * 120} className="border-t-2 border-accent pt-5">
-                <p className="font-display text-sm font-semibold text-slate-500">{i + 1}</p>
-                <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-slate-600">{step.text}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+        <StepCards steps={steps} columns={4} />
       </div>
     </section>
   );
@@ -92,7 +84,7 @@ export default async function CompetencesPage() {
       <Method steps={profile.method} t={t} />
 
       {/* Technologies */}
-      <section className="section border-t border-slate-200">
+      <section className="section !pt-0">
         <div className="container-page space-y-12">
           <Reveal className="max-w-3xl space-y-4">
             <p className="eyebrow">{t("Technologies", "Technologies")}</p>
@@ -101,18 +93,7 @@ export default async function CompetencesPage() {
             </h2>
           </Reveal>
 
-          <Reveal>
-            <ul className="flex flex-wrap gap-x-7 gap-y-2 sm:gap-x-10 sm:gap-y-3">
-              {profile.stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="font-display text-2xl font-bold tracking-tight text-slate-500 transition-colors duration-300 hover:text-accent sm:text-4xl"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <ToolGroups groups={profile.toolGroups} />
 
           <Reveal className="flex flex-col gap-3 sm:flex-row">
             <Link href="/portfolio" className="btn-primary group">
@@ -130,7 +111,7 @@ export default async function CompetencesPage() {
       <CtaBanner
         title={t("Dites-moi ce que vous voulez construire.", "Tell me what you want to build.")}
         text={t(
-          "Un besoin précis ou une simple intuition suffit pour commencer. Je vous réponds sous 24 h.",
+          "Un besoin précis ou une simple intuition suffit pour commencer. Je vous réponds sous 24\u00a0h.",
           "A precise need or a simple hunch is enough to start. I'll reply within 24 hours.",
         )}
       >

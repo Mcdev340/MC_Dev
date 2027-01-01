@@ -8,7 +8,7 @@ Portfolio de Moussa Kathieuness Corréa, développeur full stack, mobile et IA.
 
 ## L'idée
 
-**La carte.** Un bon développeur explore un problème avant de construire. La sphère de l'accueil est donc parcourue de courbes de niveau, comme un relief. Trois satellites tournent autour, un par métier : web, mobile, IA. Quand le titre change de métier, l'orbite et la couleur suivent.
+**La carte.** Un bon développeur explore un problème avant de construire. La sphère de l'accueil est donc parcourue de courbes de niveau, comme un relief. Trois satellites tournent autour, un par métier : web, mobile, IA. Sur grand écran, la sphère est à côté du titre ; sur téléphone et tablette, elle passe derrière, assombrie et en partie hors de l'écran.
 
 Tout le reste se tait pour laisser parler cette image et les textes.
 
@@ -52,6 +52,8 @@ Un titre tient en une phrase, avec un point. Son dernier membre peut passer en c
 - Largeur maximale 1280 px, marges de 16 à 48 px (`container-page`).
 - Sections : 64, 80 puis 112 px de haut et de bas (`section`).
 - Rayons : 12 px pour ce qu'on touche, 16 px pour les panneaux, rond pour les pastilles.
+- **Pas de traits.** Ni filet au-dessus d'un bloc, ni séparateur entre deux sections, ni ligne dans le fond. On groupe avec une carte (`panel`), une teinte (`bg-accent/10`) ou de l'espace.
+- Entre deux cartes : 16 px, 20 px sur grand écran.
 - Zone à toucher : 44 px au moins ; boutons de 48 px.
 - `short:` vise les ordinateurs à écran bas (moins de 820 px de haut). Chaque pièce de l'accueil doit y tenir, sinon la visite repasse en défilement simple.
 
@@ -68,7 +70,7 @@ Un titre tient en une phrase, avec un point. Son dernier membre peut passer en c
 Quatre mouvements, chacun avec une raison :
 
 1. **Les mots se lèvent** (`KineticText`) : on lit le titre dans l'ordre.
-2. **Le mot du titre, l'orbite et la teinte changent ensemble** (`HeroWords`, `HeroScene`) : on comprend qu'il y a trois métiers.
+2. **Les satellites tournent lentement autour de la sphère** (`HeroScene`) : on comprend qu'il y a trois métiers. Le titre, lui, reste fixe.
 3. **Les démos** (`WebDemo`, `MobileDemo`, `AgentDemo`) montrent le métier au lieu de le décrire : un clic qui traverse l'API, un paiement, une question confiée à un agent.
 4. **La visite de l'accueil** (`HomeTour`) enchaîne les pièces au rythme du défilement.
 
@@ -86,6 +88,9 @@ Quatre mouvements, chacun avec une raison :
 | `KineticText` | Titre animé, lu normalement par un lecteur d'écran |
 | `ExpertiseCards` | Les trois métiers et leurs démos |
 | `FeaturedProjectCard` | Un projet en grand, avec ses pages qui défilent |
+| `StepCards` | Étapes numérotées : méthode, suite d'un message |
+| `ExperienceCard` | Une expérience ; le poste actuel est teinté |
+| `ToolGroups` | Les outils, rangés par rôle |
 | `CtaBanner` | Dernière invitation avant le pied de page |
 | `.panel`, `.panel-hover` | Panneau posé sur le fond animé |
 | `.btn-primary`, `.btn-ghost`, `.btn-ghost-light`, `.btn-whatsapp` | Boutons |

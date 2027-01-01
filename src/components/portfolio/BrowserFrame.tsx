@@ -21,7 +21,7 @@ type BrowserFrameProps = {
 export function BrowserFrame({ address, children, className = "" }: BrowserFrameProps) {
   return (
     <div className={`overflow-hidden bg-slate-100 ${className}`}>
-      <div className="flex items-center gap-1.5 border-b border-slate-200 px-4 py-2.5" aria-hidden>
+      <div className="flex items-center gap-1.5 px-4 py-2.5" aria-hidden>
         <span className="h-2.5 w-2.5 rounded-full bg-red-300" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />

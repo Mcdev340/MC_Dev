@@ -16,7 +16,6 @@ type PageHeroProps = {
 export function PageHero({ eyebrow, title, accent, lead, children }: PageHeroProps) {
   return (
     <section className="hero-gradient on-dark relative isolate overflow-hidden text-white">
-      <div className="bg-grid absolute inset-0 -z-10 opacity-60" aria-hidden />
       <div className="container-page relative py-16 sm:py-24">
         <p className="eyebrow motion-safe:animate-fade-up">{eyebrow}</p>
         <h1 className="kt-auto mt-4 max-w-5xl text-balance font-display text-[clamp(2.25rem,1.2rem+4.4vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.03em]">
@@ -38,11 +37,11 @@ export type HeroFact = { value: string; label: string };
 /** Rangée de chiffres clés, à placer dans un PageHero. */
 export function HeroFacts({ items }: { items: HeroFact[] }) {
   return (
-    <dl className="flex flex-wrap gap-x-12 gap-y-6 border-t border-white/15 pt-7">
+    <dl className="grid max-w-2xl grid-cols-3 gap-2.5 sm:gap-4">
       {items.map((item) => (
-        <div key={item.label} className="flex flex-col-reverse">
+        <div key={item.label} className="flex flex-col-reverse justify-end rounded-2xl bg-white/[0.07] px-3 py-4 sm:p-5">
           <dt className="mt-1 text-sm text-blue-100">{item.label}</dt>
-          <dd className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{item.value}</dd>
+          <dd className="font-display whitespace-nowrap text-2xl font-bold tracking-tight min-[380px]:text-3xl sm:text-4xl">{item.value}</dd>
         </div>
       ))}
     </dl>

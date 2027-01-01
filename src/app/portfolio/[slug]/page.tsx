@@ -12,6 +12,7 @@ import {
   getVisibleProjects,
   type ProjectData,
 } from "@/data/projects";
+import { initials } from "@/lib/text";
 import { getTestimonialForProject, type Testimonial } from "@/data/testimonials";
 import { ProjectImage } from "@/components/portfolio/ProjectImage";
 import { ProjectBadge } from "@/components/portfolio/ProjectBadge";
@@ -54,7 +55,6 @@ function ProjectHero({ project, ctx }: { project: ProjectData; ctx: Ctx }) {
   const { lang, t } = ctx;
   return (
     <section className="hero-gradient on-dark relative isolate overflow-hidden text-white">
-      <div className="bg-grid absolute inset-0 -z-10 opacity-60" aria-hidden />
 
       <div className="container-page relative pb-40 pt-10 sm:pb-56 sm:pt-14">
         <div className="mx-auto max-w-5xl">
@@ -157,9 +157,9 @@ function ProjectFacts({ project, domain, ctx }: { project: ProjectData; domain: 
 
   return (
     <section aria-label={t("Fiche du projet", "Project details")} className="container-page pt-10 sm:pt-14">
-      <dl className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {facts.map((fact) => (
-          <div key={fact.label} className="rounded-2xl border border-slate-200 bg-surface p-5">
+          <div key={fact.label} className="panel p-4 sm:p-5">
             <dt className="flex items-center gap-2 text-sm font-semibold text-slate-500">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent/10 text-accent">
                 <Icon name={fact.icon} className="h-4 w-4" />
@@ -206,13 +206,6 @@ function ProjectStory({ project, t }: { project: ProjectData; t: Translator }) {
   );
 }
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 
 function TestimonialCard({ testimonial, t }: { testimonial: Testimonial; t: Translator }) {
   return (
@@ -247,7 +240,7 @@ function ProjectResults({
   t: Translator;
 }) {
   return (
-    <section className="section border-y border-slate-200 bg-surface/60 dark:bg-surface/40" aria-labelledby="resultats-heading">
+    <section className="section !pt-0" aria-labelledby="resultats-heading">
       <div className="container-page">
         <div className={`mx-auto grid max-w-5xl gap-10 ${testimonial ? "lg:grid-cols-2 lg:items-center" : ""}`}>
           <div className="space-y-6">
@@ -260,7 +253,7 @@ function ProjectResults({
               {results.map((result, i) => (
                 <li key={result}>
                   <Reveal delay={i * 80} className="h-full">
-                    <div className="flex h-full gap-3 rounded-2xl border border-slate-200 bg-background p-4 leading-relaxed text-slate-700">
+                    <div className="panel flex h-full gap-3 p-4 leading-relaxed text-slate-700">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
                         <Icon name="check" className="h-4 w-4" />
                       </span>
@@ -332,8 +325,8 @@ function ProjectNav({ current, ctx }: { current: ProjectData; ctx: Ctx }) {
   ];
 
   return (
-    <nav aria-label={t("Autres réalisations", "Other projects")} className="border-t border-slate-200 bg-surface">
-      <div className="container-page py-10">
+    <nav aria-label={t("Autres réalisations", "Other projects")} >
+      <div className="container-page">
         <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
           {links.map(({ project, label, isNext }) => (
             <Link
@@ -400,8 +393,8 @@ export default async function ProjectDetailPage({ params }: Props) {
       <CtaBanner
         title={t("Vous voulez un projet comme celui-ci ?", "Want a project like this one?")}
         text={t(
-          "Écrivez-moi sur WhatsApp : je vous réponds sous 24 h avec une proposition claire.",
-          "Message me on WhatsApp: I'll reply within 24 h with a clear proposal.",
+          "Écrivez-moi sur WhatsApp : je vous réponds sous 24\u00a0h avec une proposition claire.",
+          "Message me on WhatsApp: I'll reply within 24\u00a0h with a clear proposal.",
         )}
       >
         <a

@@ -19,8 +19,7 @@
 }
 
 /* Au chargement (hauts de page) */
-.kt-auto .kt__w,
-.hero-words__w.is-first {
+.kt-auto .kt__w {
   animation: kt-rise var(--dur-slow) var(--ease-site) backwards;
   animation-delay: calc(var(--kt-delay, 0ms) + var(--i, 0) * var(--stagger));
 }
@@ -38,36 +37,6 @@
 }
 .reveal.is-visible .kt__w {
   transform: none;
-}
-
-/* ---------- Mot qui change dans l'accroche (components/hero/HeroWords.tsx) ---------- */
-.hero-words {
-  display: inline-grid;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0.18em 0.06em 0.16em 0;
-  margin: -0.18em -0.06em -0.16em 0;
-}
-/* En attente sous le masque, comprimé. Pas de transition : le retour en bas est invisible. */
-.hero-words__w {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-  transform: translateY(118%);
-  font-variation-settings: "wdth" 62;
-}
-/* La police s'élargit en montant, puis se resserre en sortant */
-.hero-words__w.is-in,
-.hero-words__w.is-out {
-  transition:
-    transform var(--dur-slow) var(--ease-site),
-    font-variation-settings var(--dur-slow) var(--ease-site);
-}
-.hero-words__w.is-in {
-  transform: none;
-  font-variation-settings: "wdth" var(--wdth-display);
-}
-.hero-words__w.is-out {
-  transform: translateY(-118%);
 }
 
 /* ---------- Démos des métiers (components/demos) ---------- */
@@ -169,7 +138,6 @@
 /* Respecte le réglage « réduire les animations » */
 @media (prefers-reduced-motion: reduce) {
   .kt-auto .kt__w,
-  .hero-words__w.is-first,
   .reel__tick.is-running {
     animation: none;
   }

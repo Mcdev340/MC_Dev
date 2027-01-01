@@ -54,7 +54,7 @@ export default async function NotFound() {
             </a>
           </div>
 
-          <nav aria-label={t("Pages principales", "Main pages")} className="mt-10 border-t border-slate-200 pt-6">
+          <nav aria-label={t("Pages principales", "Main pages")} className="mt-10">
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
               {links.map((link) => (
                 <li key={link.href}>

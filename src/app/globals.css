@@ -127,16 +127,6 @@ body {
   border-color: rgb(var(--c-accent) / 0.55);
 }
 
-/* Grille lumineuse en fond, qui s'efface vers les bords */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 100%);
-}
-
 /* Bouton principal : cyan du logo, texte bleu nuit (10:1) */
 .btn-primary {
   @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-cta px-6 py-3 text-sm sm:text-base font-semibold text-cta-ink transition duration-300 ease-site hover:bg-[#67E8F9] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background min-h-[48px];
@@ -227,18 +217,6 @@ body {
   }
 }
 
-/* Grille très fine, qui s'efface vers le bas */
-.site-bg__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 55%, transparent 100%);
-}
-
 .site-bg__canvas {
   position: absolute;
   inset: 0;
@@ -246,7 +224,7 @@ body {
   height: 100%;
 }
 
-/* Halo qui suit le curseur et allume la grille en cyan à cet endroit */
+/* Halo de lumière qui suit le curseur */
 .site-bg__spot {
   position: absolute;
   left: 0;
@@ -256,15 +234,7 @@ body {
   opacity: 0;
   transform: translate3d(calc(var(--mx) - 280px), calc(var(--my) - 280px), 0);
   transition: opacity 0.5s ease;
-  background:
-    radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0.05) 35%, transparent 65%),
-    linear-gradient(to right, rgba(34, 211, 238, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.28) 1px, transparent 1px);
-  background-size: 100% 100%, 64px 64px, 64px 64px;
-  /* Garde la grille du halo alignée sur la grille de fond */
-  background-position: 0 0, calc(280px - var(--mx)) calc(280px - var(--my)), calc(280px - var(--mx)) calc(280px - var(--my));
-  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 35%, transparent 68%);
-  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 35%, transparent 68%);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0.05) 35%, transparent 65%);
 }
 .site-bg.has-pointer .site-bg__spot {
   opacity: 1;

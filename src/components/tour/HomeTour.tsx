@@ -64,7 +64,7 @@ type TourUi = {
  *
  * Repères dans une pièce : data-tour-stage (le contenu), data-tour-text,
  * data-tour-card, data-tour-fade, data-tour-photo, data-tour-figure +
- * data-count, data-tour-cta, data-tour-track(-wrap), data-tour-line,
+ * data-count, data-tour-cta, data-tour-track(-wrap),
  * data-tour-step. Dans un titre, KineticText fournit les mots (.kt__w) : ils se
  * lèvent un par un au lieu de basculer en bloc.
  */
@@ -557,21 +557,7 @@ function buildTour(root: HTMLElement, mode: "stage" | "flow", ui: TourUi): () =>
       }
 
       if (kind === "journey") {
-        const line = one("[data-tour-line]", room);
-        const vertical = line ? line.offsetHeight >= line.offsetWidth : true;
-        if (line) {
-          // La ligne du temps se dessine au rythme du défilement
-          gsap.fromTo(
-            line,
-            vertical ? { scaleY: 0 } : { scaleX: 0 },
-            {
-              ...(vertical ? { scaleY: 1 } : { scaleX: 1 }),
-              ease: "none",
-              scrollTrigger: { trigger: line.parentElement ?? line, start: "top 75%", end: "bottom 70%", scrub: 0.5 },
-            },
-          );
-        }
-        each("[data-tour-step]", vertical ? { opacity: 0, x: -36 } : { opacity: 0, y: 40 }, 0.75);
+        each("[data-tour-step]", { opacity: 0, y: 40 }, 0.75);
       }
 
       if (kind === "contact") {
@@ -657,9 +643,9 @@ function animateRoom(tl: gsap.core.Timeline, room: HTMLElement, kind: string): n
   }
 
   if (kind === "journey") {
-    // La ligne du temps se dessine, les étapes s'allument à son passage
+    // Les expériences arrivent l'une après l'autre
     const steps = all("[data-tour-step]");
-    tl.from(all("[data-tour-line]"), { scaleX: 0, scaleY: 0, duration: 0.5, ease: "none" }, 0.05).from(
+    tl.from(
       steps,
       { opacity: 0, y: 60, scale: 0.85, filter: "blur(6px)", stagger: 0.4 / Math.max(steps.length, 1), duration: 0.2 },
       0.05,

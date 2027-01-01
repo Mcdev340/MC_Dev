@@ -14,7 +14,7 @@ export function ProjectCard({ project, lang }: { project: ProjectData; lang: Lan
   return (
     <article className="card card-hover group h-full overflow-hidden">
       <Link href={`/portfolio/${project.slug}`} className="flex h-full flex-col">
-        <BrowserFrame address={domain ?? t("Aperçu du projet", "Project preview")} className="border-b border-slate-200">
+        <BrowserFrame address={domain ?? t("Aperçu du projet", "Project preview")}>
           {/* Les captures sont au format 2:1 : rien n'est coupé sur les côtés. */}
           <div className="relative aspect-[2/1] overflow-hidden bg-slate-100">
             <ProjectImage

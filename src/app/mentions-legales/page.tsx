@@ -60,9 +60,9 @@ export default async function MentionsLegalesPage() {
       )}
     >
       <LegalSection icon="user" title={t("Éditeur du site", "Website publisher")}>
-        <dl className="divide-y divide-slate-200">
+        <dl className="space-y-5">
           {publisherRows.map((row) => (
-            <div key={row.label} className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[13rem_1fr] sm:gap-4">
+            <div key={row.label} className="grid gap-0.5 sm:grid-cols-[13rem_1fr] sm:gap-4">
               <dt className="text-sm font-medium text-slate-500 sm:pt-0.5">{row.label}</dt>
               <dd className="text-slate-900">{row.value}</dd>
             </div>

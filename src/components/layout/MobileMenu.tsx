@@ -176,7 +176,7 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className={`fixed top-0 left-0 h-[100dvh] w-64 max-w-[80vw] bg-[#081426] border-r border-white/10 shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${
+              className={`fixed top-0 left-0 h-[100dvh] w-64 max-w-[80vw] bg-[#081426] shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${
                 open ? "translate-x-0" : "-translate-x-full"
               }`}
             >

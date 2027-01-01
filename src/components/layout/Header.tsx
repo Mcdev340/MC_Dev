@@ -12,7 +12,7 @@ export async function Header() {
   const navItems = getNavItems(lang);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/70 bg-background/90 backdrop-blur-xl dark:bg-background/75 safe-area-padding dark:border-white/5">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl dark:bg-background/75 safe-area-padding">
       <div className="container-page flex h-16 items-center justify-between gap-3 min-w-0">
         {/* Le logo ramène toujours à la page principale */}
         <Link

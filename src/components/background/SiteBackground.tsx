@@ -4,9 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * Fond animé de tout le site, en couches superposées (de l'arrière vers l'avant) :
- * aurore bleu nuit qui dérive, grille fine, constellation de particules reliées
- * (réagit à la souris, au clic et au défilement), halo qui révèle la grille
- * sous le curseur, étoiles filantes, grain et vignette.
+ * aurore bleu nuit qui dérive, particules (réagissent à la souris, au clic et au
+ * défilement), halo sous le curseur, étoiles filantes, grain et vignette.
  *
  * Tout est décoratif (aria-hidden, pointer-events: none). L'animation se met
  * en pause quand l'onglet est caché ; si l'utilisateur demande moins
@@ -28,8 +27,6 @@ type Particle = {
 
 type Ripple = { x: number; y: number; r: number; life: number };
 
-const LINK_DISTANCE = 120;
-const POINTER_DISTANCE = 190;
 const REPEL_RADIUS = 120;
 const MAX_DPR = 1.5;
 
@@ -123,42 +120,6 @@ export function SiteBackground() {
 
     function draw() {
       ctx!.clearRect(0, 0, width, height);
-      const lineRgb = dark ? "103, 232, 249" : "14, 116, 144";
-      const lineAlpha = dark ? 0.18 : 0.14;
-
-      // Liens entre particules proches
-      ctx!.lineWidth = 1;
-      for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 > LINK_DISTANCE * LINK_DISTANCE) continue;
-          const alpha = (1 - Math.sqrt(d2) / LINK_DISTANCE) * lineAlpha * Math.min(a.z, b.z);
-          ctx!.strokeStyle = `rgba(${lineRgb}, ${alpha})`;
-          ctx!.beginPath();
-          ctx!.moveTo(a.x, a.y);
-          ctx!.lineTo(b.x, b.y);
-          ctx!.stroke();
-        }
-      }
-
-      // Liens vers le curseur
-      if (pointer.active) {
-        for (const p of particles) {
-          const dist = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-          if (dist > POINTER_DISTANCE) continue;
-          const alpha = (1 - dist / POINTER_DISTANCE) * (dark ? 0.55 : 0.35);
-          ctx!.strokeStyle = dark ? `rgba(34, 211, 238, ${alpha})` : `rgba(8, 145, 178, ${alpha})`;
-          ctx!.beginPath();
-          ctx!.moveTo(p.x, p.y);
-          ctx!.lineTo(pointer.x, pointer.y);
-          ctx!.stroke();
-        }
-      }
-
       // Particules : halo doux + cœur lumineux
       for (const p of particles) {
         const radius = 0.7 + p.z * 1.5;
@@ -296,7 +257,6 @@ export function SiteBackground() {
         <span className="aurora-blob aurora-blob--cyan" />
         <span className="aurora-blob aurora-blob--blue" />
       </div>
-      <div className="site-bg__grid" />
       <canvas ref={canvasRef} className="site-bg__canvas" />
       <div className="site-bg__spot" />
       {SHOOTING_STARS.map((star) => (

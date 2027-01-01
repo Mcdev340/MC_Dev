@@ -87,7 +87,7 @@ export async function Footer() {
   const legalLinks = getLegalLinks(lang);
 
   return (
-    <footer className="relative border-t border-slate-200 bg-surface dark:border-white/5 dark:bg-[#03060d]">
+    <footer className="relative bg-surface dark:bg-[#03060d]">
       {/* pb-24 : en bas de page, le bouton WhatsApp flottant tombe sous le contenu et ne cache plus les liens */}
       <div className="container-page space-y-10 pt-12 pb-24 text-[15px] text-slate-600">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
@@ -184,7 +184,7 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-slate-200 pt-6 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} MC Dev – Moussa Kathieuness Corréa.{" "}
             {t("Tous droits réservés.", "All rights reserved.")}

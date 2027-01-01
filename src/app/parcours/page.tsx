@@ -7,6 +7,7 @@ import type { Translator } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
 import { KineticText } from "@/components/ui/KineticText";
 import { Reveal } from "@/components/ui/Reveal";
+import { ExperienceCard } from "@/components/profile/ExperienceCard";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { PageHero } from "@/components/ui/PageHero";
 
@@ -43,24 +44,11 @@ function Experiences({ timeline, t }: { timeline: TimelineItem[]; t: Translator 
           </p>
         </Reveal>
 
-        <ol className="relative space-y-14 border-l border-accent/50 pl-8 sm:pl-12">
+        <ol className="space-y-4 sm:space-y-5">
           {timeline.map((item, index) => (
-            <li key={`${item.company}-${item.role}`} className="relative">
-              <span className="absolute -left-[2.53rem] top-2 flex h-4 w-4 sm:-left-[3.53rem]" aria-hidden>
-                {item.current && <span className="absolute h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />}
-                <span
-                  className={`relative h-4 w-4 rounded-full border-2 border-accent ring-4 ring-background ${
-                    item.current ? "bg-accent" : "bg-background"
-                  }`}
-                />
-              </span>
+            <li key={`${item.company}-${item.role}`}>
               <Reveal delay={index * 80}>
-                <article>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{item.company}</h3>
-                  <p className="mt-1.5 text-lg font-semibold text-accent">{item.role}</p>
-                  {item.period && <p className="mt-1 font-medium text-slate-500">{item.period}</p>}
-                  <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">{item.text}</p>
-                </article>
+                <ExperienceCard item={item} />
               </Reveal>
             </li>
           ))}
@@ -72,7 +60,7 @@ function Experiences({ timeline, t }: { timeline: TimelineItem[]; t: Translator 
 
 function Formations({ formations, t }: { formations: Formation[]; t: Translator }) {
   return (
-    <section className="section border-t border-slate-200">
+    <section className="section !pt-0">
       <div className="container-page space-y-12">
         <Reveal className="max-w-3xl space-y-4">
           <p className="eyebrow">{t("Formations", "Education")}</p>
@@ -81,11 +69,12 @@ function Formations({ formations, t }: { formations: Formation[]; t: Translator 
           </h2>
         </Reveal>
 
-        <ul className="grid gap-10 md:grid-cols-2 lg:gap-16">
+        <ul className="grid gap-4 md:grid-cols-2 lg:gap-5">
           {formations.map((formation, index) => (
             <li key={formation.title} className="h-full">
               <Reveal delay={index * 100} className="h-full">
-                <article className="border-t-2 border-accent pt-5">
+                <article className="panel panel-hover h-full p-6 sm:p-8">
+                  <Icon name="graduation" className="mb-5 h-8 w-8 text-accent" />
                   <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">{formation.title}</h3>
                   <p className="mt-2 text-lg text-slate-600">{formation.school}</p>
                   {formation.period && <p className="mt-1 font-medium text-slate-500">{formation.period}</p>}
@@ -133,7 +122,7 @@ export default async function ParcoursPage() {
       <CtaBanner
         title={t("La prochaine étape s'écrit peut-être avec vous.", "The next step could be with you.")}
         text={t(
-          "Un poste, une mission ou un projet : écrivez-moi, je vous réponds sous 24 h.",
+          "Un poste, une mission ou un projet : écrivez-moi, je vous réponds sous 24\u00a0h.",
           "A position, an assignment or a project: write to me, I'll reply within 24 hours.",
         )}
       >

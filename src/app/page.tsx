@@ -14,7 +14,7 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { Marquee } from "@/components/ui/Marquee";
 import { KineticText } from "@/components/ui/KineticText";
 import { HeroCanvas } from "@/components/three/HeroCanvas";
-import { HeroWords } from "@/components/hero/HeroWords";
+import { ExperienceCard } from "@/components/profile/ExperienceCard";
 import { ExpertiseCards } from "@/components/profile/ExpertiseCards";
 import { HomeTour } from "@/components/tour/HomeTour";
 import { getSiteDescription, getSiteTitle, pageMetadata } from "@/lib/seo";
@@ -34,7 +34,7 @@ const PROJECT_STACK_PREVIEW = 4;
 
 /* ------------------------------------------------------------------ */
 
-function Hero({ t, words, trades }: { t: Translator; words: string[]; trades: string[] }) {
+function Hero({ t, trades }: { t: Translator; trades: string[] }) {
   return (
     <section
       data-tour-entry
@@ -43,26 +43,22 @@ function Hero({ t, words, trades }: { t: Translator; words: string[]; trades: st
       <HeroCanvas className="absolute inset-0 -z-10" labels={trades} />
       {/* Voile pour garder le texte lisible par-dessus la 3D */}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-[#050a16]/40 to-[#050a16] lg:bg-gradient-to-r lg:from-[#050a16]/85 lg:via-[#050a16]/20 lg:to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#050a16]/85 via-[#050a16]/50 to-transparent lg:via-[#050a16]/20"
         aria-hidden
       />
 
-      <div className="container-page relative [perspective:1200px] max-lg:pb-24 max-sm:pb-20 lg:py-16">
-        {/* Sur téléphone et tablette, la sphère 3D occupe le haut : le texte commence dessous */}
-        <div data-tour-hero className="max-w-2xl max-lg:pt-80 max-sm:pt-[15.5rem]">
+      <div className="container-page relative [perspective:1200px] py-16">
+        <div data-tour-hero className="max-w-2xl lg:max-w-3xl">
           <h1 className="kt-auto">
             <span className="block text-lg font-semibold text-white sm:text-xl motion-safe:animate-fade-up">
               Moussa Kathieuness Corréa
             </span>
-            <span className="mt-4 block font-display text-[clamp(2.375rem,1.1rem+5.2vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em] lg:text-[clamp(3rem,4.4vw,4.5rem)]">
+            <span className="mt-4 block font-display text-[clamp(2.375rem,1.1rem+5.2vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em] lg:text-[clamp(2.75rem,4.2vw,4.25rem)]">
               <span className="block">
-                <KineticText text={t("Je construis", "I build")} />{" "}
+                <KineticText text={t("Votre idée mérite", "Your idea deserves")} />{" "}
               </span>
-              <span className="block">
-                <HeroWords words={words} />{" "}
-              </span>
-              <span className="block">
-                <KineticText text={t("qui travaillent pour\u00a0vous.", "that work for\u00a0you.")} from={3} />
+              <span className="block text-accent">
+                <KineticText text={t("une vraie application.", "a real application.")} from={3} />
               </span>
             </span>
           </h1>
@@ -157,11 +153,11 @@ function AboutRoom({ figures, t }: { figures: Figure[]; t: Translator }) {
             </p>
           </div>
 
-          <dl className="grid grid-cols-3 divide-x divide-slate-300 border-y border-slate-300">
-            {figures.map((figure, index) => (
-              <div key={figure.label} data-tour-figure className={`flex flex-col-reverse justify-end py-5 pr-3 ${index > 0 ? "pl-4 sm:pl-6" : ""}`}>
+          <dl className="grid grid-cols-3 gap-2.5 sm:gap-4">
+            {figures.map((figure) => (
+              <div key={figure.label} data-tour-figure className="panel flex flex-col-reverse justify-end px-3 py-4 sm:p-6">
                 <dt className="mt-1 text-sm text-slate-600">{figure.label}</dt>
-                <dd className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+                <dd className="font-display whitespace-nowrap text-2xl font-bold tracking-tight text-slate-900 min-[380px]:text-3xl sm:text-5xl">
                   {/* Valeur finale affichée d'office ; la visite la fait compter depuis 0 */}
                   <span data-count={figure.value} data-prefix={figure.prefix} data-suffix={figure.suffix}>
                     {`${figure.prefix ?? ""}${figure.value}${figure.suffix ?? ""}`}
@@ -294,7 +290,7 @@ function ProjectsRoom({ projects, lang, t }: { projects: ProjectData[]; lang: La
   );
 }
 
-/** Pièce 4 : Parcours. Un diaphragme s'ouvre ; la ligne du temps se dessine. */
+/** Pièce 4 : Parcours. Un diaphragme s'ouvre ; les expériences arrivent une à une. */
 function JourneyRoom({ timeline, t }: { timeline: TimelineItem[]; t: Translator }) {
   return (
     <section id="visite-parcours" data-tour-room="journey" data-tour-enter="iris" className={ROOM_CLASS}>
@@ -306,34 +302,13 @@ function JourneyRoom({ timeline, t }: { timeline: TimelineItem[]; t: Translator 
           </h2>
         </div>
 
-        <div className="relative">
-          {/* Ligne du temps : horizontale sur grand écran, verticale sur téléphone */}
-          <span
-            data-tour-line
-            className="absolute left-[7px] top-0 h-full w-px origin-top-left bg-accent/60 lg:left-0 lg:top-[7px] lg:h-px lg:w-full"
-            aria-hidden
-          />
-          <ol className="grid gap-10 pl-8 lg:grid-cols-4 lg:gap-8 lg:pl-0 lg:pt-10">
-            {timeline.map((item) => (
-              <li key={`${item.company}-${item.role}`} data-tour-step className="relative">
-                <span className="absolute -left-8 top-1.5 flex h-4 w-4 lg:-top-10 lg:left-0" aria-hidden>
-                  {item.current && <span className="absolute h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />}
-                  <span
-                    className={`relative h-4 w-4 rounded-full border-2 border-accent ring-4 ring-background ${
-                      item.current ? "bg-accent" : "bg-background"
-                    }`}
-                  />
-                </span>
-                <article>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">{item.company}</h3>
-                  <p className="mt-1 font-semibold text-accent">{item.role}</p>
-                  {item.period && <p className="mt-1 text-sm font-medium text-slate-500">{item.period}</p>}
-                  <p className="mt-4 leading-relaxed text-slate-600">{item.text}</p>
-                </article>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {timeline.map((item) => (
+            <li key={`${item.company}-${item.role}`} data-tour-step>
+              <ExperienceCard item={item} />
+            </li>
+          ))}
+        </ol>
 
         <div data-tour-fade>
           <Link href="/parcours" className="btn-ghost group">
@@ -360,7 +335,7 @@ function ContactRoom({ lang, t }: { lang: Lang; t: Translator }) {
         </h2>
         <p data-tour-text className="section-lead mx-auto">
           {t(
-            "Une idée à lancer, un outil à moderniser ou un poste à pourvoir : écrivez-moi, je vous réponds sous 24 h.",
+            "Une idée à lancer, un outil à moderniser ou un poste à pourvoir : écrivez-moi, je vous réponds sous 24\u00a0h.",
             "An idea to launch, a tool to modernize or a position to fill: write to me, I'll reply within 24 hours.",
           )}
         </p>
@@ -421,7 +396,7 @@ export default async function HomePage() {
 
   return (
     <HomeTour stops={stops}>
-      <Hero t={t} words={profile.heroWords} trades={profile.trades} />
+      <Hero t={t} trades={profile.trades} />
       <AboutRoom figures={profile.figures} t={t} />
       <SkillsRoom expertise={profile.expertise} stack={profile.stack} lang={lang} t={t} />
       <ProjectsRoom projects={projects} lang={lang} t={t} />

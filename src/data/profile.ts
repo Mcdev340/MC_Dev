@@ -3,6 +3,8 @@
  * français et en anglais. Utilisé par l'accueil, la page À propos et le footer.
  */
 
+import type { IconName } from "@/components/ui/Icon";
+import type { ToolLogoName } from "@/components/ui/ToolLogo";
 import { tr, type Lang } from "@/lib/i18n";
 
 export type TimelineItem = {
@@ -32,36 +34,67 @@ export type Figure = { value: number; prefix?: string; suffix?: string; label: s
 
 export type Value = { title: string; text: string; detail: string };
 
+/** Une technologie, avec son logo ou, si elle n'en a pas, une icône du site. */
+export type Tool = { name: string } & ({ logo: ToolLogoName } | { icon: IconName });
+
+export type ToolGroup = { title: string; text: string; tools: Tool[] };
+
 export function getProfile(lang: Lang) {
   const t = tr(lang);
 
-  /** Accroche de l'accueil : « Je construis … qui travaillent pour vous. » */
-  const heroWords = [
-    t("des apps web", "web apps"),
-    t("des apps mobiles", "mobile apps"),
-    t("des agents IA", "AI agents"),
-  ];
-
-  /** Les trois métiers, dans le même ordre que l'accroche (étiquettes de la scène 3D). */
+  /** Les trois métiers (étiquettes de la scène 3D, sur grand écran). */
   const trades = ["Web", "Mobile", t("IA", "AI")];
 
-  /** Technologies du bandeau qui défile. */
-  const stack = [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "Python",
-    "Django",
-    "Flutter",
-    "Dart",
-    "PostgreSQL",
-    "n8n",
-    t("Agents IA", "AI agents"),
-    "API REST",
-    "Git",
-    "Vercel",
+  /** Technologies, rangées par rôle (page Compétences). */
+  const toolGroups: ToolGroup[] = [
+    {
+      title: t("Interface", "Interface"),
+      text: t("Ce que vos clients voient et touchent.", "What your customers see and touch."),
+      tools: [
+        { name: "React", logo: "react" },
+        { name: "Next.js", logo: "nextjs" },
+        { name: "TypeScript", logo: "typescript" },
+        { name: "Tailwind CSS", logo: "tailwind" },
+      ],
+    },
+    {
+      title: t("Serveur et données", "Server and data"),
+      text: t("Ce qui calcule, enregistre et relie.", "What computes, stores and connects."),
+      tools: [
+        { name: "Python", logo: "python" },
+        { name: "Django", logo: "django" },
+        { name: "PostgreSQL", logo: "postgresql" },
+        { name: "API REST", icon: "code" },
+      ],
+    },
+    {
+      title: t("Mobile", "Mobile"),
+      text: t("Votre service sur le téléphone.", "Your service on the phone."),
+      tools: [
+        { name: "Flutter", logo: "flutter" },
+        { name: "Dart", logo: "dart" },
+      ],
+    },
+    {
+      title: t("IA et automatisation", "AI and automation"),
+      text: t("Les tâches répétitives, faites sans vous.", "Repetitive tasks, done without you."),
+      tools: [
+        { name: t("Agents IA", "AI agents"), icon: "bot" },
+        { name: "n8n", logo: "n8n" },
+      ],
+    },
+    {
+      title: t("Mise en ligne", "Going live"),
+      text: t("Chaque version suivie, puis publiée.", "Every version tracked, then published."),
+      tools: [
+        { name: "Git", logo: "git" },
+        { name: "Vercel", logo: "vercel" },
+      ],
+    },
   ];
+
+  /** Les mêmes, à la suite, pour le bandeau qui défile sur l'accueil. */
+  const stack = toolGroups.flatMap((group) => group.tools.map((tool) => tool.name));
 
   const timeline: TimelineItem[] = [
     {
@@ -203,7 +236,7 @@ export function getProfile(lang: Lang) {
     },
   ];
 
-  return { heroWords, trades, stack, timeline, expertise, formations, figures, values, method };
+  return { trades, toolGroups, stack, timeline, expertise, formations, figures, values, method };
 }
 
 export type Profile = ReturnType<typeof getProfile>;

@@ -55,9 +55,9 @@ export function HeroCanvas({ className = "", labels }: { className?: string; lab
     <div ref={ref} className={`pointer-events-none ${className}`} aria-hidden>
       {/* Halo de secours, puis fondu vers la vraie scène */}
       <div
-        className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100 max-lg:opacity-40"}`}
       >
-        <div className="absolute right-[8%] top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#67e8f9_0%,#0e7490_28%,#06182f_60%,transparent_70%)] opacity-70 blur-md max-lg:left-1/2 max-lg:right-auto max-lg:top-[30%] max-lg:h-64 max-lg:w-64 max-lg:-translate-x-1/2 motion-safe:animate-glow" />
+        <div className="absolute right-[8%] top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#67e8f9_0%,#0e7490_28%,#06182f_60%,transparent_70%)] opacity-70 blur-md max-lg:-right-32 max-lg:top-[40%] motion-safe:animate-glow" />
       </div>
 
       {enabled && (
@@ -67,7 +67,8 @@ export function HeroCanvas({ className = "", labels }: { className?: string; lab
             <span
               key={label}
               ref={(node) => void (labelRefs.current[i] = node)}
-              className="absolute left-0 top-0 text-sm font-semibold text-white opacity-0 transition-opacity duration-300 [text-shadow:0_1px_8px_#050a16] max-sm:text-xs"
+              // Cachée sur téléphone et tablette : elle se mélangerait au texte, posé devant la sphère
+              className="absolute left-0 top-0 text-sm font-semibold text-white opacity-0 transition-opacity duration-300 [text-shadow:0_1px_8px_#050a16] max-lg:hidden"
             >
               {label}
             </span>

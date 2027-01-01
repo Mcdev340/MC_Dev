@@ -83,7 +83,7 @@ function buildFacts(projects: ProjectData[], t: Translator): HeroFact[] {
 
 function BadgeLegend({ lang, t }: { lang: Lang; t: Translator }) {
   return (
-    <section aria-label={t("Comment lire les badges", "How to read the badges")} className="border-b border-slate-200 bg-surface/60 dark:bg-surface/40">
+    <section aria-label={t("Comment lire les badges", "How to read the badges")} className="bg-surface/60 dark:bg-surface/40">
       <div className="container-page flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:gap-8">
         <p className="shrink-0 text-sm font-semibold text-slate-900">
           {t("Comment lire les badges :", "How to read the badges:")}
